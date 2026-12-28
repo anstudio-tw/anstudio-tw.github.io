@@ -316,7 +316,7 @@ addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);a
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!matchMedia('(pointer:coarse)').matches){
   const c=document.createElement('canvas'),g=c.getContext('2d');
   c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3';
-  c.setAttribute('aria-hidden','true');
+  c.setAttribute('aria-hidden','true');c.className='cur';
   document.body.append(c);
   const s=document.createElement('style');
   s.textContent='@media(pointer:fine){*{cursor:none!important}dialog,dialog *{cursor:auto!important}}';
@@ -1620,6 +1620,7 @@ set(['en','ja'].includes(saved)?saved:'zh-Hant');
 </style>
 <style>
 html.gated{overflow:hidden}
+html.gated canvas.cur{z-index:100!important}
 html.gated header *,html.gated header *::before,html.gated header *::after{animation-play-state:paused!important}
 #gate{position:fixed;inset:0;z-index:99;border:0;padding:0;margin:0;width:100%;height:100%;cursor:pointer;color:#fff;background:radial-gradient(circle at 50% 46%,rgba(20,24,52,.82),rgba(5,6,15,.97) 62%);transition:opacity 1.2s cubic-bezier(.7,0,.2,1),visibility 1.2s;outline:none;-webkit-tap-highlight-color:transparent}
 #gate svg{position:absolute;left:50%;top:46%;width:46px;height:46px;margin:-23px;fill:#fff;filter:drop-shadow(0 0 10px #bfe6ff);animation:gstar 2.8s ease-in-out infinite}
