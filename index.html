@@ -1620,25 +1620,55 @@ set(['en','ja'].includes(saved)?saved:'zh-Hant');
 </style>
 <style>
 html.gated{overflow:hidden}
-html.gated canvas.cur{z-index:100!important}
 html.gated header *,html.gated header *::before,html.gated header *::after{animation-play-state:paused!important}
-#gate{position:fixed;inset:0;z-index:99;border:0;padding:0;margin:0;width:100%;height:100%;cursor:pointer;color:#fff;background:radial-gradient(circle at 50% 46%,rgba(20,24,52,.82),rgba(5,6,15,.97) 62%);transition:opacity 1.2s cubic-bezier(.7,0,.2,1),visibility 1.2s;outline:none;-webkit-tap-highlight-color:transparent}
-#gate svg{position:absolute;left:50%;top:46%;width:46px;height:46px;margin:-23px;fill:#fff;filter:drop-shadow(0 0 10px #bfe6ff);animation:gstar 2.8s ease-in-out infinite}
-#gate b{position:absolute;left:50%;top:46%;width:104px;height:104px;margin:-52px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,.22);border-top-color:transparent;animation:gring 14s linear infinite}
+html.gateon canvas.cur{z-index:100!important}
+#gate{position:fixed;inset:0;z-index:99;border:0;padding:0;margin:0;width:100%;height:100%;cursor:pointer;color:#fff;background:none;outline:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#gate i{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(20,24,52,.82),rgba(5,6,15,.97) 62%)}
+#gate svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#gate b{position:absolute;left:50%;top:46%;width:104px;height:104px;margin:-52px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,.22);border-top-color:transparent}
 #gate span{position:absolute;left:0;right:0;top:calc(46% + 88px);text-align:center;font:400 13px/1.6 "Noto Sans TC","Noto Sans JP",sans-serif;letter-spacing:.42em;text-indent:.42em;opacity:.72}
-#gate.go{opacity:0;visibility:hidden}
-#gate.go svg{animation:none;transform:scale(3.2);transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
-@keyframes gstar{0%,100%{opacity:.55;transform:scale(.82)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes gring{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){#gate svg,#gate b{animation:none}}
+#gate.go{pointer-events:none}
 </style>
-<button id="gate" type="button"><b></b><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 2C34 24 40 30 62 32C40 34 34 40 32 62C30 40 24 34 2 32C24 30 30 24 32 2Z"/></svg><span></span></button>
+<button id="gate" type="button"><i></i><b></b><svg aria-hidden="true"><path fill="none" stroke="#bfe6ff" stroke-width="5" stroke-opacity=".16"/><path fill="#fff" stroke="#fff" stroke-width="1"/><g fill="#fff"></g></svg><span></span></button>
 <script>
-(()=>{const g=document.getElementById('gate'),h=document.documentElement,t=g.querySelector('span');
+(()=>{const g=document.getElementById('gate'),h=document.documentElement,t=g.querySelector('span'),bg=g.querySelector('i'),ring=g.querySelector('b'),
+[halo,star]=g.querySelectorAll('svg>path'),dust=g.querySelector('svg>g'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const label=()=>{const l=h.lang||'';t.textContent=l.startsWith('en')?'Tap to enter':l.startsWith('ja')?'タップして宇宙へ':'輕觸，進入宇宙';g.setAttribute('aria-label',t.textContent)};
-h.classList.add('gated');label();new MutationObserver(label).observe(h,{attributes:true,attributeFilter:['lang']});
-g.onclick=()=>{g.classList.add('go');h.classList.remove('gated');setTimeout(()=>g.remove(),1300)};
-g.focus({preventScroll:true})})();
+h.classList.add('gated','gateon');label();new MutationObserver(label).observe(h,{attributes:true,attributeFilter:['lang']});
+// 四角星芒：直接用座標放大，線條粗細保持不變
+const d=(x,y,r,a)=>{const c=Math.cos(a),s=Math.sin(a),p=(u,v)=>(x+(u*c-v*s)*r/30).toFixed(1)+' '+(y+(u*s+v*c)*r/30).toFixed(1);
+  return 'M'+p(0,-30)+'C'+p(2,-8)+' '+p(8,-2)+' '+p(30,0)+'C'+p(8,2)+' '+p(2,8)+' '+p(0,30)+'C'+p(-2,8)+' '+p(-8,2)+' '+p(-30,0)+'C'+p(-8,-2)+' '+p(-2,-8)+' '+p(0,-30)+'Z'};
+const clamp=v=>Math.max(0,Math.min(1,v)),span=(s,a,b)=>clamp((s-a)/(b-a)),ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const spots=[[-.62,-.5,7],[.55,-.66,5],[.86,-.12,9],[.7,.52,6],[.12,.82,4],[-.48,.66,8],[-.9,.14,5],[-.2,-.86,6],[.34,-.34,4],[-.4,-.22,3]];
+const flecks=spots.map(()=>dust.appendChild(document.createElementNS('http://www.w3.org/2000/svg','path')));
+let t0=0,r0=23;
+const frame=now=>{
+  if(!g.isConnected)return;
+  const W=g.clientWidth,H=g.clientHeight,x=W/2,y=H*.46,s=t0?(now-t0)/1000:0;
+  if(!t0){r0=still?23:23*(.95+.11*Math.sin(now/450));star.setAttribute('d',d(x,y,r0,0));halo.setAttribute('d',d(x,y,r0,0));ring.style.transform='rotate('+(now/40%360)+'deg)';}
+  else{
+    const grow=ease(span(s,.3,1.55)),end=Math.hypot(W,H)*.62/.353,r=r0*Math.pow(end/r0,grow),a=grow*Math.PI/18,path=d(x,y,r,a);
+    star.setAttribute('d',path);halo.setAttribute('d',path);
+    star.setAttribute('fill-opacity',1-ease(span(s,0,.42)));
+    const out=1-ease(span(s,1.15,1.7));star.style.opacity=halo.style.opacity=out;
+    t.style.opacity=.72*(1-span(s,0,.35));
+    ring.style.opacity=1-ease(span(s,.2,1.1));ring.style.transform='rotate('+(ring._a-10*ease(span(s,0,1.2)))+'deg) scale('+(1+.35*ease(span(s,.2,1.2)))+')';
+    const R=Math.min(W,H)*.44;
+    spots.forEach(([u,v,size],i)=>{const k=span(s,.45+(i*7%10)*.065,1.05+(i*7%10)*.065);
+      flecks[i].setAttribute('d',d(x+u*R*Math.max(1,W/H*.75),y+v*R,size*(.5+.7*Math.sin(k*Math.PI)),a));flecks[i].style.opacity=(Math.sin(k*Math.PI)*.75).toFixed(2)});
+    bg.style.opacity=1-ease(span(s,.8,1.8));
+    if(s>.95)h.classList.remove('gated');
+    if(s>1.85){g.remove();h.classList.remove('gateon');return}
+  }
+  requestAnimationFrame(frame);
+};
+spots.forEach((_,i)=>flecks[i].style.opacity=0);
+g.onclick=()=>{
+  if(g.classList.contains('go'))return;g.classList.add('go');
+  if(still){h.classList.remove('gated','gateon');g.remove();return}
+  ring._a=performance.now()/40%360;t0=performance.now();
+};
+requestAnimationFrame(frame);g.focus({preventScroll:true})})();
 </script>
 </body>
 </html>
