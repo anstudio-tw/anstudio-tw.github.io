@@ -235,6 +235,10 @@ header.seen .stage .word{animation:word 1.6s .5s cubic-bezier(.8,0,.15,1) both}
 <h2>平面設計</h2>
 <div class="works" data-g="gfx"></div>
 </section>
+<section id="brand">
+<h2>品牌識別</h2>
+<div class="works" data-g="brand"></div>
+</section>
 <section id="web">
 <h2>網頁設計</h2>
 <div class="works" data-g="web"></div>
@@ -262,7 +266,7 @@ header.seen .stage .word{animation:word 1.6s .5s cubic-bezier(.8,0,.15,1) both}
 </dialog>
 <script>
 const d=document.querySelector('dialog');
-const V=["Häagen-Dazs Spoon Crush", "The Balvenie 單一麥芽", "PUMA Teveris Nitro", "母親節代言人廣告", "小美人魚 電影廣告", "蟻人與黃蜂女：量子狂熱", "穿搭互動廣告", "PUMA T7 Blazer", "BMW X5 鉑金版", "BMW X6 鉑金版", "豪神娛樂城 鎮瀾宮聯名", "Range Rover", "Land Rover Defender", "LINE GO", "Nicorette 尼古清", "魔靈召喚 12週年", "光泉好物", "北海鱈魚絲", "豪神精品魚機", "有春娛樂城", "空之軌跡 the 2nd", "動物迷城 Back to the Dawn", "SKECHERS 舒適革命", "SKECHERS SportActive"];
+const V=["Häagen-Dazs Spoon Crush", "The Balvenie 單一麥芽", "PUMA Teveris Nitro", "母親節代言人廣告", "小美人魚 電影廣告", "蟻人與黃蜂女：量子狂熱", "穿搭互動廣告", "PUMA T7 Blazer", "BMW X5 鉑金版", "BMW X6 鉑金版", "豪神娛樂城 鎮瀾宮聯名", "Range Rover", "Land Rover Defender", "LINE GO", "Nicorette 尼古清", "魔靈召喚 12週年", "光泉好物", "北海鱈魚絲", "豪神精品魚機", "有春娛樂城", "空之軌跡 the 2nd", "動物迷城 Back to the Dawn", "SKECHERS 舒適革命", "SKECHERS SportActive", "Mercedes-Benz AMG", "暴戾夜 2 電影廣告", "野獸之心 電影廣告"];
 V.forEach((name,i)=>{
   const a=document.createElement('a');
   a.className='work motion';a.href='#';a.style.textDecoration='none';
@@ -275,7 +279,7 @@ V.forEach((name,i)=>{
 });
 // 一進來的主畫面：PUMA Teveris Nitro
 document.getElementById('rmw').prepend(document.getElementById('rmw').children[2]);
-const G={"gfx": [["lighting", "空間與燈具摺頁", "印刷設計", ["w/lighting0.webp", "w/lighting1.webp"]], ["hilti", "HILTI 產品主視覺", "平面廣告", ["w/hilti0.webp"]], ["card", "2019 新年賀卡", "賀卡設計", ["w/card0.webp", "w/card1.webp"]], ["invite", "活動邀請卡", "邀請卡設計", ["w/invite0.webp"]], ["poster", "廣告海報精選", "海報與主視覺", ["w/poster0.webp", "w/poster1.webp", "w/poster2.webp"]], ["infuse", "PUMA INFUSE 主視覺", "海報與主視覺", ["w/mobile2.webp"]]], "web": [["innodisk", "Innodisk 虛擬展覽", "互動網站", ["w/innodisk0.webp", "w/innodisk1.webp", "w/innodisk2.webp", "w/innodisk3.webp", "w/innodisk4.webp", "w/innodisk5.webp", "w/innodisk6.webp", "w/innodisk7.webp", "w/innodisk8.webp", "w/innodisk9.webp"]], ["tap", "Tap Marché", "手機版網站", ["w/tap0.webp", "w/tap1.webp", "w/tap2.webp", "w/tap3.webp"]], ["beingmate", "貝因美官方網站", "官網設計", ["w/beingmate0.webp", "w/beingmate1.webp", "w/beingmate2.webp", "w/beingmate3.webp", "w/beingmate4.webp", "w/beingmate5.webp"]], ["remy", "REMY MARTIN CLUB", "活動網頁", ["w/remy0.webp", "w/remy1.webp"]], ["philips", "PHILIPS 活動頁", "活動網頁", ["w/philips0.webp", "w/philips1.webp"]], ["onstar", "OnStar 安吉星", "活動頁與 Banner", ["w/onstar0.webp", "w/onstar1.webp", "w/onstar2.webp", "w/onstar3.webp"]], ["oakley", "OAKLEY Beyond Reason", "官網設計", ["w/oakley0.webp"]], ["disney", "Disney baby", "官網設計", ["w/disney0.webp"]], ["campaign", "活動與電商頁面", "網頁設計", ["w/campaign0.webp", "w/campaign1.webp", "w/campaign2.webp", "w/campaign3.webp", "w/campaign4.webp"]], ["cla", "Mercedes-Benz CLA", "行動廣告設計", ["w/mobile0.webp"]], ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]]], "ill": [["double11", "雙 11 主視覺插畫", "角色插畫", ["w/double110.webp", "w/double111.webp", "w/double112.webp", "w/double113.webp"]], ["comic", "手繪漫畫插畫", "插畫", ["w/comic0.webp"]], ["girl", "人物情境插畫", "插畫", ["w/girl0.webp"]]]};
+const G={"gfx": [["moon", "中秋主視覺", "節慶主視覺", ["w/moon0.webp"]], ["horse", "2026 馬年賀圖", "節慶主視覺", ["w/horse0.webp"]], ["womensday", "女王節主視覺", "節慶主視覺", ["w/womensday0.webp"]], ["lighting", "空間與燈具摺頁", "印刷設計", ["w/lighting0.webp", "w/lighting1.webp"]], ["hilti", "HILTI 產品主視覺", "平面廣告", ["w/hilti0.webp"]], ["card", "2019 新年賀卡", "賀卡設計", ["w/card0.webp", "w/card1.webp"]], ["invite", "活動邀請卡", "邀請卡設計", ["w/invite0.webp"]], ["poster", "廣告海報精選", "海報與主視覺", ["w/poster0.webp", "w/poster1.webp", "w/poster2.webp"]], ["infuse", "PUMA INFUSE 主視覺", "海報與主視覺", ["w/mobile2.webp"]], ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp"]], ["camping", "露營手冊 Banner", "Banner 設計", ["w/camping0.webp"]]], "brand": [["muses", "MUSES MARKETING 名片", "名片設計", ["w/muses0.webp"]], ["jiunian", "久年 橒画", "建案品牌視覺", ["w/jiunian0.webp", "w/jiunian1.webp"]], ["caffeloop", "Caffè Loop", "LOGO 設計", ["w/caffeloop0.webp"]]], "web": [["innodisk", "Innodisk 虛擬展覽", "互動網站", ["w/innodisk0.webp", "w/innodisk1.webp", "w/innodisk2.webp", "w/innodisk3.webp", "w/innodisk4.webp", "w/innodisk5.webp", "w/innodisk6.webp", "w/innodisk7.webp", "w/innodisk8.webp", "w/innodisk9.webp"]], ["tap", "Tap Marché", "手機版網站", ["w/tap0.webp", "w/tap1.webp", "w/tap2.webp", "w/tap3.webp"]], ["beingmate", "貝因美官方網站", "官網設計", ["w/beingmate0.webp", "w/beingmate1.webp", "w/beingmate2.webp", "w/beingmate3.webp", "w/beingmate4.webp", "w/beingmate5.webp"]], ["remy", "REMY MARTIN CLUB", "活動網頁", ["w/remy0.webp", "w/remy1.webp"]], ["philips", "PHILIPS 活動頁", "活動網頁", ["w/philips0.webp", "w/philips1.webp"]], ["onstar", "OnStar 安吉星", "活動頁與 Banner", ["w/onstar0.webp", "w/onstar1.webp", "w/onstar2.webp", "w/onstar3.webp"]], ["oakley", "OAKLEY Beyond Reason", "官網設計", ["w/oakley0.webp"]], ["disney", "Disney baby", "官網設計", ["w/disney0.webp"]], ["campaign", "活動與電商頁面", "網頁設計", ["w/campaign0.webp", "w/campaign1.webp", "w/campaign2.webp", "w/campaign3.webp", "w/campaign4.webp"]], ["cla", "Mercedes-Benz CLA", "行動廣告設計", ["w/mobile0.webp"]], ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]]], "ill": [["hanfu", "旗袍少女", "人物插畫", ["w/hanfu0.webp"]], ["fanart", "龍與雀斑公主", "同人創作", ["w/fanart0.webp"]], ["double11", "雙 11 主視覺插畫", "角色插畫", ["w/double110.webp", "w/double111.webp", "w/double112.webp", "w/double113.webp"]], ["comic", "手繪漫畫插畫", "插畫", ["w/comic0.webp"]], ["girl", "人物情境插畫", "插畫", ["w/girl0.webp"]], ["pets", "貓狗插畫", "角色插畫", ["w/pets0.webp"]], ["robot", "機器人角色設定", "角色設定", ["w/robot0.webp"]]]};
 document.querySelectorAll('.works[data-g]').forEach(box=>G[box.dataset.g].forEach(([key,title,kind,imgs])=>{
   const b=document.createElement('button');
   b.type='button';b.className='work pj';
@@ -300,7 +304,7 @@ const pages=[...document.querySelectorAll('header,section,footer')];
 pages[0].id='top';
 const dots=document.createElement('nav');
 dots.className='dots';
-['封面','概念','關於','軌跡','平面設計','網頁設計','Rich Media 動態','插畫','聯絡'].forEach((n,i)=>{
+['封面','概念','關於','軌跡','平面設計','品牌識別','網頁設計','Rich Media 動態','插畫','聯絡'].forEach((n,i)=>{
   const a=document.createElement('a');
   a.href='#'+pages[i].id;
   a.innerHTML=`<span>${n}</span>`;
@@ -625,7 +629,7 @@ const grow=()=>{
   // 遇到置中的內容時讓線從後面穿過：在該段中斷
   let cut='',hide=false;
   const yOf=e=>{let y=0;for(let n=e;n;n=n.offsetParent)y+=n.offsetTop;return y-top};
-  ['works','web','motion','illust'].forEach(id=>{
+  ['works','brand','web','motion','illust'].forEach(id=>{
     const k=document.getElementById(id).children;
     const a=yOf(k[0])-14,b=yOf(k[k.length-1])+k[k.length-1].offsetHeight+14;
     cut+=`M-200 ${a}H200V${b}H-200Z`;
@@ -763,7 +767,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 <style>
 #web{--ac:#8fb4ff}#web h2::before{content:"衛星｜連接每個入口"}
 #web::before{background:radial-gradient(ellipse at 85% 30%,rgba(80,130,255,.22),transparent 55%)}
-#works .works,#web .works,#illust .works{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px 20px}
+#works .works,#brand .works,#web .works,#illust .works{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:24px 20px}
 .pj .art{aspect-ratio:3/2;background:#14162b;overflow:hidden}
 .pj .art::after{display:none}
 .pj img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.8,0,.15,1)}
@@ -807,7 +811,7 @@ dialog.pv[open]{display:flex;flex-direction:column;width:100vw;height:100vh;heig
 })();
 </script>
 <style>
-:is(.pv,.mock) .pn button{position:fixed;top:88px;bottom:0;width:clamp(72px,14vw,200px);margin:0;padding:0 16px;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.9rem;line-height:1.4;opacity:.85;transition:opacity .4s}
+:is(.pv,.mock) .pn button{position:fixed;top:0;bottom:0;width:clamp(72px,14vw,200px);margin:0;padding:0 16px;border:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.9rem;line-height:1.4;opacity:.85;transition:opacity .4s}
 :is(.pv,.mock) .pn button:first-child{left:0;align-items:flex-start;text-align:left;background:linear-gradient(90deg,#000,rgba(0,0,0,.75) 45%,transparent)}
 :is(.pv,.mock) .pn button:last-child{right:0;align-items:flex-end;text-align:right;background:linear-gradient(270deg,#000,rgba(0,0,0,.75) 45%,transparent)}
 :is(.pv,.mock) .pn button::before{font:200 4rem/1 sans-serif;transition:translate .5s cubic-bezier(.8,0,.15,1)}
@@ -851,8 +855,9 @@ dialog.pv[open]{display:flex;flex-direction:column;width:100vw;height:100vh;heig
 })();
 </script>
 <style>
+dialog.mock::backdrop{background:rgba(0,0,0,.74)}
 dialog.mock{border:0;background:transparent;overflow:visible;border-radius:0;max-height:none;max-width:none}
-.mock .ph{position:relative;padding:34px 12px 14px;border-radius:48px;background:#0d0f1c;border:2px solid #6b72a0;box-shadow:0 0 80px rgba(143,220,255,.25),inset 0 0 0 4px #2a2f45}
+.mock .ph{position:relative;padding:34px 12px 14px;border-radius:48px;background:#0d0f1c;border:2px solid #6b72a0;box-shadow:0 0 36px rgba(143,220,255,.18),0 24px 70px 10px rgba(0,0,0,.7),inset 0 0 0 4px #2a2f45}
 .mock .ph::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:88px;height:16px;border-radius:12px;background:#000;box-shadow:inset 0 0 0 1px #2a2f45}
 .mock .ph video{display:block;width:min(calc((92vh - 56px)*9/19),360px,80vw);height:auto;max-width:none;aspect-ratio:9/19;object-fit:contain;background:#000;border-radius:28px}
 </style>
@@ -945,15 +950,15 @@ dialog.mock{border:0;background:transparent;overflow:visible;border-radius:0;max
 section h2,footer h2,.concept>div,footer>.in,.work,.pv h3,.pv #dm{text-align:center}
 .pv h3,.pv #dm{padding:0 96px}
 footer a{margin:0 12px}
-#works .works,#web .works,#illust .works{display:flex;flex-wrap:wrap;justify-content:center}
-#works .work,#web .work{flex:none;width:182px}
+#works .works,#brand .works,#web .works,#illust .works{display:flex;flex-wrap:wrap;justify-content:center}
+#works .work,#brand .work,#web .work{flex:none;width:182px}
 #illust .work{flex:none;width:300px}
-@media(max-width:700px){#works .work,#web .work,#illust .work{width:calc(50% - 10px)}}
+@media(max-width:700px){#works .work,#brand .work,#web .work,#illust .work{width:calc(50% - 10px)}}
 /* 進場一律由中間往兩側展開 */
 @media(prefers-reduced-motion:no-preference){
 section.seen h2,footer.seen h2{animation:spread 1.1s cubic-bezier(.16,1,.3,1) both}
 #concept.seen .concept>div{animation:open 1.1s cubic-bezier(.16,1,.3,1) both!important;animation-delay:var(--d,0s)!important}
-#works.seen .work,#web.seen .work{animation:bloom 1.1s cubic-bezier(.16,1,.3,1) both!important;animation-delay:var(--d,0s)!important}
+#works.seen .work,#brand.seen .work,#web.seen .work{animation:bloom 1.1s cubic-bezier(.16,1,.3,1) both!important;animation-delay:var(--d,0s)!important}
 #illust.seen .work{animation:bloom 1.5s cubic-bezier(.16,1,.3,1) both!important;animation-delay:var(--d,0s)!important}
 #motion.seen #rmw{animation:none}
 #contact.seen .in>*{animation:spread 1.2s cubic-bezier(.16,1,.3,1) both!important}
@@ -967,7 +972,7 @@ section.seen h2,footer.seen h2{animation:spread 1.1s cubic-bezier(.16,1,.3,1) bo
   // 依每個物件離畫面中線的距離，決定起點與先後
   const aim=()=>{
     const cx=document.documentElement.clientWidth/2;
-    document.querySelectorAll('.concept>div,#works .work,#web .work,#illust .work').forEach(e=>{
+    document.querySelectorAll('.concept>div,#works .work,#brand .work,#web .work,#illust .work').forEach(e=>{
       let x=e.offsetWidth/2;for(let n=e;n;n=n.offsetParent)x+=n.offsetLeft;
       e.style.setProperty('--dx',(cx-x)*.75+'px');
       e.style.setProperty('--d',(Math.abs(cx-x)/cx*.45).toFixed(2)+'s');
@@ -990,12 +995,12 @@ section.seen h2,footer.seen h2{animation:spread 1.1s cubic-bezier(.16,1,.3,1) bo
 }
 </script>
 <style>
-#works .works{max-width:880px;width:100%;margin-inline:auto}
-@media(min-width:701px){#works .work{width:260px}#web .work{width:148px}}
+#works .works,#brand .works{max-width:880px;width:100%;margin-inline:auto}
+@media(min-width:701px){#works .work,#brand .work{width:260px}#web .work{width:148px}}
 </style>
 <style>
 /* 卡片頂端對齊、名稱單行 */
-#works .works,#web .works,#illust .works{align-items:flex-start;align-content:center}
+#works .works,#brand .works,#web .works,#illust .works{align-items:flex-start;align-content:center}
 .pj strong,.pj small{display:block;text-wrap:balance}
 @media(min-width:701px){
   .pj strong{white-space:nowrap;font-size:.92rem}
@@ -1402,8 +1407,8 @@ dialog{overscroll-behavior:contain}
 @media(pointer:coarse),(max-width:900px){html{scroll-snap-type:none}*{-webkit-tap-highlight-color:transparent}}
 @media(pointer:coarse){.fx.look-soft{filter:none;opacity:.22}.far i{filter:blur(var(--b)) saturate(.45) brightness(.85)}}
 @media(max-width:700px){
-#works .work,#web .work,#illust .work{width:100%;max-width:360px}
-#works,#web,#illust{padding-block:72px 40px}
+#works .work,#brand .work,#web .work,#illust .work{width:100%;max-width:360px}
+#works,#brand,#web,#illust{padding-block:72px 40px}
 .dots{right:1px;gap:0}.dots a{height:20px;padding:0 3px}.dots a::after{width:5px;height:5px}.dots a[aria-current]::after{height:14px}
 #story .tl li{padding-right:18px}
 }
@@ -1564,9 +1569,79 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) .me .line{text-
 @media(max-width:700px){html:not([lang="zh-Hant"]) .verse{font-size:.86rem;padding-inline:14px}html:not([lang="zh-Hant"]) .verse span{display:block;text-wrap:balance}html:not([lang="zh-Hant"]) .me .line{font-size:.85rem;padding-inline:16px}#motion h2{white-space:normal;text-wrap:balance}html[lang="en"] .me h2{letter-spacing:.04em;text-indent:.04em;font-size:2.1rem;white-space:nowrap}html[lang="en"] #motion h2{font-size:1.6rem;white-space:nowrap}}
 @media(max-width:700px){#motion{padding-top:60px}#about{padding-top:80px}}
 </style>
+<style>
+#works .works{max-width:none!important;width:100vw!important;margin-inline:calc(50% - 50vw)!important;display:block!important;--w:min(21vw,31vh,310px)}
+#works .works>.work{display:none!important}
+#works .works{perspective:none;overflow-x:clip;overflow-y:visible;padding-block:calc(var(--w)*.2 + 20px);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#works .wring{position:relative;height:calc(var(--w)*2/3);perspective:calc(var(--w)*6);perspective-origin:50% calc(100% + var(--w)*.045)}
+#works .wring+.wring{perspective-origin:50% calc(var(--w)*-.045)}
+#works .wring+.wring{margin-top:calc(var(--w)*.09)!important}
+#works .wring .work{position:absolute!important;left:50%;top:50%;width:var(--w)!important;height:calc(var(--w)*2/3);max-width:none!important;margin:calc(var(--w)/-3) 0 0 calc(var(--w)/-2)!important;animation:none!important;transition:none!important;translate:none!important;scale:none!important;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;backface-visibility:hidden}
+#works .wring .art{width:100%;height:100%;aspect-ratio:3/2;background:#14162b;overflow:hidden;margin:0;border-radius:0}
+#works .wring .art::after{display:none}
+#works .wring .art img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+#works .wring .work strong{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;padding:0 8%;text-align:center;font-size:1rem;line-height:1.5;letter-spacing:.08em;color:#fff;background:rgba(6,7,22,.62);text-decoration:none;border:0;box-shadow:none;opacity:0;transition:opacity .35s ease;pointer-events:none}
+#works .wring .work:hover strong,#works .wring .work:focus-visible strong{opacity:1}
+#works .wring .work strong::after{display:none}
+#works .wring .work small{display:none!important}
+#works .wring .work::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);pointer-events:none;transition:box-shadow .5s ease}
+#works .wring .art{transition:filter .6s cubic-bezier(.65,0,.35,1)}
+#works .wring .work strong{flex-direction:column;gap:14px;letter-spacing:.18em;background:rgba(6,7,22,.66);transition:opacity .5s cubic-bezier(.65,0,.35,1)}
+#works .wring .work strong::before{content:"";display:block;width:32px;height:1px;background:rgba(255,255,255,.75)}
+@media(hover:hover){#works .works:has(.wring .work:hover) .wring .work:not(:hover) .art{filter:brightness(.42) saturate(.7)}
+#works .wring .work:hover{border:0;box-shadow:none;outline:none}}
+@media(max-width:700px){#works .works{--w:min(56vw,24svh)}#works .wring .work strong{font-size:.85rem}}
+</style>
 <script>
 {
-const D={"JustanChen作品集": ["Justan Chen Portfolio", "Justan Chen ポートフォリオ"], "往下探索": ["Scroll to explore", "下へ進む"], "我、客戶、遠方的你，": ["I, my client, and you out there —", "私と、クライアントと、遠くのあなた。"], "各自從一顆星啟程。": ["each set out from a star of our own.", "それぞれの星から旅立つ。"], "初遇時，彼此都是天外來客，": ["At first, we are strangers from elsewhere,", "出会いの頃は、互いに異星の客。"], "語言像光，抵達得很慢。": ["and words, like light, are slow to arrive.", "言葉は光のように、ゆっくり届く。"], "於是我們各自發出訊號，": ["So each of us sends out a signal,", "だから私たちは信号を送り合い、"], "盡力讀懂彼此。": ["doing our best to read one another.", "懸命に読み解こうとする。"], "當我們懂得了彼此，": ["And once we understand each other,", "分かり合えたとき、"], "每一份希望，都能盡情綻放。": ["every hope is free to bloom.", "すべての希望は、思いきり花ひらく。"], "座標": ["Coordinates", "座標"], "我是誰": ["Who I am", "私について"], "陳俊安": ["Justan Chen", "陳俊安"], "視覺設計師｜以設計串聯品牌與人": ["Visual Designer｜Connecting brands and people", "ビジュアルデザイナー｜/デザインでブランドと人をつなぐ"], "2007年起投入設計": ["Designing since 2007", "2007年からデザインの道へ"], "創意策略": ["Creative Strategy", "クリエイティブ戦略"], "社群與數位行銷企劃、活動發想與文案，從品牌目標推導創意方向。": ["Social and digital campaigns, concepts and copy, with creative direction drawn from brand goals.", "SNS・デジタル施策の企画、/キャンペーン発案とコピー。/ブランドの目標から/表現の方向性を導きます。"], "視覺設計": ["Visual Design", "ビジュアルデザイン"], "官網、活動網頁、平面印刷、商業插畫，讓品牌的樣貌清楚一致。": ["Websites, campaign pages, print and illustration that keep a brand clear and consistent.", "公式サイト、特設ページ、/印刷物、商業イラスト。/ブランドの姿を/明快に統一します。"], "動態互動": ["Motion & Interaction", "モーション＆インタラクション"], "廣告創意與RichMedia動態製作，協同技術團隊把畫面實現。": ["Ad creative and Rich Media motion, brought to life together with developers.", "広告クリエイティブと/リッチメディア制作。/技術チームと共に/画面を形にします。"], "我的軌跡": ["My Trajectory", "私の軌跡"], "出現在這個宇宙中": ["Appeared in this universe", "この宇宙に現れる"], "復興商工美工科": ["Fu-Hsin Trade & Arts School · Fine Arts", "復興商工 美工科"], "打下美術基礎。": ["Built the foundations of art.", "美術の基礎を築く。"], "景文科技大學視覺傳達設計系": ["Jinwen University of Science and Technology · Visual Communication Design", "景文科技大学 /ビジュアル・コミュニケーション・デザイン学科"], "主修廣告傳播與視覺傳達。": ["Majored in advertising and visual communication.", "広告コミュニケーションと/視覚伝達を専攻。"], "邁格數位設計｜互動視覺設計": ["邁格數位｜Interactive Visual Designer", "邁格數位｜/インタラクティブデザイナー"], "媒體素材、Flash動畫與商業插畫。": ["Media assets, Flash animation and commercial illustration.", "媒体素材、/Flashアニメーション、/商業イラスト。"], "智威湯遜JWT｜資深創意設計": ["JWT｜Senior Creative Designer", "JWT｜/シニアクリエイティブデザイナー"], "與傳統廣告協同發想數位創意，規劃並執行視覺。": ["Developed digital ideas alongside traditional advertising teams; planned and executed the visuals.", "従来型広告のチームと/デジタル企画を発案し、/ビジュアルを設計・制作。"], "遊戲刺客｜資深設計": ["遊戲刺客｜Senior Designer", "遊戲刺客｜シニアデザイナー"], "遊戲官網與活動頁、廣告及平面美術。": ["Game websites, event pages, advertising and print art.", "ゲーム公式サイトや特設ページ、/広告と平面アート。"], "上海ACMEinnovative｜資深互動創意指導": ["ACME innovative, Shanghai｜Senior Interactive Creative Director", "上海 ACME innovative｜/シニア・インタラクティブ・/クリエイティブディレクター"], "創意策略與視覺指導，帶領小型團隊。REMYMARTINCLUB案例獲網易2012經典案例賞。": ["Creative strategy and art direction, leading a small team. REMY MARTIN CLUB won a NetEase 2012 Classic Case Award.", "クリエイティブ戦略と/アートディレクションを担当し、/小チームを統率。/REMY MARTIN CLUBが/NetEase 2012/優秀事例賞を受賞。"], "inntyTaiwan｜創意總監": ["innty Taiwan｜Creative Director", "innty Taiwan｜/クリエイティブディレクター"], "主導行動RichMedia廣告的創意發想與版型規劃，讓品牌訊息在手機上能看、能滑、能玩。": ["Led concepts and format design for mobile Rich Media ads, so brand messages could be watched, swiped and played.", "モバイル向けリッチメディア広告の/企画とフォーマット設計を主導。/見て、スワイプして、/遊べる広告を。"], "禾多移動｜創意總監": ["禾多移動｜Creative Director", "禾多移動｜/クリエイティブディレクター"], "帶領RichMedia行動廣告的創意與視覺，持續開發透明影片、滑卡、分層捲動等互動版型。": ["Leading creative and visuals for Rich Media mobile ads, developing formats such as transparent video, card swipes and layered scrolling.", "リッチメディア広告の/クリエイティブとビジュアルを統括。/透過動画、カードスワイプ、/レイヤースクロールなどの/フォーマットを開発。"], "平面設計": ["Graphic Design", "グラフィックデザイン"], "網頁設計": ["Web Design", "ウェブデザイン"], "RichMedia動態": ["Rich Media Motion", "リッチメディア"], "插畫": ["Illustration", "イラスト"], "聯絡方式": ["Contact", "お問い合わせ"], "歡迎合作、邀稿或聊聊作品。": ["Open to collaborations, commissions, or a chat about the work.", "お仕事のご依頼や/作品のお話、/お気軽にどうぞ。"], "封面": ["Cover", "表紙"], "概念": ["Concept", "コンセプト"], "關於": ["About", "プロフィール"], "軌跡": ["Journey", "軌跡"], "聯絡": ["Contact", "連絡先"], "空間與燈具摺頁": ["Space & Lighting Brochure", "空間・照明リーフレット"], "HILTI產品主視覺": ["HILTI Product Key Visual", "HILTI 製品キービジュアル"], "2019新年賀卡": ["2019 New Year Card", "2019年 年賀カード"], "活動邀請卡": ["Event Invitation", "イベント招待状"], "廣告海報精選": ["Selected Ad Posters", "広告ポスター選"], "PUMAINFUSE主視覺": ["PUMA INFUSE Key Visual", "PUMA INFUSE キービジュアル"], "印刷設計": ["Print design", "印刷デザイン"], "平面廣告": ["Print advertising", "平面広告"], "賀卡設計": ["Card design", "カードデザイン"], "邀請卡設計": ["Invitation design", "招待状デザイン"], "海報與主視覺": ["Posters & key visuals", "ポスター・キービジュアル"], "Innodisk虛擬展覽": ["Innodisk Virtual Exhibit", "Innodisk バーチャル展示会"], "手機版網站": ["Mobile website", "モバイルサイト"], "互動網站": ["Interactive website", "インタラクティブサイト"], "貝因美官方網站": ["Beingmate Official Website", "Beingmate 公式サイト"], "官網設計": ["Official website", "公式サイト"], "活動網頁": ["Campaign page", "キャンペーンページ"], "PHILIPS活動頁": ["PHILIPS Campaign Page", "PHILIPS キャンペーン"], "OnStar安吉星": ["OnStar China", "OnStar 中国"], "活動頁與Banner": ["Campaign page & banners", "特設ページ・バナー"], "活動與電商頁面": ["Campaign & E-commerce Pages", "キャンペーン・ECページ"], "行動廣告設計": ["Mobile ad design", "モバイル広告"], "雙11主視覺插畫": ["Double 11 Key Illustration", "ダブルイレブン メインイラスト"], "手繪漫畫插畫": ["Hand-drawn Comics", "手描き漫画イラスト"], "人物情境插畫": ["Character Scenes", "人物シチュエーションイラスト"], "角色插畫": ["Character illustration", "キャラクターイラスト"], "TheBalvenie單一麥芽": ["The Balvenie Single Malt", "The Balvenie シングルモルト"], "母親節代言人廣告": ["Mother's Day Ambassador Ad", "母の日 アンバサダー広告"], "小美人魚電影廣告": ["The Little Mermaid Film Ad", "映画『リトル・マーメイド』広告"], "蟻人與黃蜂女：量子狂熱": ["Ant-Man and the Wasp: Quantumania", "アントマン＆ワスプ：クアントマニア"], "穿搭互動廣告": ["Interactive Styling Ad", "コーデ体験型広告"], "BMWX5鉑金版": ["BMW X5 Platinum Edition", "BMW X5 プラチナエディション"], "BMWX6鉑金版": ["BMW X6 Platinum Edition", "BMW X6 プラチナエディション"], "豪神娛樂城鎮瀾宮聯名": ["豪神娛樂城 × Jenn Lann Temple", "豪神娛樂城 × 鎮瀾宮コラボ"], "Nicorette尼古清": ["Nicorette", "ニコレット"], "魔靈召喚12週年": ["Summoners War 12th Anniversary", "サマナーズウォー 12周年"], "光泉好物": ["Kuang Chuan Goods", "光泉 おすすめ品"], "北海鱈魚絲": ["北海 Shredded Cod", "北海 さきいか鱈"], "豪神精品魚機": ["豪神 Fishing Arcade", "豪神 フィッシングゲーム"], "有春娛樂城": ["有春娛樂城 Casino", "有春娛樂城"], "空之軌跡the2nd": ["Trails in the Sky 2nd", "空の軌跡 the 2nd"], "動物迷城BacktotheDawn": ["Back to the Dawn", "Back to the Dawn"], "SKECHERS舒適革命": ["SKECHERS Comfort Revolution", "SKECHERS コンフォート革命"], "關閉": ["Close", "閉じる"], "再看一次": ["Replay", "もう一度"]};
+  const box=document.querySelector('#works .works'),src=[...box.querySelectorAll(':scope>.work')];
+  const still=matchMedia('(prefers-reduced-motion:reduce)').matches,dlg=document.querySelector('dialog.pv');
+  const half=Math.ceil(src.length/2),STEP=Math.PI/6;
+  const rows=[src.slice(0,half),src.slice(half)].map((list,r)=>{
+    const el=document.createElement('div');el.className='wring';
+    const cards=[];
+    for(let c=0;c<Math.ceil(10/list.length);c++)list.forEach(o=>{
+      const k=o.cloneNode(true);k.classList.remove('pj');k.querySelector('img').loading='eager';
+      if(c){k.tabIndex=-1;k.setAttribute('aria-hidden','true')}
+      k.onclick=()=>{if(!row.moved)o.click()};el.append(k);cards.push(k);
+    });
+    box.append(el);
+    // 上排順時針、下排逆時針（由上方俯視）
+    const row={el,cards,dir:r?-1:1,pos:0,v:1,hover:false,drag:null,moved:false,lift:r?1:-1};
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')row.hover=true});
+    el.addEventListener('pointerleave',()=>row.hover=false);
+    el.addEventListener('pointerdown',e=>{row.drag={x:e.clientX,p:angle};row.moved=false});
+    addEventListener('pointermove',e=>{if(!row.drag)return;const d=e.clientX-row.drag.x;if(Math.abs(d)>6)row.moved=true;if(row.moved){angle=row.drag.p+row.dir*d/(el.firstChild.offsetWidth*.9)}});
+    addEventListener('pointerup',()=>row.drag=null);addEventListener('pointercancel',()=>row.drag=null);
+    return row;
+  });
+  const sec=document.getElementById('works');let on=false,last=0,v=1;
+  new IntersectionObserver(es=>{const s=es[0].isIntersecting;if(s&&!on){last=0;requestAnimationFrame(tick)}on=s},{threshold:.05}).observe(sec);
+  // 站在圓柱中心往外看：相鄰作品共用邊線
+  const draw=row=>{
+    const n=row.cards.length,w=row.cards[0].offsetWidth||240,R=w*3,step=2*Math.atan((w/2-.6)/R);
+    row.cards.forEach((k,i)=>{
+      const u=((i+row.pos+n/2)%n+n)%n-n/2,a=u*step,deg=Math.abs(a)*180/Math.PI,on=deg<78;
+      k.style.transform=`translate3d(${(R*Math.sin(a)).toFixed(2)}px,0,${(R*(1-Math.cos(a))).toFixed(2)}px) rotateY(${(-a*180/Math.PI).toFixed(3)}deg)`;
+      k.style.visibility=on?'visible':'hidden';
+    });
+  };
+  // 兩個環共用同一個角度，方向相反：同速、同步起停
+  let angle=0;
+  function tick(now){
+    if(!on)return;
+    const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
+    const goal=still||dlg.open||rows.some(r=>r.hover||r.drag)?0:1;
+    v+=(goal-v)*Math.min(1,dt*4);angle+=v*dt*.22;
+    rows.forEach(row=>{row.pos=row.dir*angle;draw(row)});
+    requestAnimationFrame(tick);
+  }
+  rows.forEach(draw);addEventListener('resize',()=>rows.forEach(draw));
+}
+</script>
+<script>
+{
+const D={"品牌識別": ["Brand Identity", "ブランドデザイン"], "名片設計": ["Business Card", "名刺デザイン"], "建案品牌視覺": ["Property Brand Visual", "不動産ブランドビジュアル"], "LOGO設計": ["Logo Design", "ロゴデザイン"], "節慶主視覺": ["Seasonal Key Visual", "季節のキービジュアル"], "社群廣告": ["Social Ads", "SNS広告"], "Banner設計": ["Banner Design", "バナーデザイン"], "人物插畫": ["Character Illustration", "人物イラスト"], "同人創作": ["Fan Art", "ファンアート"], "角色設定": ["Character Design", "キャラクターデザイン"], "MUSESMARKETING名片": ["MUSES MARKETING Card", "MUSES MARKETING 名刺"], "中秋主視覺": ["Mid-Autumn Key Visual", "中秋節キービジュアル"], "2026馬年賀圖": ["2026 Year of the Horse", "2026 午年グリーティング"], "女王節主視覺": ["Women’s Day Key Visual", "国際女性デー ビジュアル"], "禾多移動廣告系列": ["禾多移動 Ad Series", "禾多移動 広告シリーズ"], "露營手冊Banner": ["Camping Guide Banner", "キャンプガイド バナー"], "旗袍少女": ["Girl in Qipao", "チャイナドレスの少女"], "龍與雀斑公主": ["Belle", "竜とそばかすの姫"], "貓狗插畫": ["Cat and Dog", "猫と犬"], "機器人角色設定": ["Robot Characters", "ロボットキャラクター"], "暴戾夜2電影廣告": ["Violent Night 2 Movie Ad", "映画広告 Violent Night 2"], "野獸之心電影廣告": ["Heart of the Beast Movie Ad", "映画広告 Heart of the Beast"], "JustanChen作品集": ["Justan Chen Portfolio", "Justan Chen ポートフォリオ"], "往下探索": ["Scroll to explore", "下へ進む"], "我、客戶、遠方的你，": ["I, my client, and you out there —", "私と、クライアントと、遠くのあなた。"], "各自從一顆星啟程。": ["each set out from a star of our own.", "それぞれの星から旅立つ。"], "初遇時，彼此都是天外來客，": ["At first, we are strangers from elsewhere,", "出会いの頃は、互いに異星の客。"], "語言像光，抵達得很慢。": ["and words, like light, are slow to arrive.", "言葉は光のように、ゆっくり届く。"], "於是我們各自發出訊號，": ["So each of us sends out a signal,", "だから私たちは信号を送り合い、"], "盡力讀懂彼此。": ["doing our best to read one another.", "懸命に読み解こうとする。"], "當我們懂得了彼此，": ["And once we understand each other,", "分かり合えたとき、"], "每一份希望，都能盡情綻放。": ["every hope is free to bloom.", "すべての希望は、思いきり花ひらく。"], "座標": ["Coordinates", "座標"], "我是誰": ["Who I am", "私について"], "陳俊安": ["Justan Chen", "陳俊安"], "視覺設計師｜以設計串聯品牌與人": ["Visual Designer｜Connecting brands and people", "ビジュアルデザイナー｜/デザインでブランドと人をつなぐ"], "2007年起投入設計": ["Designing since 2007", "2007年からデザインの道へ"], "創意策略": ["Creative Strategy", "クリエイティブ戦略"], "社群與數位行銷企劃、活動發想與文案，從品牌目標推導創意方向。": ["Social and digital campaigns, concepts and copy, with creative direction drawn from brand goals.", "SNS・デジタル施策の企画、/キャンペーン発案とコピー。/ブランドの目標から/表現の方向性を導きます。"], "視覺設計": ["Visual Design", "ビジュアルデザイン"], "官網、活動網頁、平面印刷、商業插畫，讓品牌的樣貌清楚一致。": ["Websites, campaign pages, print and illustration that keep a brand clear and consistent.", "公式サイト、特設ページ、/印刷物、商業イラスト。/ブランドの姿を/明快に統一します。"], "動態互動": ["Motion & Interaction", "モーション＆インタラクション"], "廣告創意與RichMedia動態製作，協同技術團隊把畫面實現。": ["Ad creative and Rich Media motion, brought to life together with developers.", "広告クリエイティブと/リッチメディア制作。/技術チームと共に/画面を形にします。"], "我的軌跡": ["My Trajectory", "私の軌跡"], "出現在這個宇宙中": ["Appeared in this universe", "この宇宙に現れる"], "復興商工美工科": ["Fu-Hsin Trade & Arts School · Fine Arts", "復興商工 美工科"], "打下美術基礎。": ["Built the foundations of art.", "美術の基礎を築く。"], "景文科技大學視覺傳達設計系": ["Jinwen University of Science and Technology · Visual Communication Design", "景文科技大学 /ビジュアル・コミュニケーション・デザイン学科"], "主修廣告傳播與視覺傳達。": ["Majored in advertising and visual communication.", "広告コミュニケーションと/視覚伝達を専攻。"], "邁格數位設計｜互動視覺設計": ["邁格數位｜Interactive Visual Designer", "邁格數位｜/インタラクティブデザイナー"], "媒體素材、Flash動畫與商業插畫。": ["Media assets, Flash animation and commercial illustration.", "媒体素材、/Flashアニメーション、/商業イラスト。"], "智威湯遜JWT｜資深創意設計": ["JWT｜Senior Creative Designer", "JWT｜/シニアクリエイティブデザイナー"], "與傳統廣告協同發想數位創意，規劃並執行視覺。": ["Developed digital ideas alongside traditional advertising teams; planned and executed the visuals.", "従来型広告のチームと/デジタル企画を発案し、/ビジュアルを設計・制作。"], "遊戲刺客｜資深設計": ["遊戲刺客｜Senior Designer", "遊戲刺客｜シニアデザイナー"], "遊戲官網與活動頁、廣告及平面美術。": ["Game websites, event pages, advertising and print art.", "ゲーム公式サイトや特設ページ、/広告と平面アート。"], "上海ACMEinnovative｜資深互動創意指導": ["ACME innovative, Shanghai｜Senior Interactive Creative Director", "上海 ACME innovative｜/シニア・インタラクティブ・/クリエイティブディレクター"], "創意策略與視覺指導，帶領小型團隊。REMYMARTINCLUB案例獲網易2012經典案例賞。": ["Creative strategy and art direction, leading a small team. REMY MARTIN CLUB won a NetEase 2012 Classic Case Award.", "クリエイティブ戦略と/アートディレクションを担当し、/小チームを統率。/REMY MARTIN CLUBが/NetEase 2012/優秀事例賞を受賞。"], "inntyTaiwan｜創意總監": ["innty Taiwan｜Creative Director", "innty Taiwan｜/クリエイティブディレクター"], "主導行動RichMedia廣告的創意發想與版型規劃，讓品牌訊息在手機上能看、能滑、能玩。": ["Led concepts and format design for mobile Rich Media ads, so brand messages could be watched, swiped and played.", "モバイル向けリッチメディア広告の/企画とフォーマット設計を主導。/見て、スワイプして、/遊べる広告を。"], "禾多移動｜創意總監": ["禾多移動｜Creative Director", "禾多移動｜/クリエイティブディレクター"], "帶領RichMedia行動廣告的創意與視覺，持續開發透明影片、滑卡、分層捲動等互動版型。": ["Leading creative and visuals for Rich Media mobile ads, developing formats such as transparent video, card swipes and layered scrolling.", "リッチメディア広告の/クリエイティブとビジュアルを統括。/透過動画、カードスワイプ、/レイヤースクロールなどの/フォーマットを開発。"], "平面設計": ["Graphic Design", "グラフィックデザイン"], "網頁設計": ["Web Design", "ウェブデザイン"], "RichMedia動態": ["Rich Media Motion", "リッチメディア"], "插畫": ["Illustration", "イラスト"], "聯絡方式": ["Contact", "お問い合わせ"], "歡迎合作、邀稿或聊聊作品。": ["Open to collaborations, commissions, or a chat about the work.", "お仕事のご依頼や/作品のお話、/お気軽にどうぞ。"], "封面": ["Cover", "表紙"], "概念": ["Concept", "コンセプト"], "關於": ["About", "プロフィール"], "軌跡": ["Journey", "軌跡"], "聯絡": ["Contact", "連絡先"], "空間與燈具摺頁": ["Space & Lighting Brochure", "空間・照明リーフレット"], "HILTI產品主視覺": ["HILTI Product Key Visual", "HILTI 製品キービジュアル"], "2019新年賀卡": ["2019 New Year Card", "2019年 年賀カード"], "活動邀請卡": ["Event Invitation", "イベント招待状"], "廣告海報精選": ["Selected Ad Posters", "広告ポスター選"], "PUMAINFUSE主視覺": ["PUMA INFUSE Key Visual", "PUMA INFUSE キービジュアル"], "印刷設計": ["Print design", "印刷デザイン"], "平面廣告": ["Print advertising", "平面広告"], "賀卡設計": ["Card design", "カードデザイン"], "邀請卡設計": ["Invitation design", "招待状デザイン"], "海報與主視覺": ["Posters & key visuals", "ポスター・キービジュアル"], "Innodisk虛擬展覽": ["Innodisk Virtual Exhibit", "Innodisk バーチャル展示会"], "手機版網站": ["Mobile website", "モバイルサイト"], "互動網站": ["Interactive website", "インタラクティブサイト"], "貝因美官方網站": ["Beingmate Official Website", "Beingmate 公式サイト"], "官網設計": ["Official website", "公式サイト"], "活動網頁": ["Campaign page", "キャンペーンページ"], "PHILIPS活動頁": ["PHILIPS Campaign Page", "PHILIPS キャンペーン"], "OnStar安吉星": ["OnStar China", "OnStar 中国"], "活動頁與Banner": ["Campaign page & banners", "特設ページ・バナー"], "活動與電商頁面": ["Campaign & E-commerce Pages", "キャンペーン・ECページ"], "行動廣告設計": ["Mobile ad design", "モバイル広告"], "雙11主視覺插畫": ["Double 11 Key Illustration", "ダブルイレブン メインイラスト"], "手繪漫畫插畫": ["Hand-drawn Comics", "手描き漫画イラスト"], "人物情境插畫": ["Character Scenes", "人物シチュエーションイラスト"], "角色插畫": ["Character illustration", "キャラクターイラスト"], "TheBalvenie單一麥芽": ["The Balvenie Single Malt", "The Balvenie シングルモルト"], "母親節代言人廣告": ["Mother's Day Ambassador Ad", "母の日 アンバサダー広告"], "小美人魚電影廣告": ["The Little Mermaid Film Ad", "映画『リトル・マーメイド』広告"], "蟻人與黃蜂女：量子狂熱": ["Ant-Man and the Wasp: Quantumania", "アントマン＆ワスプ：クアントマニア"], "穿搭互動廣告": ["Interactive Styling Ad", "コーデ体験型広告"], "BMWX5鉑金版": ["BMW X5 Platinum Edition", "BMW X5 プラチナエディション"], "BMWX6鉑金版": ["BMW X6 Platinum Edition", "BMW X6 プラチナエディション"], "豪神娛樂城鎮瀾宮聯名": ["豪神娛樂城 × Jenn Lann Temple", "豪神娛樂城 × 鎮瀾宮コラボ"], "Nicorette尼古清": ["Nicorette", "ニコレット"], "魔靈召喚12週年": ["Summoners War 12th Anniversary", "サマナーズウォー 12周年"], "光泉好物": ["Kuang Chuan Goods", "光泉 おすすめ品"], "北海鱈魚絲": ["北海 Shredded Cod", "北海 さきいか鱈"], "豪神精品魚機": ["豪神 Fishing Arcade", "豪神 フィッシングゲーム"], "有春娛樂城": ["有春娛樂城 Casino", "有春娛樂城"], "空之軌跡the2nd": ["Trails in the Sky 2nd", "空の軌跡 the 2nd"], "動物迷城BacktotheDawn": ["Back to the Dawn", "Back to the Dawn"], "SKECHERS舒適革命": ["SKECHERS Comfort Revolution", "SKECHERS コンフォート革命"], "關閉": ["Close", "閉じる"], "再看一次": ["Replay", "もう一度"]};
 const key=t=>t.replace(/\s/g,''),root=document.documentElement;
 const fonts=document.createElement('link');fonts.rel='stylesheet';fonts.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@700&display=swap';
 const bar=document.createElement('nav');bar.className='lang';bar.setAttribute('aria-label','Language');
@@ -1617,6 +1692,13 @@ set(['en','ja'].includes(saved)?saved:'zh-Hant');
 .lang button{width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:7px 9px!important}
 .lang button+button{border-left:0}
 .lang button::after{left:10px;right:11px;bottom:2px}
+</style>
+<style>
+#brand{--ac:#c8a8ff}
+#brand h2::before{content:"星環｜辨識彼此的記號"}
+html[lang="en"] #brand h2::before{content:"Rings｜Marks we know each other by"}
+html[lang="ja"] #brand h2::before{content:"リング｜互いを見分けるしるし"}
+#brand::before{background:radial-gradient(ellipse at 18% 40%,rgba(170,130,255,.22),transparent 55%)}
 </style>
 <style>
 html.gated{overflow:hidden}
