@@ -796,11 +796,12 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
   addEventListener('wheel',e=>{
     if(e.ctrlKey||document.querySelector('dialog[open]')||Math.abs(e.deltaY)<=Math.abs(e.deltaX))return;
     const now=performance.now(),tail=now<quiet;
-    if(flying||tail){e.preventDefault();quiet=now+180;return}
+    if(flying){e.preventDefault();quiet=now+180;return}
     const sec=document.getElementById('story'),a=sec.offsetTop,z=a+sec.offsetHeight-innerHeight;
     const dy=e.deltaY*(e.deltaMode===1?32:1),from=glide===null?scrollY:glide;
+    if(tail){e.preventDefault();quiet=now+180;return}
     if(from>=a-2&&from<=z+2&&(dy>0?from<z-2:from>a+2)){
-      e.preventDefault();quiet=now+180;
+      e.preventDefault();
       const idle=glide===null;
       glide=Math.max(a,Math.min(z,from+dy*1.25));
       if(idle){
@@ -811,7 +812,7 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
           if(Math.abs(glide-y)<.6)y=glide;
           scrollTo(0,y);
           if(y!==glide)return requestAnimationFrame(run);
-          glide=null;root.style.scrollSnapType='';root.style.scrollBehavior='';
+          glide=null;root.style.scrollSnapType=y>a+2&&y<z-2?'none':'';root.style.scrollBehavior='';
         })(last);
       }
       return;
@@ -1700,7 +1701,7 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) .me .line{text-
   const draw=row=>{
     const n=row.cards.length,w=row.cards[0].offsetWidth||240,R=w*3,D=w*3.4,step=2*Math.atan((w/2-.6)/R);
     row.cards.forEach((k,i)=>{
-      const u=((i+row.pos+n/2)%n+n)%n-n/2,a=u*step,m=Math.abs(a),b=m-step/2,on=b<=0||(R*(1-Math.cos(m))+w/2*Math.sin(m)<R*1.09&&R*Math.sin(b)*D/(D-R*(1-Math.cos(b)))<innerWidth*.62);
+      const u=((i+row.pos+n/2)%n+n)%n-n/2,a=u*step,m=Math.abs(a),b=m-step/2,on=b<=0||(m<1.75&&R*(1-Math.cos(m))+w/2*Math.sin(m)<R*1.09&&R*Math.sin(b)*D/(D-R*(1-Math.cos(b)))<innerWidth*.62);
       k.style.transform=!on?'scale(0)':`translate3d(${(R*Math.sin(a)).toFixed(2)}px,0,${(R*(1-Math.cos(a))).toFixed(2)}px) rotateY(${(-a*180/Math.PI).toFixed(3)}deg)`;
       k.style.visibility=on?'visible':'hidden';
     });
