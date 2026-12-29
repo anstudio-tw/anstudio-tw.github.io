@@ -188,7 +188,7 @@ header.seen .stage .word{animation:word 1.6s .5s cubic-bezier(.8,0,.15,1) both}
 <i class="ly shade"></i>
 <img class="ly tri" style="--d:46" src="img/tri.webp" alt="">
 <img class="ly ring" style="--d:26" src="img/ring.webp" alt="">
-<div class="ly word" style="--d:34" role="img" aria-label="宇宙恆定"><img class="haze" src="img/title.webp" alt=""><img class="up" src="img/title-line.webp" alt=""><img class="dn" src="img/title-line.webp" alt=""><img class="g g1" style="clip-path:polygon(33.33% 41.00%,33.33% 55.67%,41.15% 55.67%,45.03% 41.00%)" src="img/title-line.webp" alt=""><img class="g g2" style="clip-path:polygon(45.03% 41.00%,41.15% 55.67%,48.85% 55.67%,49.53% 51.67%,50.83% 51.33%,50.73% 48.96%,52.03% 44.58%,52.14% 41.00%)" src="img/title-line.webp" alt=""><img class="g g3" style="clip-path:polygon(52.14% 41.00%,52.03% 44.58%,50.73% 48.96%,50.83% 51.33%,49.53% 51.67%,48.85% 55.67%,55.62% 55.67%,56.12% 51.67%,56.90% 48.12%,57.71% 44.67%,57.81% 41.00%)" src="img/title-line.webp" alt=""><img class="g g4" style="clip-path:polygon(57.81% 41.00%,57.71% 44.67%,56.90% 48.12%,56.12% 51.67%,55.62% 55.67%,66.67% 55.67%,66.67% 41.00%)" src="img/title-line.webp" alt=""><i class="flare"></i></div>
+<div class="ly word" style="--d:34" role="img" aria-label="宇宙恆定"><img class="haze" src="img/title.webp" alt=""><img class="up" src="img/title-line.webp" alt=""><img class="dn" src="img/title-line.webp" alt=""><svg class="tail" viewBox="0 0 1920 1200" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tailg" gradientUnits="userSpaceOnUse" x1="0" y1="900" x2="0" y2="2200"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="#fff" stop-opacity=".62"/><stop offset=".6" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><path d="M608.6 900L26.5 2200M1273.5 900L1858.5 2200" fill="none" stroke="url(#tailg)" stroke-width="3.6"/></svg><img class="g g1" style="clip-path:polygon(33.33% 41.00%,33.33% 55.67%,41.15% 55.67%,45.03% 41.00%)" src="img/title-line.webp" alt=""><img class="g g2" style="clip-path:polygon(45.03% 41.00%,41.15% 55.67%,48.85% 55.67%,49.53% 51.67%,50.83% 51.33%,50.73% 48.96%,52.03% 44.58%,52.14% 41.00%)" src="img/title-line.webp" alt=""><img class="g g3" style="clip-path:polygon(52.14% 41.00%,52.03% 44.58%,50.73% 48.96%,50.83% 51.33%,49.53% 51.67%,48.85% 55.67%,55.62% 55.67%,56.12% 51.67%,56.90% 48.12%,57.71% 44.67%,57.81% 41.00%)" src="img/title-line.webp" alt=""><img class="g g4" style="clip-path:polygon(57.81% 41.00%,57.71% 44.67%,56.90% 48.12%,56.12% 51.67%,55.62% 55.67%,66.67% 55.67%,66.67% 41.00%)" src="img/title-line.webp" alt=""><i class="flare"></i></div>
 <p class="ly owner" style="--d:34">Justan Chen’s Portfolio</p>
 </div>
 <nav class="top"><a href="#concept">概念</a><a href="#works">作品</a><a href="#contact">聯絡</a></nav>
@@ -1967,6 +1967,14 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 .dots .subs a:nth-child(4){--c:#5ff0d0;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%203.5L21%2012L5%2020.5Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
 .dots .subs a:nth-child(5){--c:#ff9ad5;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%200L13.6%208.2L20.5%203.5L15.8%2010.4L24%2012L15.8%2013.6L20.5%2020.5L13.6%2015.8L12%2024L10.4%2015.8L3.5%2020.5L8.2%2013.6L0%2012L8.2%2010.4L3.5%203.5L10.4%208.2Z%27/%3E%3C/svg%3E")}
 @media(max-width:700px){.dots .subs a::after,.dots .subs a[aria-current]::after{width:9px;height:9px;margin-inline:-2px}}
+</style>
+<style>
+/* 標題兩側下方的線：延伸得更長並逐漸淡出（原圖的線只留到 75% 高度，之後由漸層線接手） */
+.word .dn{clip-path:inset(55.67% 0 25% 0)}
+.word .haze{-webkit-mask-image:linear-gradient(#000 66%,transparent 76%);mask-image:linear-gradient(#000 66%,transparent 76%)}
+.word .tail{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 4px rgba(183,140,255,.5))}
+@media(prefers-reduced-motion:no-preference){.word .tail{opacity:0}.seen .word .tail{animation:tailIn 1s 1.2s ease-out both}}
+@keyframes tailIn{to{opacity:1}}
 </style>
 </body>
 </html>
