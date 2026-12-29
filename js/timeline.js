@@ -133,7 +133,7 @@
     const rnd=(i,j)=>{const v=Math.sin(i*91.7+j*47.3)*43758.5;return v-Math.floor(v)};
     story.classList.add('gems');
     const gems=nodes().map((_,n)=>{
-      const g=make('g',{},svg);g.style.filter='drop-shadow(0 0 5px #b78cff)';
+      const g=make('g',{},svg);g.style.filter='drop-shadow(0 0 5px #b78cff)';g.style.display='none'; // 定位前先藏著
       const whole=make('polygon',{...skin,points:`0,${-R} ${R},0 0,${R} ${-R},0`},g);
       const ring=make('circle',{r:1,fill:'none',stroke:'#cfe9ff','stroke-width':1,opacity:0},g);
       const bits=rim.map((a,i)=>{
