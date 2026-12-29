@@ -77,7 +77,11 @@
     site.onFrame(now=>{
       const dt=Math.min(.05,Math.max(0,now-then)/1000);then=now;
       boost*=Math.exp(-dt*3);
-      due+=dt*(16+12*boost);
+      // 封面不噴發，離開封面一半後才漸漸點燃
+      const lit=clamp((scrollY/header.offsetHeight-.5)/.4);
+      cv.style.opacity=lit;
+      if(!lit){list.length=0;due=0;g.clearRect(0,0,W,H);return}
+      due+=dt*(16+12*boost)*lit;
       for(;due>=1;due--)spawn(OX,OY,-Math.PI/2+(R()-R())*.42,110+R()*R()*200*(1+boost*.2),.28+R()*.42,R()<.06);
       g.clearRect(0,0,W,H);
       for(let i=list.length-1;i>=0;i--){
