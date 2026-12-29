@@ -1954,5 +1954,19 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   addEventListener('scroll',wake,{passive:true});
 }
 </script>
+<style>
+/* 作品細項：各單元代表色的星芒與幾何形 */
+.dots .subs a::after,.dots .subs a[aria-current]::after{width:13px;height:13px;margin-inline:-2.5px;border-radius:0;background:var(--c);box-shadow:none;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat;opacity:.55;transition:opacity .4s,transform .8s cubic-bezier(.8,0,.15,1)}
+.dots .subs a:hover::after{opacity:1;box-shadow:none;transform:rotate(90deg) scale(1.2)}
+.dots .subs a[aria-current]::after{opacity:1;transform:rotate(180deg) scale(1.4)}
+.dots .subs a[aria-current] span{color:var(--c)}
+.dots .subs a:nth-child(4)[aria-current]::after{transform:rotate(360deg) scale(1.4)}
+.dots .subs a:nth-child(1){--c:#ffb27a;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%200C13%208%2016%2011%2024%2012C16%2013%2013%2016%2012%2024C11%2016%208%2013%200%2012C8%2011%2011%208%2012%200Z%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(2){--c:#c8a8ff;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%272.2%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(3){--c:#8fb4ff;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203L21%2012L12%2021L3%2012Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(4){--c:#5ff0d0;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%203.5L21%2012L5%2020.5Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(5){--c:#ff9ad5;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%200L13.6%208.2L20.5%203.5L15.8%2010.4L24%2012L15.8%2013.6L20.5%2020.5L13.6%2015.8L12%2024L10.4%2015.8L3.5%2020.5L8.2%2013.6L0%2012L8.2%2010.4L3.5%203.5L10.4%208.2Z%27/%3E%3C/svg%3E")}
+@media(max-width:700px){.dots .subs a::after,.dots .subs a[aria-current]::after{width:9px;height:9px;margin-inline:-2px}}
+</style>
 </body>
 </html>
