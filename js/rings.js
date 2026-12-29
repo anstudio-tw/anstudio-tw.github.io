@@ -3,12 +3,12 @@
   const box=document.querySelector('#works .works'),src=[...box.querySelectorAll(':scope>.work')];
   const still=matchMedia('(prefers-reduced-motion:reduce)').matches,dlg=document.querySelector('dialog.pv');
   const half=Math.ceil(src.length/2),STEP=Math.PI/6;
-  const rows=[src,[...src.slice(half),...src.slice(0,half)]].map((list,r)=>{
+  const rows=[src.slice(0,half),src.slice(half)].map((list,r)=>{
     const el=document.createElement('div');el.className='wring';
     const cards=[];
     for(let c=0;c<Math.ceil(24/list.length);c++)list.forEach(o=>{
       const k=o.cloneNode(true);k.classList.remove('pj');
-      if(c||r){k.tabIndex=-1;k.setAttribute('aria-hidden','true')}
+      if(c){k.tabIndex=-1;k.setAttribute('aria-hidden','true')}
       k.onclick=()=>{if(!row.moved)o.click()};el.append(k);cards.push(k);
     });
     box.append(el);

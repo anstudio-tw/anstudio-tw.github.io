@@ -7,20 +7,21 @@ site.videos=["Häagen-Dazs Spoon Crush", "The Balvenie 單一麥芽", "PUMA Teve
 // 作品：[檔名, 標題, 類型, [內頁圖片]]
 site.works={
   gfx:[
-    ["moon", "中秋主視覺", "節慶主視覺", ["w/moon0.webp"]],
-    ["horse", "2026 馬年賀圖", "節慶主視覺", ["w/horse0.webp"]],
-    ["womensday", "女王節主視覺", "節慶主視覺", ["w/womensday0.webp"]],
-    ["lighting", "空間與燈具摺頁", "印刷設計", ["w/lighting0.webp", "w/lighting1.webp"]],
-    ["hilti", "HILTI 產品主視覺", "平面廣告", ["w/hilti0.webp"]],
-    ["card", "2019 新年賀卡", "賀卡設計", ["w/card0.webp", "w/card1.webp"]],
-    ["invite", "活動邀請卡", "邀請卡設計", ["w/invite0.webp"]],
-    ["poster", "廣告海報精選", "海報與主視覺", ["w/poster0.webp", "w/poster1.webp", "w/poster2.webp"]],
+    // 平面設計的順序就是圓環排列：前 7 件在上環，後 7 件在下環（第一件開場時在正中間）
     ["infuse", "PUMA INFUSE 主視覺", "海報與主視覺", ["w/mobile2.webp"]],
-    ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp", "w/avivid3.webp", "w/avivid4.webp", "w/avivid5.webp", "w/avivid6.webp"]],
-    ["camping", "露營手冊 Banner", "Banner 設計", ["w/camping0.webp"]],,
+    ["moon", "中秋主視覺", "節慶主視覺", ["w/moon0.webp"]],
     ["champ", "冠軍生醫 廣告系列", "社群廣告", ["w/champ0.webp", "w/champ1.webp", "w/champ2.webp"]],
+    ["forum", "未來行銷分享會", "活動主視覺", ["w/forum0.webp"]],
+    ["horse", "2026 馬年賀圖", "節慶主視覺", ["w/horse0.webp"]],
+    ["hilti", "HILTI 產品主視覺", "平面廣告", ["w/hilti0.webp"]],
+    ["camping", "露營手冊 Banner", "Banner 設計", ["w/camping0.webp"]],
     ["promessa", "點睛品 PROMESSA", "Banner 設計", ["w/promessa0.webp", "w/promessa1.webp", "w/promessa2.webp", "w/promessa3.webp"]],
-    ["forum", "未來行銷分享會", "活動主視覺", ["w/forum0.webp"]]
+    ["womensday", "女王節主視覺", "節慶主視覺", ["w/womensday0.webp"]],
+    ["invite", "活動邀請卡", "邀請卡設計", ["w/invite0.webp"]],
+    ["card", "2019 新年賀卡", "賀卡設計", ["w/card0.webp", "w/card1.webp"]],
+    ["poster", "廣告海報精選", "海報與主視覺", ["w/poster0.webp", "w/poster1.webp", "w/poster2.webp"]],
+    ["lighting", "空間與燈具摺頁", "印刷設計", ["w/lighting0.webp", "w/lighting1.webp"]],
+    ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp", "w/avivid3.webp", "w/avivid4.webp", "w/avivid5.webp", "w/avivid6.webp"]]
   ],
   brand:[
     ["muses", "MUSES MARKETING 名片", "名片設計", ["w/muses0.webp"]],
@@ -38,7 +39,7 @@ site.works={
     ["disney", "Disney baby", "官網設計", ["w/disney0.webp"]],
     ["campaign", "活動與電商頁面", "網頁設計", ["w/campaign0.webp", "w/campaign1.webp", "w/campaign2.webp", "w/campaign3.webp", "w/campaign4.webp"]],
     ["cla", "Mercedes-Benz CLA", "行動廣告設計", ["w/mobile0.webp"]],
-    ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]],,
+    ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]],
     ["olay", "OLAY CC 霜活動頁", "活動網頁", ["w/olay0.webp"]]
   ],
   ill:[
