@@ -21,8 +21,8 @@
     b.innerHTML=`<span class="art"><img src="w/${key}.webp" alt="" loading="lazy"></span><strong>${title}</strong><small>${kind}</small>`;
     b.onclick=()=>{
       dlg.classList.toggle('web',box.dataset.g==='web');
-      dlg.classList.toggle('stack',key==='lighting');
-      dlg.classList.toggle('quad',key==='double11'||key==='promessa');
+      dlg.classList.toggle('stack',key==='lighting'||key==='sticker'||key==='timetraveler');
+      dlg.classList.toggle('quad',key==='double11'||key==='promessa'||key==='tdf');
       $('#dt',dlg).textContent=title;
       $('#dm',dlg).textContent=kind;
       $('.gal',dlg).innerHTML=imgs.map((u,n)=>`<img src="${u}" alt="${title} ${n+1}"${key==='olay'||key==='taishin'?' data-long':''}>`).join('');

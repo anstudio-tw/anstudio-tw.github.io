@@ -131,4 +131,10 @@ site.dict={
   "台新公益活動頁": ["Taishin Charity Campaign", "台新公益 特設ページ"],
   "永豐金證券大戶投": ["SinoPac Securities DAWHO", "永豐金證券 大戶投"],
   "波拉西亞戰記": ["Wars of Prasia", "ウォーズ オブ プラシア"],
+  "環法百年主視覺": ["Tour de France 100th Key Visuals", "ツール・ド・フランス100回記念ビジュアル"],
+  "中國銀聯官方網站": ["China UnionPay Official Site", "中国銀聯 公式サイト"],
+  "TheTimeTraveler": ["The Time Traveler", "The Time Traveler"],
+  "LOGO提案": ["Logo Proposal", "ロゴ提案"],
+  "原創角色貼圖": ["Original Character Stickers", "オリジナルキャラクタースタンプ"],
+  "側臉素描": ["Profile Sketch", "横顔のスケッチ"],
 };
