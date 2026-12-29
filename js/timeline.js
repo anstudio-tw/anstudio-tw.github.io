@@ -64,16 +64,35 @@
     spine.classList.toggle('hero',r.top<h*.4&&r.bottom>h*.6);
   };
 
-  // 星芒尾跡：微弱光點不斷向上噴發，捲動時亮一點
+  // 星芒尾跡：像仙女棒，細短光絲向上迸射、帶弧度，偶爾在末端再分岔；捲動時更旺
   if(!calm){
-    const box=document.createElement('b');box.className='sparks';
-    for(let k=0;k<16;k++){
-      const q=n=>(k*n)%1,d=1.8+q(.618)*1.9,i=document.createElement('i');
-      i.style.cssText=`--x:${((q(.754)-.5)*44).toFixed(1)}px;--h:${(55+q(.381)*105).toFixed(0)}px;--s:${(2+q(.273)*2).toFixed(1)}px;--d:${d.toFixed(2)}s;--w:${(-d*q(.143*3)).toFixed(2)}s`;
-      box.append(i);
-    }
-    spine.append(box);
-    let t=0;site.onScroll(()=>{box.classList.add('go');clearTimeout(t);t=setTimeout(()=>box.classList.remove('go'),220)});
+    const cv=document.createElement('canvas'),g=cv.getContext('2d'),W=260,H=240,OX=130,OY=190;
+    const d=Math.min(devicePixelRatio||1,2);
+    cv.className='sparks';cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);g.lineCap='round';
+    spine.append(cv);
+    const R=Math.random,list=[];
+    let boost=0,due=0,then=performance.now();
+    const spawn=(x,y,a,v,life,fork)=>list.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,t:0,life,fork});
+    site.onScroll(()=>boost=1);
+    site.onFrame(now=>{
+      const dt=Math.min(.05,Math.max(0,now-then)/1000);then=now;
+      boost*=Math.exp(-dt*3);
+      due+=dt*(42+34*boost);
+      for(;due>=1;due--)spawn(OX,OY,-Math.PI/2+(R()-R())*1.35,130+R()*R()*290*(1+boost*.2),.28+R()*.46,R()<.18);
+      g.clearRect(0,0,W,H);
+      for(let i=list.length-1;i>=0;i--){
+        const p=list[i];p.t+=dt;
+        if(p.t>=p.life){
+          if(p.fork)for(let k=0;k<4;k++)spawn(p.x,p.y,R()*6.283,30+R()*55,.1+R()*.14,false);
+          list.splice(i,1);continue;
+        }
+        const drag=Math.exp(-dt*2.6);p.vx*=drag;p.vy=p.vy*drag+90*dt;
+        p.x+=p.vx*dt;p.y+=p.vy*dt;
+        const k=1-p.t/p.life,al=Math.min(1,k*1.5)*(.75+.25*R());
+        g.strokeStyle=`rgba(${k>.6?'255,255,255':'170,222,255'},${al.toFixed(3)})`;
+        g.lineWidth=.7+k*.8;g.beginPath();g.moveTo(p.x-p.vx*.06,p.y-p.vy*.06);g.lineTo(p.x,p.y);g.stroke();
+      }
+    });
   }
 
   // 公司標誌：飄在經歷的另一側
