@@ -15,13 +15,15 @@ site.works={
     ["horse", "2026 馬年賀圖", "節慶主視覺", ["w/horse0.webp"]],
     ["hilti", "HILTI 產品主視覺", "平面廣告", ["w/hilti0.webp"]],
     ["camping", "露營手冊 Banner", "Banner 設計", ["w/camping0.webp"]],
+    ["aimedia", "AI 自媒體原創星浪計劃", "活動主視覺", ["w/aimedia0.webp"]],
     ["promessa", "點睛品 PROMESSA", "Banner 設計", ["w/promessa0.webp", "w/promessa1.webp", "w/promessa2.webp", "w/promessa3.webp"]],
     ["womensday", "女王節主視覺", "節慶主視覺", ["w/womensday0.webp"]],
     ["invite", "活動邀請卡", "邀請卡設計", ["w/invite0.webp"]],
     ["card", "2019 新年賀卡", "賀卡設計", ["w/card0.webp", "w/card1.webp"]],
     ["poster", "廣告海報精選", "海報與主視覺", ["w/poster0.webp", "w/poster1.webp", "w/poster2.webp"]],
     ["lighting", "空間與燈具摺頁", "印刷設計", ["w/lighting0.webp", "w/lighting1.webp"]],
-    ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp", "w/avivid3.webp", "w/avivid4.webp", "w/avivid5.webp", "w/avivid6.webp"]]
+    ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp", "w/avivid3.webp", "w/avivid4.webp", "w/avivid5.webp", "w/avivid6.webp"]],
+    ["festival", "Innity 節慶主視覺", "節慶主視覺", ["w/festival0.webp", "w/festival1.webp", "w/festival2.webp"]]
   ],
   brand:[
     ["muses", "MUSES MARKETING 名片", "名片設計", ["w/muses0.webp"]],
@@ -40,7 +42,10 @@ site.works={
     ["campaign", "活動與電商頁面", "網頁設計", ["w/campaign0.webp", "w/campaign1.webp", "w/campaign2.webp", "w/campaign3.webp", "w/campaign4.webp"]],
     ["cla", "Mercedes-Benz CLA", "行動廣告設計", ["w/mobile0.webp"]],
     ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]],
-    ["olay", "OLAY CC 霜活動頁", "活動網頁", ["w/olay0.webp"]]
+    ["olay", "OLAY CC 霜活動頁", "活動網頁", ["w/olay0.webp"]],
+    ["taishin", "台新公益活動頁", "活動網頁", ["w/taishin0.webp"]],
+    ["sinopac", "永豐金證券 大戶投", "行動廣告設計", ["w/sinopac0.webp"]],
+    ["prasia", "波拉西亞戰記", "行動廣告設計", ["w/prasia0.webp"]]
   ],
   ill:[
     ["hanfu", "旗袍少女", "人物插畫", ["w/hanfu0.webp"]],

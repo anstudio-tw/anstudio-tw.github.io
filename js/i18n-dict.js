@@ -126,4 +126,9 @@ site.dict={
   "未來行銷分享會": ["Future Marketing Forum", "未来のマーケティング勉強会"],
   "活動主視覺": ["Event Key Visual", "イベントキービジュアル"],
   "OLAYCC霜活動頁": ["OLAY CC Cream Campaign", "OLAY CC クリーム特設ページ"],
+  "AI自媒體原創星浪計劃": ["AI Creator Program", "AIセルフメディア育成プログラム"],
+  "Innity節慶主視覺": ["Innity Festive Key Visuals", "Innity 季節のキービジュアル"],
+  "台新公益活動頁": ["Taishin Charity Campaign", "台新公益 特設ページ"],
+  "永豐金證券大戶投": ["SinoPac Securities DAWHO", "永豐金證券 大戶投"],
+  "波拉西亞戰記": ["Wars of Prasia", "ウォーズ オブ プラシア"],
 };
