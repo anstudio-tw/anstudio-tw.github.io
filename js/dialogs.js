@@ -9,6 +9,8 @@
       box.style.setProperty('--nw',im.naturalWidth+'px');
       im.replaceWith(box);box.append(im);
     }
+    // 方形圖占的面積大，縮一級
+    if(Math.abs(im.naturalWidth/im.naturalHeight-1)<.12)im.classList.add('sq');
     // 橫幅長圖給較寬的顯示空間
     if(im.naturalWidth>im.naturalHeight*2)im.classList.add('pano');
   },true);
