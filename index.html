@@ -1976,5 +1976,16 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
 @media(prefers-reduced-motion:no-preference){.word .tail{opacity:0}.seen .word .tail{animation:tailIn 1s 1.2s ease-out both}}
 @keyframes tailIn{to{opacity:1}}
 </style>
+<style>
+/* 作品細項的圖形用圓角長框收在一起 */
+.dots .subs>div{position:relative;padding:0;transition:padding .7s cubic-bezier(.8,0,.15,1)}
+.dots.works-open .subs>div{padding:5px 0}
+.dots .subs>div::before{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;box-sizing:border-box;border:1px solid rgba(255,255,255,.34);border-radius:99px;background:rgba(0,0,0,.42)}
+.dots .subs a{position:relative}
+.dots .subs a[aria-current]::after{transform:rotate(180deg) scale(1.15)}
+.dots .subs a:nth-child(4)[aria-current]::after{transform:rotate(360deg) scale(1.1)}
+.dots .subs a:hover::after{transform:rotate(90deg) scale(1.1)}
+@media(max-width:700px){.dots .subs>div::before{width:14px}.dots.works-open .subs>div{padding:4px 0}.dots .subs a::after,.dots .subs a[aria-current]::after{margin-inline:-.5px}}
+</style>
 </body>
 </html>
