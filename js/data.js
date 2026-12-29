@@ -7,7 +7,7 @@ site.videos=["Häagen-Dazs Spoon Crush", "The Balvenie 單一麥芽", "PUMA Teve
 // 作品：[檔名, 標題, 類型, [內頁圖片]]
 site.works={
   gfx:[
-    // 平面設計的順序就是圓環排列：前 7 件在上環，後 7 件在下環（第一件開場時在正中間）
+    // 平面設計的順序就是圓環排列：前半在上環，後半在下環（第一件開場時在正中間）
     ["infuse", "PUMA INFUSE 主視覺", "海報與主視覺", ["w/mobile2.webp"]],
     ["moon", "中秋主視覺", "節慶主視覺", ["w/moon0.webp"]],
     ["champ", "冠軍生醫 廣告系列", "社群廣告", ["w/champ0.webp", "w/champ1.webp", "w/champ2.webp"]],
