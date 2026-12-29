@@ -1,4 +1,4 @@
-/* 跨區躍遷：星點由中心向外拉成細絲，跟著捲動速度加速、減速，到站即收 */
+/* 跨區躍遷：星芒往下飛，星點由下往上掠過拉成細絲；跟著捲動速度加速、減速，到站即收 */
 (()=>{
   if(site.calm)return;
   const {$$,clamp,coarse}=site,pages=$$('header,section,footer');
@@ -15,7 +15,7 @@
   new ResizeObserver(measure).observe(document.body);
 
   let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/2147483647;
-  const stars=Array.from({length:coarse?48:110},(_,i)=>({a:(i*2.39996)%6.28319,r:r(),l:.35+r()*.65,s:.6+r()*.8}));
+  const stars=Array.from({length:coarse?48:110},(_,i)=>({x:(i*.618034)%1,y:r(),l:.35+r()*.65,s:.6+r()*.8}));
   let last=scrollY,then=performance.now(),power=0,dir=1,drawn=false,rgb=[170,190,255];
   site.onFrame(now=>{
     const y=scrollY,dt=Math.min(64,Math.max(1,now-then))/1000,dy=y-last;last=y;then=now;
@@ -32,15 +32,16 @@
       drawn=true;
     }
     g.clearRect(0,0,w,h);g.lineCap='round';g.lineWidth=1;
-    const cx=w/2,cy=h/2,max=Math.hypot(cx,cy),col=rgb.join();
+    const col=rgb.join(),span=h*1.3;
     for(const s of stars){
-      s.r=(s.r+dir*dt*power*s.s*.55+1)%1;
-      const d=(.16+.84*s.r*s.r)*max,len=power*s.l*(24+190*s.r),x=Math.cos(s.a),z=Math.sin(s.a);
-      const x1=cx+x*d,y1=cy+z*d,x2=cx+x*(d+len),y2=cy+z*(d+len);
-      const al=power*Math.sin(Math.PI*Math.min(.92,s.r+.06))*(coarse?.42:.6);
-      const grad=g.createLinearGradient(x1,y1,x2,y2);
+      s.y=(s.y-dir*dt*power*s.s*1.3+1)%1;
+      const x=s.x*w,y1=s.y*span-h*.15,len=power*s.l*(40+170*s.s);
+      const al=power*(.35+.65*s.l)*(coarse?.4:.55);
+      // 亮端朝前進方向，尾巴拖在後面
+      const head=dir>0?y1:y1+len,tail=dir>0?y1+len:y1;
+      const grad=g.createLinearGradient(x,tail,x,head);
       grad.addColorStop(0,`rgba(${col},0)`);grad.addColorStop(1,`rgba(${col},${al.toFixed(3)})`);
-      g.strokeStyle=grad;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+      g.strokeStyle=grad;g.beginPath();g.moveTo(x,tail);g.lineTo(x,head);g.stroke();
     }
   });
 })();
