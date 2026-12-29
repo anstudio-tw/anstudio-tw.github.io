@@ -1,0 +1,93 @@
+/* 彈窗：作品內頁（.pv）與影片（.mock） */
+dialog{margin:auto;width:min(560px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);padding:24px;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(10,12,24,.7)}
+dialog button{margin-top:20px;padding:8px 20px;font:inherit;cursor:pointer}
+/* 右上角關閉 */
+dialog[open] form button{position:fixed;top:calc(16px + env(safe-area-inset-top,0px));right:20px;width:64px;height:64px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font-size:0;cursor:pointer!important;transition:transform .35s,background .35s}
+dialog[open] form button::after{content:"\00d7";font:300 56px/64px sans-serif}
+dialog[open] form button:hover,dialog[open] form button:focus-visible{background:rgba(143,220,255,.18);transform:rotate(90deg) scale(1.15)}
+
+/* ── 作品內頁 ── */
+dialog.pv{width:min(1100px,94vw);max-height:88vh}
+dialog.pv[open]{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px 0 16px;border:0;overflow:hidden;background:rgba(7,9,22,.97)}
+.pv h3,.pv #dm{margin:0;padding:0 96px;text-align:center}
+.pv .gal{flex:1;min-height:0;display:flex;align-items:center;justify-content:safe center;gap:24px;overflow:auto hidden;padding:16px 32px;scrollbar-width:thin;scrollbar-color:#4a5080 transparent;overscroll-behavior:contain}
+.pv .gal img{display:block;flex:none;margin:0;height:100%;width:auto;max-width:min(88vw,100%);object-fit:contain}
+.pv .gal .long{flex:none;height:100%;width:min(720px,88vw);overflow-y:auto;overscroll-behavior:contain}
+.pv .gal .long img{width:100%;height:auto;max-width:none}
+/* 網頁設計：圖片縮小、四周留白 */
+.pv.web .gal img{height:auto;width:auto;max-height:64vh;max-width:min(720px,64vw)}
+.pv.web .gal .long{height:72%;width:min(560px,64vw)}
+.pv.web .gal .long img{width:100%;height:auto;max-height:none;max-width:none}
+.pv.web .gal img.pano{max-width:min(1100px,100vw - 340px)}
+/* 摺頁：上下排列 */
+.pv.stack .gal{flex-direction:column;justify-content:safe center;align-items:center;gap:16px;overflow:hidden auto}
+.pv.stack .gal img{flex:0 0 auto;width:auto;height:auto;max-height:calc(50% - 8px);max-width:100%;min-height:0}
+/* 雙 11：上二下二 */
+.pv.quad .gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px;overflow:hidden;padding:16px clamp(40px,11vw,180px);place-items:center}
+.pv.quad .gal img{width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;object-fit:contain;aspect-ratio:auto}
+.pv.quad .gal img:nth-child(-n+2){object-position:right bottom;align-self:end}
+.pv.quad .gal img:nth-child(2){object-position:left bottom}
+.pv.quad .gal img:nth-child(3){object-position:right top}
+.pv.quad .gal img:nth-child(4){object-position:left top}
+@media(max-width:700px){
+  .pv.web .gal img,.pv.web .gal img.pano{max-width:calc(100vw - 100px)}
+  .pv.web .gal .long{width:74vw}
+  .pv.quad .gal{padding-inline:30px;gap:6px;align-content:center;grid-template-rows:repeat(2,auto)}
+  .pv.quad .gal img{height:auto}
+}
+
+/* ── 影片彈窗：手機框 ── */
+dialog.mock{inset:0;margin:auto;width:fit-content;height:fit-content;max-width:none;max-height:none;padding:0;overflow:visible;border:0;border-radius:0;background:transparent}
+dialog.mock::backdrop{background:rgba(0,0,0,.74)}
+.mock button{margin:0;border:0;background:#2a2f45;color:#fff;border-radius:6px;padding:4px 16px}
+.mock form button{z-index:5}
+.mock .ph{position:relative;padding:34px 12px 14px;border-radius:48px;background:#0d0f1c;border:2px solid #6b72a0;box-shadow:0 0 36px rgba(143,220,255,.18),0 24px 70px 10px rgba(0,0,0,.7),inset 0 0 0 4px #2a2f45}
+.mock .ph::before{content:"";position:absolute;top:11px;left:50%;translate:-50% 0;width:88px;height:16px;border-radius:12px;background:#000;box-shadow:inset 0 0 0 1px #2a2f45}
+.mock .ph video{display:block;width:min(calc((92vh - 56px)*9/19),360px,80vw);height:auto;max-width:none;aspect-ratio:9/19;object-fit:contain;background:#000;border-radius:28px;transition:filter .7s}
+.mock .ph:has(.rp:not([hidden])) video{filter:brightness(.42) saturate(.8)}
+/* 重播鈕：細線軌道＋繞行星點 */
+.mock .rp{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:3;display:block;width:72px;height:72px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:#fff;font:inherit;font-size:.9rem;letter-spacing:.2em;cursor:pointer}
+.mock .rp[hidden]{display:none}
+.mock .rp i{display:grid;place-items:center;width:72px;height:72px;margin-top:10px;border-radius:50%;font-style:normal;font-size:2.4rem;line-height:1;background:radial-gradient(circle,rgba(7,10,28,.55) 58%,transparent 72%);transition:transform .35s cubic-bezier(.8,0,.15,1)}
+.mock .rp svg{width:72px;height:72px;overflow:visible}
+.mock .rp .o{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1}
+.mock .rp path{fill:none;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;transition:fill .3s}
+.mock .rp .s{fill:#fff;transform-origin:40px 40px;filter:drop-shadow(0 0 4px #8fdcff)}
+.mock .rp:hover path,.mock .rp:focus-visible path{fill:#fff}
+.mock .rp:hover .o,.mock .rp:focus-visible .o{stroke:#fff}
+.mock .rp span{position:absolute;left:50%;top:calc(100% + 10px);translate:-50% 0;white-space:nowrap;font-size:.68rem;letter-spacing:.5em;text-indent:.5em;font-weight:400;color:#fff;text-shadow:0 0 8px #000,0 0 3px #000}
+@media(prefers-reduced-motion:no-preference){
+  .mock .rp:not([hidden]){animation:rpIn .9s cubic-bezier(.16,1,.3,1)}
+  .mock .rp .s{animation:rpOrbit 3.6s cubic-bezier(.65,0,.35,1) infinite}
+}
+@keyframes rpIn{from{opacity:0;scale:1.4;filter:blur(6px)}}
+@keyframes rpOrbit{to{transform:rotate(360deg)}}
+
+/* ── 左右切換案例（兩種彈窗共用） ── */
+:is(.pv,.mock) .pn button{position:fixed;top:0;bottom:0;width:clamp(72px,14vw,200px);margin:0;padding:0 16px;border:0;border-radius:0;color:#fff;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:8px;font-size:.9rem;line-height:1.4;opacity:.85;transition:opacity .4s}
+:is(.pv,.mock) .pn button:first-child{left:0;align-items:flex-start;text-align:left;background:linear-gradient(90deg,#000,rgba(0,0,0,.75) 45%,transparent)}
+:is(.pv,.mock) .pn button:last-child{right:0;align-items:flex-end;text-align:right;background:linear-gradient(270deg,#000,rgba(0,0,0,.75) 45%,transparent)}
+:is(.pv,.mock) .pn button::before{font:200 4rem/1 sans-serif;transition:translate .5s cubic-bezier(.8,0,.15,1)}
+:is(.pv,.mock) .pn button:first-child::before{content:"\2039"}
+:is(.pv,.mock) .pn button:last-child::before{content:"\203a"}
+:is(.pv,.mock) .pn button:hover,:is(.pv,.mock) .pn button:focus-visible{opacity:1}
+:is(.pv,.mock) .pn button:first-child:hover::before{translate:-8px 0}
+:is(.pv,.mock) .pn button:last-child:hover::before{translate:8px 0}
+:is(.pv,.mock) .pn button:focus{outline:none}
+:is(.pv,.mock) .pn button:focus-visible::before{text-shadow:0 0 16px #8fdcff}
+@media(max-width:700px){
+  :is(.pv,.mock) .pn button{width:44px;padding:0 8px;font-size:0}
+}
+
+/* ── 觸控裝置 ── */
+@media(hover:none),(pointer:coarse){
+  dialog[open] form button,dialog[open] form button:hover,dialog[open] form button:focus,dialog[open] form button:focus-visible{top:calc(6px + env(safe-area-inset-top,0px));right:8px;width:44px;height:44px;background:none;transform:none;outline:none;box-shadow:none}
+  dialog[open] form button::after{content:"";position:absolute;inset:11px;background:linear-gradient(45deg,transparent calc(50% - .7px),#fff 0 calc(50% + .7px),transparent 0),linear-gradient(-45deg,transparent calc(50% - .7px),#fff 0 calc(50% + .7px),transparent 0)}
+  dialog[open] form button:active{opacity:.5}
+}
+@media(max-width:700px){
+  dialog.mock{top:48px}
+  .mock .ph video{width:min(calc((100vh - 130px)*9/19),78vw,340px)}
+  @supports(height:100dvh){.mock .ph video{width:min(calc((100dvh - 130px)*9/19),78vw,340px)}}
+}

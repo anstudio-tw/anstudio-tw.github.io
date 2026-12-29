@@ -1,0 +1,76 @@
+/* 介面：右側導航、語系、音樂鈕、進入畫面、游標 */
+.dots{position:fixed;right:8px;top:50%;translate:0 -50%;z-index:6;display:grid;gap:2px;justify-items:end;justify-content:flex-end;flex-wrap:wrap;padding-top:20px}
+.dots a{display:flex;align-items:center;justify-content:flex-end;justify-items:center;gap:10px;height:30px;padding:0 6px;text-decoration:none;color:#fff;cursor:pointer}
+.dots a::after{content:"";flex:none;width:8px;height:8px;border-radius:8px;background:#fff;opacity:.45;transition:.4s}
+.dots a[aria-current]::after{height:20px;opacity:1}
+.dots a:hover::after{opacity:1;box-shadow:0 0 10px 2px #8fdcff}
+/* 其他單元標題淡淡顯示，目前單元全亮 */
+.dots span{font-size:.8rem;letter-spacing:.08em;white-space:nowrap;opacity:.32;translate:0 0;text-shadow:0 0 8px #000,0 0 4px #000;transition:opacity .4s,translate .4s}
+.dots a[aria-current] span,.dots a:hover span,.dots a:focus-visible span{opacity:1}
+.dots a.grp[aria-current] span{opacity:.75}
+.dots a.grp[aria-current]::after{height:8px;background:transparent;box-shadow:inset 0 0 0 1px #fff;opacity:.9}
+/* 作品細項：滑到作品區才展開，圓角長框收住 */
+.dots .subs{display:grid;grid-template-rows:0fr;visibility:hidden;opacity:0;margin-top:-2px;transition:grid-template-rows .7s cubic-bezier(.8,0,.15,1),opacity .5s,visibility .7s}
+.dots.works-open .subs{grid-template-rows:1fr;visibility:visible;opacity:1}
+.dots .subs>div{position:relative;overflow:hidden;min-height:0;display:grid;justify-items:end;padding:0;transition:padding .7s cubic-bezier(.8,0,.15,1)}
+.dots.works-open .subs>div{padding:5px 0}
+.dots .subs>div::before{content:"";position:absolute;right:0;top:0;bottom:0;width:20px;box-sizing:border-box;border:1px solid rgba(255,255,255,.34);border-radius:99px;background:rgba(0,0,0,.42)}
+.dots .subs a{position:relative;height:26px;margin-right:0}
+.dots .subs a span{font-size:.74rem}
+/* 各單元代表色的星芒與幾何形 */
+.dots .subs a::after,.dots .subs a[aria-current]::after{width:13px;height:13px;margin-inline:-2.5px;border-radius:0;background:var(--c);box-shadow:none;-webkit-mask:var(--s) center/contain no-repeat;mask:var(--s) center/contain no-repeat;opacity:.55;transition:opacity .4s,transform .8s cubic-bezier(.8,0,.15,1)}
+.dots .subs a[aria-current]::after{opacity:1;transform:rotate(180deg) scale(1.15)}
+.dots .subs a:nth-child(4)[aria-current]::after{transform:rotate(360deg) scale(1.1)}
+.dots .subs a:hover::after{opacity:1;box-shadow:none;transform:rotate(90deg) scale(1.1)}
+.dots .subs a[aria-current] span{color:var(--c)}
+.dots .subs a:nth-child(1){--c:#ffb27a;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%200C13%208%2016%2011%2024%2012C16%2013%2013%2016%2012%2024C11%2016%208%2013%200%2012C8%2011%2011%208%2012%200Z%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(2){--c:#c8a8ff;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%278%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%272.2%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(3){--c:#8fb4ff;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%203L21%2012L12%2021L3%2012Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(4){--c:#5ff0d0;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M5%203.5L21%2012L5%2020.5Z%27%20fill%3D%27none%27%20stroke%3D%27%23000%27%20stroke-width%3D%272%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E")}
+.dots .subs a:nth-child(5){--c:#ff9ad5;--s:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%27M12%200L13.6%208.2L20.5%203.5L15.8%2010.4L24%2012L15.8%2013.6L20.5%2020.5L13.6%2015.8L12%2024L10.4%2015.8L3.5%2020.5L8.2%2013.6L0%2012L8.2%2010.4L3.5%203.5L10.4%208.2Z%27/%3E%3C/svg%3E")}
+@media(max-width:700px){
+  .dots{right:1px;gap:0}
+  .dots span{display:none}
+  .dots a{height:20px;padding:0 3px}
+  .dots a::after{width:5px;height:5px}
+  .dots a[aria-current]::after{height:14px}
+  .dots a.grp[aria-current]::after{height:5px}
+  .dots .subs a{height:16px}
+  .dots .subs a::after,.dots .subs a[aria-current]::after{width:9px;height:9px;margin-inline:-.5px}
+  .dots .subs>div::before{width:14px}
+  .dots.works-open .subs>div{padding:4px 0}
+}
+
+/* 語系：小型黑色膠囊 */
+.lang{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:7;width:max-content;display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:0;white-space:nowrap;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.82);font:400 10px/1 "Noto Sans TC",sans-serif;letter-spacing:.1em;color:#fff}
+.lang button{position:relative;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:7px 9px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;opacity:.5;cursor:pointer;transition:opacity .4s}
+.lang button::after{content:"";position:absolute;left:10px;right:11px;bottom:2px;height:1px;background:#8fdcff;scale:0 1;transition:scale .6s cubic-bezier(.8,0,.15,1)}
+.lang button:hover,.lang button[aria-pressed="true"]{opacity:1}
+.lang button[aria-pressed="true"]::after{scale:1 1}
+dialog[open]~.lang{visibility:hidden}
+
+/* 背景音樂 */
+.snd{position:fixed;left:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:4;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(7,9,22,.6);display:flex;gap:3px;align-items:center;justify-content:center;cursor:pointer}
+.snd i{width:2px;height:6px;background:#fff}
+.snd[aria-pressed="true"] i{animation:wave 1.2s ease-in-out infinite alternate}
+.snd i:nth-child(2){animation-delay:-.4s!important}.snd i:nth-child(3){animation-delay:-.8s!important}.snd i:nth-child(4){animation-delay:-.2s!important}
+.snd:hover{border-color:#8fdcff;box-shadow:0 0 16px rgba(143,220,255,.5)}
+@keyframes wave{to{height:20px}}
+@media(max-width:700px){.snd{left:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));width:38px;height:38px}}
+
+/* 進入畫面 */
+html.gated{overflow:hidden}
+html.gated header *,html.gated header *::before,html.gated header *::after{animation-play-state:paused!important}
+#gate{position:fixed;inset:0;z-index:99;border:0;padding:0;margin:0;width:100%;height:100%;cursor:pointer;color:#fff;background:none;outline:none;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#gate i{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(20,24,52,.82),rgba(5,6,15,.97) 62%)}
+#gate svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#gate b{position:absolute;left:50%;top:46%;width:104px;height:104px;margin:-52px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,.22);border-top-color:transparent}
+#gate span{position:absolute;left:0;right:0;top:calc(46% + 88px);text-align:center;font:400 13px/1.6 "Noto Sans TC","Noto Sans JP",sans-serif;letter-spacing:.42em;text-indent:.42em;opacity:.72}
+#gate.go{pointer-events:none}
+
+/* 游標：畫在最上層，任何作品都不會蓋住它 */
+canvas.cur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:100}
+@media(pointer:fine){
+  html.has-cursor,html.has-cursor *{cursor:none!important}
+  html.has-cursor dialog,html.has-cursor dialog *{cursor:auto!important}
+}

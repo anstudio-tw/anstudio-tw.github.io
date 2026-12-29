@@ -1,0 +1,32 @@
+/* 依 data.js 建立 Rich Media 卡片與各類作品卡片；作品內頁彈窗 */
+(()=>{
+  const {$,$$}=site,rmw=$('#rmw'),dlg=$('dialog.pv');
+  site.videos.forEach((name,i)=>{
+    const a=document.createElement('a');
+    a.className='work motion';a.href='#';a.style.textDecoration='none';
+    a.innerHTML=`<span class="art"><video muted loop playsinline preload="none" poster="v/${i}.webp" src="v/${i}.mp4"></video></span><strong></strong><small>Rich Media 動態</small>`;
+    a.querySelector('strong').textContent=name;
+    a.draggable=false;
+    const v=a.querySelector('video');
+    v.onloadedmetadata=()=>{if(v.videoWidth>v.videoHeight)v.style.objectFit='contain'};
+    if(i===4||i===5){v.style.objectFit='contain';v.style.background='#000'}
+    rmw.append(a);
+  });
+  rmw.prepend(rmw.children[2]); // 一進來的主畫面：PUMA Teveris Nitro
+
+  $$('.works[data-g]').forEach(box=>site.works[box.dataset.g].forEach(([key,title,kind,imgs])=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='work pj';
+    b.innerHTML=`<span class="art"><img src="w/${key}.webp" alt="" loading="lazy"></span><strong>${title}</strong><small>${kind}</small>`;
+    b.onclick=()=>{
+      dlg.classList.toggle('web',box.dataset.g==='web');
+      dlg.classList.toggle('stack',key==='lighting');
+      dlg.classList.toggle('quad',key==='double11');
+      $('#dt',dlg).textContent=title;
+      $('#dm',dlg).textContent=kind;
+      $('.gal',dlg).innerHTML=imgs.map((u,n)=>`<img src="${u}" alt="${title} ${n+1}" >`).join('');
+      dlg.showModal();$('.gal',dlg).scrollLeft=0;
+    };
+    box.append(b);
+  }));
+})();

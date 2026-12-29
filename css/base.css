@@ -1,0 +1,46 @@
+/* 基礎：色彩、重置、版面骨架、通用排版 */
+:root{--bg:#070916;--ink:#eef0ff;--mute:#a4a9cc;--line:#2c3157;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);scroll-snap-type:y mandatory;overscroll-behavior-y:none}
+html,body{overflow-x:clip}
+body{position:relative;font:400 17px/1.8 "Noto Sans TC",sans-serif;color:var(--ink);
+  background:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 140px 90px,#9fd8ff,transparent),radial-gradient(1.5px 1.5px at 90px 170px,#d9c4ff,transparent),var(--bg);
+  background-size:197px 211px,263px 241px,331px 307px,auto;background-color:#070916}
+html:has(dialog[open]){overflow:hidden}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.3}
+h2{font-size:2rem;margin-bottom:24px}
+a{color:inherit}
+.in{max-width:1040px;margin:auto;padding:0 24px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;font-size:clamp(3rem,11vw,7.5rem)}
+.nb{display:inline-block!important;margin:0!important;padding:0!important}
+
+/* 每一屏 */
+header,section,footer{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
+section{padding-block:48px}
+section h2,footer h2{text-align:center}
+section h2::before,footer h2::before{display:block;font:500 .85rem/2 "Noto Sans TC",sans-serif;color:var(--ac)}
+section::before,footer::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none}
+section::before{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
+
+@keyframes fade{from{opacity:0}}
+/* 由中間往兩側展開 */
+@keyframes spread{from{opacity:0;clip-path:inset(-20% 50%);filter:blur(6px)}to{clip-path:inset(-20% -10%)}}
+@keyframes open{from{opacity:0;translate:var(--dx,0) 0;clip-path:inset(0 50%)}to{clip-path:inset(0 0)}}
+@keyframes bloom{from{opacity:0;translate:var(--dx,0) var(--dy,0);scale:.55;filter:blur(10px)}}
+@keyframes lineIn{from{opacity:0;transform:translateY(18px);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes spin{to{rotate:360deg}}
+@media(prefers-reduced-motion:no-preference){
+  section.seen h2,footer.seen h2{animation:spread 1.1s cubic-bezier(.16,1,.3,1) both}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* 觸控與窄畫面：只讓封面與第二屏之間輕輕吸附 */
+@media(pointer:coarse),(max-width:900px){
+  html{scroll-snap-type:y proximity}
+  header,section,footer{scroll-snap-align:none}
+  header,#concept{scroll-snap-align:start}
+  *{-webkit-tap-highlight-color:transparent}
+}
+@media(hover:none),(pointer:coarse){
+  *:focus,*:focus-visible{outline:none!important}
+  a,button,video{-webkit-tap-highlight-color:transparent}
+}

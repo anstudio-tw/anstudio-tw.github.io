@@ -1,0 +1,23 @@
+/* 語言版本的字體與斷行 */
+html[lang="ja"] body,html[lang="ja"] dialog{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif}
+html[lang="ja"] h2,html[lang="ja"] h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+html[lang="en"] .verse,html[lang="en"] .verse span{letter-spacing:.04em}
+html[lang="en"] .nb,html[lang="en"] .tl p,html[lang="en"] .concept p{text-wrap:balance}
+html[lang="en"] #story .tl h3,html[lang="en"] .concept p{line-height:1.5}
+html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) #about .me .line{text-wrap:balance}
+@media(max-width:700px){
+  html:not([lang="zh-Hant"]) .verse{font-size:.86rem;padding-inline:14px}
+  html:not([lang="zh-Hant"]) .verse span{text-wrap:balance}
+  html:not([lang="zh-Hant"]) #about .me .line{padding-inline:16px}
+  html[lang="en"] #about .me h2{white-space:nowrap}
+  html[lang="en"] #motion h2{font-size:1.6rem;white-space:nowrap}
+}
+
+/* 隨滑鼠的立體位移（僅滑鼠裝置）：標題一層，圖片與文字同一層 */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  main section,footer{perspective:1300px}
+  body::before{translate:calc(var(--fx,0px) + var(--gx,0px)) calc(var(--fy,0px) + var(--gy,0px))}
+  main section>h2,footer .in h2{translate:calc(var(--px,0)*22px) calc(var(--py,0)*16px) calc(var(--pz,0)*66px)}
+  #concept .verse,#about .me,#about .concept,#story .tl li,main section>.works,#motion>.arrows,footer .in>:not(h2){translate:calc(var(--px,0)*36px) calc(var(--py,0)*24px) calc(var(--pz,0)*108px)}
+  #concept .verse,#about .me,#about .concept,#brand>.works,#web>.works,#illust>.works,#motion>.works,#motion>.arrows,footer .in>:not(h2){rotate:var(--ax,0) var(--ay,1) 0 var(--ang,0deg)}
+}
