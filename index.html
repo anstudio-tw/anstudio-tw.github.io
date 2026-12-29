@@ -1657,6 +1657,7 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) .me .line{text-
 #works .wring{rotate:-10deg;transform-origin:50% calc(100% + var(--w)*.045)}
 #works .wring+.wring{transform-origin:50% calc(var(--w)*-.045)}
 #works .wring .work{position:absolute!important;left:50%;top:50%;width:var(--w)!important;height:calc(var(--w)*2/3);max-width:none!important;margin:calc(var(--w)/-3) 0 0 calc(var(--w)/-2)!important;animation:none!important;transition:none!important;translate:none!important;scale:none!important;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;backface-visibility:hidden}
+#works .wring .dust{position:absolute;left:0;width:100%;z-index:-1;pointer-events:none}
 #works .wring .art{width:100%;height:100%;aspect-ratio:3/2;background:#14162b;overflow:hidden;margin:0;border-radius:0}
 #works .wring .art::after{display:none}
 #works .wring .art img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
@@ -1706,6 +1707,42 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) .me .line{text-
       k.style.visibility=on?'visible':'hidden';
     });
   };
+  // 土星環的碎屑：沿著兩環的外緣與中縫，跟著環一起轉
+  const dusts=rows.map((row,r)=>{
+    const cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');cv.className='dust';row.el.append(cv);
+    let seed=11+r*97;const rnd=()=>(seed=(seed*48271)%2147483647)/2147483647;
+    const out=r?1:-1,bits=[];
+    for(let i=0;i<2200;i++){
+      const gap=!r&&i%5===0,rock=i%14===0;
+      bits.push({a:rnd()*4.4,
+        // 離環緣多遠（以卡片寬為單位）：越靠近環越密
+        y:gap?1/3+.012+rnd()*.066:out*(1/3+.018+Math.pow(rnd(),2.1)*(rock?.55:.75)),
+        s:rock?3+Math.pow(rnd(),2)*6:.8+Math.pow(rnd(),3)*1.7,
+        o:rock?.6+rnd()*.4:.3+rnd()*.65,rock,spin:(rnd()-.5)*1.4,ph:rnd()*6.28,
+        c:['255,255,255','196,214,255','219,190,255','255,226,196'][(rnd()*4)|0],
+        n:3+(rnd()*3|0),k:[rnd(),rnd(),rnd(),rnd(),rnd()]});
+    }
+    return {cv,g:cv.getContext('2d'),bits,row,r};
+  });
+  const sprinkle=(d,t)=>{
+    const w=d.row.cards[0].offsetWidth||240,R=w*3,D=w*3.4,step=2*Math.atan((w/2-.6)/R);
+    const W=d.row.el.offsetWidth,H=w*2/3,top=w*2.2,CH=H+top*2,dpr=Math.min(1.5,devicePixelRatio||1),g=d.g;
+    if(d.cv.width!==Math.round(W*dpr)||d.cv.height!==Math.round(CH*dpr)){d.cv.width=Math.round(W*dpr);d.cv.height=Math.round(CH*dpr);d.cv.style.height=CH+'px';d.cv.style.top=-top+'px'}
+    g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,CH);g.lineWidth=.7;
+    const oy=d.r?-w*.045:H+w*.045,turn=d.row.pos*step;
+    for(const p of d.bits){
+      const a=(((p.a+turn)%4.4)+4.4)%4.4-2.2;if(Math.abs(a)>1.6)continue;
+      const z=R*(1-Math.cos(a));if(z>D*.8)continue;
+      const s=D/(D-z),x=W/2+R*Math.sin(a)*s;if(x<-20||x>W+20)continue;
+      const y=top+oy+(H/2+p.y*w+Math.sin(t*.6+p.ph)*w*.006-oy)*s,size=p.s*Math.min(s,3.2)*Math.max(.95,w/220);
+      const o=p.o*(.82+.18*Math.sin(t*1.7+p.ph*3));
+      if(p.rock){
+        const turnR=p.ph+t*p.spin;g.beginPath();
+        for(let i=0;i<p.n;i++){const q=turnR+i*6.283/p.n,m=size*(.55+p.k[i]*.75);g[i?'lineTo':'moveTo'](x+Math.cos(q)*m,y+Math.sin(q)*m*.78)}
+        g.closePath();g.fillStyle=`rgba(9,10,28,${o*.9})`;g.fill();g.strokeStyle=`rgba(${p.c},${o})`;g.stroke();
+      }else{g.fillStyle=`rgba(${p.c},${o})`;g.beginPath();g.arc(x,y,size*.8,0,6.283);g.fill()}
+    }
+  };
   // 兩個環共用同一個角度，方向相反：同速、同步起停
   let angle=0;
   function tick(now){
@@ -1713,7 +1750,7 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) .me .line{text-
     const dt=last?Math.min(.05,(now-last)/1000):0;last=now;
     const goal=still||dlg.open||rows.some(r=>r.hover||r.drag)?0:1;
     v+=(goal-v)*Math.min(1,dt*4);angle+=v*dt*.22;
-    rows.forEach(row=>{row.pos=row.dir*angle;draw(row)});
+    rows.forEach(row=>{row.pos=row.dir*angle;draw(row)});dusts.forEach(d=>sprinkle(d,now/1000));
     requestAnimationFrame(tick);
   }
   // 兩環傾斜 10 度：依螢幕高度調整大小與位置，讓斜出去的兩端完整入鏡
