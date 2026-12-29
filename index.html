@@ -1901,22 +1901,24 @@ requestAnimationFrame(frame);g.focus({preventScroll:true})})();
 <style>
 /* 各單元隨滑鼠分層位移：越前景移得越多（僅滑鼠裝置） */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+main section,footer{perspective:1300px}
+main section>h2,footer .in h2,#concept .verse p,#about .me,#about .concept>div,#brand .work,#web .work,#illust .work,footer .in>p,footer .in>a,footer .in>.ways,#motion>:not(h2){rotate:var(--ax,0) var(--ay,1) 0 var(--ang,0deg)}
 body::before{translate:calc(var(--fx,0px) + var(--gx,0px)) calc(var(--fy,0px) + var(--gy,0px))}
-main section>h2,#works>h2,footer .in h2{translate:calc(var(--px,0)*22px) calc(var(--py,0)*16px)}
-#concept .verse p:nth-child(odd){translate:calc(var(--px,0)*30px) calc(var(--py,0)*20px)}
-#concept .verse p:nth-child(even){translate:calc(var(--px,0)*48px) calc(var(--py,0)*30px)}
-#about .me{translate:calc(var(--px,0)*28px) calc(var(--py,0)*20px)}
-#about .concept>div{translate:calc(var(--px,0)*48px) calc(var(--py,0)*32px)}
-#story .tl li{translate:calc(var(--px,0)*14px) calc(var(--py,0)*10px)}
-#story .co{translate:calc(var(--px,0)*64px) calc(-50% + var(--py,0)*44px)}
-#works .wring{translate:calc(var(--px,0)*26px) calc(var(--py,0)*18px)}
-#works .wring+.wring{translate:calc(var(--px,0)*46px) calc(var(--py,0)*30px)}
-#works .wring .dust{translate:calc(var(--px,0)*30px) calc(var(--py,0)*22px)}
-#brand .work:nth-child(odd),#web .work:nth-child(odd),#illust .work:nth-child(odd){translate:calc(var(--px,0)*30px) calc(var(--py,0)*22px)}
-#brand .work:nth-child(even),#web .work:nth-child(even),#illust .work:nth-child(even){translate:calc(var(--px,0)*50px) calc(var(--py,0)*36px)}
-#motion>:not(h2){translate:calc(var(--px,0)*34px) calc(var(--py,0)*20px)}
-footer .in>p,footer .in>a{translate:calc(var(--px,0)*34px) calc(var(--py,0)*22px)}
-footer .in>.ways{translate:calc(var(--px,0)*48px) calc(var(--py,0)*30px)}
+main section>h2,#works>h2,footer .in h2{translate:calc(var(--px,0)*22px) calc(var(--py,0)*16px) calc(var(--pz,0)*66px)}
+#concept .verse p:nth-child(odd){translate:calc(var(--px,0)*30px) calc(var(--py,0)*20px) calc(var(--pz,0)*90px)}
+#concept .verse p:nth-child(even){translate:calc(var(--px,0)*48px) calc(var(--py,0)*30px) calc(var(--pz,0)*144px)}
+#about .me{translate:calc(var(--px,0)*28px) calc(var(--py,0)*20px) calc(var(--pz,0)*84px)}
+#about .concept>div{translate:calc(var(--px,0)*48px) calc(var(--py,0)*32px) calc(var(--pz,0)*144px)}
+#story .tl li{translate:calc(var(--px,0)*14px) calc(var(--py,0)*10px) calc(var(--pz,0)*42px)}
+#story .co{translate:calc(var(--px,0)*64px) calc(-50% + var(--py,0)*44px) calc(var(--pz,0)*192px)}
+#works .wring{translate:calc(var(--px,0)*26px) calc(var(--py,0)*18px) calc(var(--pz,0)*78px)}
+#works .wring+.wring{translate:calc(var(--px,0)*46px) calc(var(--py,0)*30px) calc(var(--pz,0)*138px)}
+#works .wring .dust{translate:calc(var(--px,0)*30px) calc(var(--py,0)*22px) calc(var(--pz,0)*90px)}
+#brand .work:nth-child(odd),#web .work:nth-child(odd),#illust .work:nth-child(odd){translate:calc(var(--px,0)*30px) calc(var(--py,0)*22px) calc(var(--pz,0)*90px)}
+#brand .work:nth-child(even),#web .work:nth-child(even),#illust .work:nth-child(even){translate:calc(var(--px,0)*50px) calc(var(--py,0)*36px) calc(var(--pz,0)*150px)}
+#motion>:not(h2){translate:calc(var(--px,0)*34px) calc(var(--py,0)*20px) calc(var(--pz,0)*102px)}
+footer .in>p,footer .in>a{translate:calc(var(--px,0)*34px) calc(var(--py,0)*22px) calc(var(--pz,0)*102px)}
+footer .in>.ways{translate:calc(var(--px,0)*48px) calc(var(--py,0)*30px) calc(var(--pz,0)*144px)}
 }
 </style>
 <script>
@@ -1925,7 +1927,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
   let tx=0,ty=0,x=0,y=0,run=false,last=0;
   const step=t=>{
     const k=1-Math.exp(-Math.min(50,t-last)/260);last=t;x+=(tx-x)*k;y+=(ty-y)*k;
-    parts.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;p.style.setProperty('--px',x.toFixed(4));p.style.setProperty('--py',y.toFixed(4))});
+    parts.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;const m=Math.hypot(x,y),s=p.style;s.setProperty('--px',x.toFixed(4));s.setProperty('--py',y.toFixed(4));s.setProperty('--pz',(.3-m).toFixed(4));s.setProperty('--ax',(m?y/m:0).toFixed(3));s.setProperty('--ay',(m?-x/m:1).toFixed(3));s.setProperty('--ang',(m*11).toFixed(2)+'deg')});
     document.body.style.setProperty('--gx',(x*26).toFixed(2)+'px');document.body.style.setProperty('--gy',(y*18).toFixed(2)+'px');
     if(Math.abs(tx-x)+Math.abs(ty-y)>.001)requestAnimationFrame(step);else run=false;
   };
