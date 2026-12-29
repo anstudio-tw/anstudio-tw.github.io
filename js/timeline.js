@@ -64,6 +64,18 @@
     spine.classList.toggle('hero',r.top<h*.4&&r.bottom>h*.6);
   };
 
+  // 星芒尾跡：微弱光點不斷向上噴發，捲動時亮一點
+  if(!calm){
+    const box=document.createElement('b');box.className='sparks';
+    for(let k=0;k<16;k++){
+      const q=n=>(k*n)%1,d=1.8+q(.618)*1.9,i=document.createElement('i');
+      i.style.cssText=`--x:${((q(.754)-.5)*44).toFixed(1)}px;--h:${(55+q(.381)*105).toFixed(0)}px;--s:${(2+q(.273)*2).toFixed(1)}px;--d:${d.toFixed(2)}s;--w:${(-d*q(.143*3)).toFixed(2)}s`;
+      box.append(i);
+    }
+    spine.append(box);
+    let t=0;site.onScroll(()=>{box.classList.add('go');clearTimeout(t);t=setTimeout(()=>box.classList.remove('go'),220)});
+  }
+
   // 公司標誌：飄在經歷的另一側
   for(const i in site.logos){
     const o=site.logos[i],c=document.createElement('div'),f=document.createElement('div');
