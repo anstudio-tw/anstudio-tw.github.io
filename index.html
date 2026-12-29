@@ -1105,6 +1105,8 @@ document.querySelector('.pv').addEventListener('load',e=>{const i=e.target;if(i.
 .dots span{font-size:.8rem;letter-spacing:.08em;white-space:nowrap;opacity:0;translate:8px 0;pointer-events:none;text-shadow:0 0 8px #000,0 0 4px #000;transition:opacity .4s,translate .4s}
 .dots a[aria-current] span,.dots a:hover span,.dots a:focus-visible span{opacity:1;translate:0 0;pointer-events:auto}
 .dots a:hover::after{opacity:1;box-shadow:0 0 10px 2px #8fdcff}
+/* 其他單元的標題淡淡顯示，目前單元維持全亮 */
+.dots span{opacity:.32;translate:0 0;pointer-events:auto}
 @media(max-width:700px){.dots{right:0}.dots span{display:none}}
 </style>
 <style>
