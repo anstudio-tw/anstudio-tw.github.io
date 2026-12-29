@@ -15,7 +15,7 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) #about .me .lin
 
 /* 隨滑鼠的立體位移（僅滑鼠裝置）：標題一層，圖片與文字同一層 */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  main section,footer{perspective:1300px}
+  main section:not(#concept),#concept .pin,footer{perspective:1300px}
   body::before{translate:calc(var(--fx,0px) + var(--gx,0px)) calc(var(--fy,0px) + var(--gy,0px))}
   main section>h2,footer .in h2{translate:calc(var(--px,0)*22px) calc(var(--py,0)*16px) calc(var(--pz,0)*66px)}
   #concept .verse,#about .me,#about .concept,#story .tl li,main section>.works,#motion>.arrows,footer .in>:not(h2){translate:calc(var(--px,0)*36px) calc(var(--py,0)*24px) calc(var(--pz,0)*108px)}

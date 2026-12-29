@@ -68,6 +68,8 @@
 
   // 經歷文字：沿著樓梯轉進、轉出
   const show=()=>{
+    // 時間軸還沒靠近畫面時不計算，讓前面的段落滑得順
+    const s=story.getBoundingClientRect();if(s.top>innerHeight*1.3||s.bottom<-innerHeight*.3)return;
     const v=dotY(),mob=innerWidth<=700,n=nodes();
     li.forEach(e=>{
       const y=15+topOf(e),yv=y-scrollY,p=clamp((v-yv)/(innerHeight*.14)),k=1-(1-p)*(1-p);

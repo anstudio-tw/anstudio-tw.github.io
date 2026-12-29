@@ -9,7 +9,7 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers
     if(Math.abs(tx-x)+Math.abs(ty-y)>.001)requestAnimationFrame(step);else run=false;
   };
   const at=e=>{let l=0,t=0;for(;e;e=e.offsetParent){l+=e.offsetLeft;t+=e.offsetTop}return[l,t]};
-  const pivot=()=>parts.forEach(p=>{const[L,T]=at(p);p.querySelectorAll('.verse,.me,.concept,:scope>.works,:scope>.arrows,.in>:not(h2)').forEach(c=>{const[l,t]=at(c);c.style.transformOrigin=(L+p.offsetWidth/2-l)+'px '+(T+p.offsetHeight/2-t)+'px'})});
+  const pivot=()=>parts.forEach(p=>{const[L,T]=at(p);p.querySelectorAll('.me,.concept,:scope>.works,:scope>.arrows,.in>:not(h2)').forEach(c=>{const[l,t]=at(c);c.style.transformOrigin=(L+p.offsetWidth/2-l)+'px '+(T+p.offsetHeight/2-t)+'px'})});
   const wake=()=>{if(!run){pivot();run=true;last=performance.now();requestAnimationFrame(step)}};
   addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=.5-e.clientX/innerWidth;ty=.5-e.clientY/innerHeight;wake()},{passive:true});
   site.onScroll(wake);

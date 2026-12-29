@@ -25,6 +25,21 @@
     if(now&&!was)site.spreadCarousel();
     was=now;
   }).observe(m,{attributes:true,attributeFilter:['class']});
-  // 詩句一行一行出現
-  $$('.verse span').forEach((sp,n)=>sp.style.setProperty('--t',(.3+n*.6).toFixed(1)+'s'));
+  // 詩句跟著捲動一行一行出現，往回捲就收回
+  if(!site.calm){
+    const sec=$('#concept'),lines=$$('.verse span'),was=[];
+    let busy=false;
+    const pin=$('.pin',sec);
+    const draw=()=>{
+      busy=false;const h=pin.offsetHeight;
+      // 從段落進場約一半開始，到停住結束前留一小段完整閱讀的距離
+      const p=site.clamp((scrollY-sec.offsetTop+h*.45)/(h*1.6)),n=lines.length,w=1.7;
+      lines.forEach((sp,i)=>{
+        const x=site.clamp((p*(n-1+w)-i)/w),o=(x*x*(3-2*x)).toFixed(3);
+        if(o!==was[i])sp.style.setProperty('--o',was[i]=o);
+      });
+    };
+    const ask=()=>{if(!busy){busy=true;requestAnimationFrame(draw)}};
+    site.onScroll(ask);site.onResize(ask);addEventListener('load',ask);draw();
+  }
 })();

@@ -29,17 +29,20 @@ html[lang="ja"] #contact h2::before{content:"出会い｜次はあなたの番"}
 #motion::before{background:linear-gradient(160deg,transparent 30%,rgba(40,200,170,.14),transparent 70%)}
 #illust::before{background:radial-gradient(ellipse at 20% 25%,rgba(255,90,180,.24),transparent 50%),radial-gradient(ellipse at 80% 75%,rgba(130,90,255,.26),transparent 50%)}
 /* 轉動的星環：概念與聯絡 */
-#concept::after,#contact::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(90vh,90vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:url(../img/ring.webp) 49.3% 49.8%/190% auto no-repeat;opacity:.3}
-@media(prefers-reduced-motion:no-preference){#concept::after,#contact::after{animation:spin 90s linear infinite}}
+#concept .pin::after,#contact::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(90vh,90vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:url(../img/ring.webp) 49.3% 49.8%/190% auto no-repeat;opacity:.3}
+@media(prefers-reduced-motion:no-preference){#concept .pin::after,#contact::after{animation:spin 90s linear infinite}}
 
-/* ── 概念：詩句 ── */
+/* ── 概念：畫面停住，詩句隨捲動一行行浮現（進度 --o 由 reveal.js 寫入） ── */
+#concept{padding-block:0;justify-content:flex-start}
+#concept .pin{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}
 .verse{text-align:center;font-family:"Noto Serif TC",serif;font-size:clamp(.95rem,2.3vh,1.35rem);letter-spacing:.18em;line-height:2.1;color:#eef0ff;text-shadow:0 0 14px rgba(5,6,20,.9)}
 .verse p{margin:0 0 1.1em}
 .verse p:last-child{margin-bottom:0}
 .verse span{display:block;text-indent:.18em}
 @media(prefers-reduced-motion:no-preference){
-  #concept .verse p span{opacity:0}
-  #concept.seen .verse p span{animation:lineIn 1.4s cubic-bezier(.16,1,.3,1) var(--t) both}
+  #concept{height:240vh;height:240svh}
+  #concept .pin{position:sticky;top:0}
+  #concept .verse span{opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*26px));will-change:opacity,transform}
 }
 
 /* ── 關於 ── */

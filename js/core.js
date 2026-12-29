@@ -3,7 +3,9 @@ window.site=(()=>{
   const scroll=[],resize=[],frames=new Set();
   const run=(list,v)=>list.forEach(f=>{try{f(v)}catch(e){console.error(e)}});
   addEventListener('scroll',()=>run(scroll),{passive:true});
-  addEventListener('resize',()=>run(resize));
+  // 手機網址列伸縮只改變高度，不需要整頁重算；轉向或語言切換才算
+  let wide=innerWidth;const touch=matchMedia('(pointer:coarse)').matches;
+  addEventListener('resize',e=>{if(touch&&e.isTrusted&&innerWidth===wide)return;wide=innerWidth;run(resize)});
   const point=[];
   addEventListener('pointermove',e=>run(point,e),{passive:true});
   let looping=false;
