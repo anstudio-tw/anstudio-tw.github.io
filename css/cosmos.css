@@ -1,0 +1,35 @@
+/* 各單元的專屬天體，以及隨航程變化的色溫 */
+.tint{position:fixed;inset:0;z-index:-2;pointer-events:none;mix-blend-mode:color;opacity:0}
+@media(pointer:coarse){.tint{mix-blend-mode:normal}}
+
+.orb{position:absolute;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;z-index:-1;overflow:hidden;pointer-events:none;
+  -webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent)}
+.orb>*{position:absolute;translate:calc(var(--px,0) * 46px) calc(var(--py,0) * 34px)}
+
+/* 行星：角落露出一段星體與晨昏線 */
+.orb .planet{width:70vmax;aspect-ratio:1;border-radius:50%;left:-44vmax;top:calc(46% - 62vmax);
+  background:radial-gradient(circle at 74% 24%,rgba(255,170,110,.3),rgba(120,60,90,.2) 26%,rgba(12,12,32,.55) 52%,rgba(8,9,24,.25) 72%);
+  box-shadow:inset -3px 3px 2px -1px rgba(255,206,165,.8),inset -30px 28px 66px -20px rgba(255,150,90,.55),4px -4px 90px -8px rgba(255,150,90,.38)}
+
+/* 星環、衛星軌道 */
+.orb svg{left:50%;top:50%;overflow:visible;margin:0}
+.orb .rings{width:max(150vw,900px);margin-left:calc(max(150vw,900px) / -2);margin-top:calc(max(150vw,900px) / -4)}
+.orb .orbits{width:max(112vw,620px);margin-left:calc(max(112vw,620px) / -2);margin-top:calc(max(112vw,620px) / -4)}
+.orb svg ellipse,.orb svg path.o{fill:none;vector-effect:non-scaling-stroke}
+
+/* 流星群 */
+.orb .shoot{width:var(--l);height:1px;left:var(--x);top:var(--y);rotate:152deg;opacity:0;
+  background:linear-gradient(90deg,transparent,rgba(95,240,208,.4) 55%,#fff)}
+.orb .shoot::after{content:"";position:absolute;right:-1px;top:-1px;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(95,240,208,.7)}
+@keyframes shoot{0%{opacity:0;transform:translateX(-22vw) scaleX(.2)}8%{opacity:.75}20%{opacity:0;transform:translateX(16vw) scaleX(1)}100%{opacity:0;transform:translateX(16vw)}}
+
+/* 星雲薄霧 */
+.orb .mist{width:var(--w);height:calc(var(--w) * .7);left:var(--x);top:var(--y);border-radius:50%;
+  background:radial-gradient(closest-side,var(--c),transparent);mix-blend-mode:screen}
+@keyframes mist{to{transform:translate(6vw,-4vh) scale(1.14) rotate(14deg)}}
+
+@media(prefers-reduced-motion:no-preference){
+  .orb .shoot{animation:shoot var(--d) cubic-bezier(.5,0,.3,1) var(--w) infinite}
+  .orb .mist{animation:mist var(--d) ease-in-out infinite alternate}
+  .orb:not(.live) *{animation-play-state:paused}
+}
