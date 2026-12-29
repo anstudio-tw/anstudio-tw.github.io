@@ -1898,5 +1898,41 @@ g.onclick=()=>{
 };
 requestAnimationFrame(frame);g.focus({preventScroll:true})})();
 </script>
+<style>
+/* 各單元隨滑鼠分層位移：越前景移得越多（僅滑鼠裝置） */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+body::before{translate:calc(var(--fx,0px) + var(--gx,0px)) calc(var(--fy,0px) + var(--gy,0px))}
+main section>h2,#works>h2,footer .in h2{translate:calc(var(--px,0)*22px) calc(var(--py,0)*16px)}
+#concept .verse p:nth-child(odd){translate:calc(var(--px,0)*30px) calc(var(--py,0)*20px)}
+#concept .verse p:nth-child(even){translate:calc(var(--px,0)*48px) calc(var(--py,0)*30px)}
+#about .me{translate:calc(var(--px,0)*28px) calc(var(--py,0)*20px)}
+#about .concept>div{translate:calc(var(--px,0)*48px) calc(var(--py,0)*32px)}
+#story .tl li{translate:calc(var(--px,0)*14px) calc(var(--py,0)*10px)}
+#story .co{translate:calc(var(--px,0)*64px) calc(-50% + var(--py,0)*44px)}
+#works .wring{translate:calc(var(--px,0)*26px) calc(var(--py,0)*18px)}
+#works .wring+.wring{translate:calc(var(--px,0)*46px) calc(var(--py,0)*30px)}
+#works .wring .dust{translate:calc(var(--px,0)*30px) calc(var(--py,0)*22px)}
+#brand .work:nth-child(odd),#web .work:nth-child(odd),#illust .work:nth-child(odd){translate:calc(var(--px,0)*30px) calc(var(--py,0)*22px)}
+#brand .work:nth-child(even),#web .work:nth-child(even),#illust .work:nth-child(even){translate:calc(var(--px,0)*50px) calc(var(--py,0)*36px)}
+#motion>:not(h2){translate:calc(var(--px,0)*34px) calc(var(--py,0)*20px)}
+footer .in>p,footer .in>a{translate:calc(var(--px,0)*34px) calc(var(--py,0)*22px)}
+footer .in>.ways{translate:calc(var(--px,0)*48px) calc(var(--py,0)*30px)}
+}
+</style>
+<script>
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  const parts=[...document.querySelectorAll('main section,footer')];
+  let tx=0,ty=0,x=0,y=0,run=false,last=0;
+  const step=t=>{
+    const k=1-Math.exp(-Math.min(50,t-last)/260);last=t;x+=(tx-x)*k;y+=(ty-y)*k;
+    parts.forEach(p=>{const r=p.getBoundingClientRect();if(r.bottom<-50||r.top>innerHeight+50)return;p.style.setProperty('--px',x.toFixed(4));p.style.setProperty('--py',y.toFixed(4))});
+    document.body.style.setProperty('--gx',(x*26).toFixed(2)+'px');document.body.style.setProperty('--gy',(y*18).toFixed(2)+'px');
+    if(Math.abs(tx-x)+Math.abs(ty-y)>.001)requestAnimationFrame(step);else run=false;
+  };
+  const wake=()=>{if(!run){run=true;last=performance.now();requestAnimationFrame(step)}};
+  addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;tx=.5-e.clientX/innerWidth;ty=.5-e.clientY/innerHeight;wake()},{passive:true});
+  addEventListener('scroll',wake,{passive:true});
+}
+</script>
 </body>
 </html>
