@@ -42,7 +42,7 @@
 }
 
 /* 語系：小型黑色膠囊 */
-.lang{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:7;width:max-content;display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:0;white-space:nowrap;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.82);font:400 10px/1 "Times New Roman","Noto Sans TC",sans-serif;letter-spacing:.1em;color:#fff}
+.lang{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));translate:-50% 0;z-index:7;width:max-content;display:flex;justify-content:flex-end;flex-wrap:wrap;align-items:center;gap:0;white-space:nowrap;padding:2px 6px;border-radius:999px;background:rgba(0,0,0,.82);font:400 10px/1 "Century Gothic",Questrial,"Noto Sans TC",sans-serif;letter-spacing:.1em;color:#fff}
 .lang button{position:relative;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:7px 9px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;opacity:.5;cursor:pointer;transition:opacity .4s}
 .lang button::after{content:"";position:absolute;left:10px;right:11px;bottom:2px;height:1px;background:#8fdcff;scale:0 1;transition:scale .6s cubic-bezier(.8,0,.15,1)}
 .lang button:hover,.lang button[aria-pressed="true"]{opacity:1}
@@ -65,7 +65,7 @@ html.gated header *,html.gated header *::before,html.gated header *::after{anima
 #gate i{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(20,24,52,.82),rgba(5,6,15,.97) 62%)}
 #gate svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 #gate b{position:absolute;left:50%;top:46%;width:104px;height:104px;margin:-52px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(255,255,255,.22);border-top-color:transparent}
-#gate span{position:absolute;left:0;right:0;top:calc(46% + 88px);text-align:center;font:400 13px/1.6 "Times New Roman","Noto Sans TC","Noto Sans JP",sans-serif;letter-spacing:.42em;text-indent:.42em;opacity:.72}
+#gate span{position:absolute;left:0;right:0;top:calc(46% + 88px);text-align:center;font:400 13px/1.6 "Century Gothic",Questrial,"Noto Sans TC","Noto Sans JP",sans-serif;letter-spacing:.42em;text-indent:.42em;opacity:.72}
 #gate.go{pointer-events:none}
 
 /* 游標：畫在最上層，任何作品都不會蓋住它 */
