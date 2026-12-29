@@ -32,6 +32,10 @@ html[lang="ja"] #contact h2::before{content:"出会い｜次はあなたの番"}
 #concept .pin::after,#contact::after{content:"";position:absolute;z-index:-1;pointer-events:none;width:min(90vh,90vw);aspect-ratio:1;left:50%;top:50%;translate:-50% -50%;background:url(../img/ring.webp) 49.3% 49.8%/190% auto no-repeat;opacity:.3}
 @media(prefers-reduced-motion:no-preference){#concept .pin::after,#contact::after{animation:spin 90s linear infinite}}
 
+/* 聯絡屏：圓環中心跟著星芒停靠點（--cy 由 timeline.js 寫入），引言與信箱之間留給星芒 */
+#contact::after{top:var(--cy,50%)}
+#contact .in>a{margin-top:clamp(40px,9svh,76px)}
+
 /* ── 概念：畫面停住，詩句隨捲動一行行浮現（進度 --o 由 reveal.js 寫入） ── */
 #concept{padding-block:0;justify-content:flex-start}
 #concept .pin{position:relative;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center}

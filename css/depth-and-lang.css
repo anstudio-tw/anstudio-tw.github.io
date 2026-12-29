@@ -40,3 +40,14 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) #about .me .lin
 @media(min-height:501px){
   footer#contact{padding-block:24px calc(20svh + env(safe-area-inset-bottom,0px))}
 }
+/* 橫式手機畫面矮：收緊聯絡屏的間距，讓整組留在圓環內 */
+@media(pointer:coarse) and (max-height:500px){
+  footer#contact{padding-block:48px calc(46px + env(safe-area-inset-bottom,0px))}
+  #contact h2{margin-bottom:8px}
+  #contact .in>a{margin-top:36px}
+}
+@media(pointer:coarse) and (max-height:320px){
+  #contact h2{font-size:1.45rem;margin-bottom:0;line-height:1.15}
+  #contact h2::before{line-height:1.6}
+  #contact .in>a{margin-top:30px}
+}

@@ -40,7 +40,14 @@
   grad.innerHTML='<stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/>';
   const path=make('path',{fill:'none',stroke:'url(#spfade)','stroke-width':1},svg);
   const grow=()=>{
-    const top=header.offsetHeight,end=footer.offsetTop+$('.in',footer).offsetTop-16;
+    // 聯絡屏的終點：引言與信箱之間的空位，圓環也以這一點為中心
+    const hi=$('.in>p',footer),mail=$('.in>a',footer),mid=(topOf(hi)+hi.offsetHeight+topOf(mail))/2-topOf(footer);
+    // 讓中心點上下的文字等高：差多少就補在聯絡列上方
+    const ways=$('.ways',footer),title=$('.in>h2',footer),cur=parseFloat(ways.dataset.extra)||0;
+    const extra=Math.max(0,(mid+topOf(footer)-topOf(title))-(topOf(ways)+ways.offsetHeight-topOf(footer)-mid-cur));
+    if(Math.abs(extra-cur)>1){ways.dataset.extra=extra;ways.style.marginTop=28+extra+'px';return grow()}
+    footer.style.setProperty('--cy',mid.toFixed(1)+'px');
+    const top=header.offsetHeight,end=footer.offsetTop+mid;
     spine.style.top=top+'px';
     const len=Math.max(0,Math.min(end,scrollY+dotY())-top),n=nodes();
     spine.style.height=len+'px';
