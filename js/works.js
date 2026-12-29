@@ -4,7 +4,7 @@
   site.videos.forEach((name,i)=>{
     const a=document.createElement('a');
     a.className='work motion';a.href='#';a.style.textDecoration='none';
-    a.innerHTML=`<span class="art"><video muted loop playsinline preload="none" poster="v/${i}.webp" src="v/${i}.mp4"></video></span><strong></strong><small>Rich Media 動態</small>`;
+    a.innerHTML=`<span class="art"><video muted loop playsinline preload="none" data-poster="v/${i}.webp" src="v/${i}.mp4"></video></span><strong></strong><small>Rich Media 動態</small>`;
     a.querySelector('strong').textContent=name;
     a.draggable=false;
     const v=a.querySelector('video');
@@ -13,6 +13,7 @@
     rmw.append(a);
   });
   rmw.prepend(rmw.children[2]); // 一進來的主畫面：PUMA Teveris Nitro
+  site.later($('#motion'),()=>$$('video',rmw).forEach(v=>v.poster=v.dataset.poster));
 
   $$('.works[data-g]').forEach(box=>site.works[box.dataset.g].forEach(([key,title,kind,imgs])=>{
     const b=document.createElement('button');

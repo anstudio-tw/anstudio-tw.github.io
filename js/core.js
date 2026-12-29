@@ -4,6 +4,8 @@ window.site=(()=>{
   const run=(list,v)=>list.forEach(f=>{try{f(v)}catch(e){console.error(e)}});
   addEventListener('scroll',()=>run(scroll),{passive:true});
   addEventListener('resize',()=>run(resize));
+  const point=[];
+  addEventListener('pointermove',e=>run(point,e),{passive:true});
   let looping=false;
   const loop=now=>{requestAnimationFrame(loop);run(frames,now)};
   return{
@@ -14,6 +16,14 @@ window.site=(()=>{
     coarse:matchMedia('(pointer:coarse)').matches,
     onScroll:f=>scroll.push(f),
     onResize:f=>resize.push(f),
+    onPointer:f=>point.push(f),
+    // 不影響第一個畫面的素材：首屏載完的空檔先抓，或快滑到時立刻抓（只執行一次）
+    later:(el,f)=>{
+      let done=false;const go=()=>{if(done)return;done=true;io.disconnect();f()};
+      const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))go()},{rootMargin:'200% 0px'});io.observe(el);
+      const idle=()=>setTimeout(()=>window.requestIdleCallback?requestIdleCallback(go,{timeout:1500}):go(),600);
+      document.readyState==='complete'?idle():addEventListener('load',idle);
+    },
     onFrame:f=>{frames.add(f);if(!looping){looping=true;requestAnimationFrame(loop)}}
   };
 })();

@@ -85,7 +85,7 @@
     const tick=()=>{if(seen&&!over&&!mk.open&&down===null&&!document.hidden)go(pick+1);wait()};
     const wait=()=>{clearTimeout(timer);timer=setTimeout(tick,3500)};
     ['pointerdown','pointerup','wheel','keydown','touchstart','touchend','scroll'].forEach(t=>addEventListener(t,wait,{passive:true,capture:true}));
-    addEventListener('pointermove',e=>{over=e.pointerType==='mouse'&&!!e.target.closest('#rmw .work,.arrows');if(over)wait()},{passive:true});
+    site.onPointer(e=>{over=e.pointerType==='mouse'&&!!e.target.closest('#rmw .work,.arrows');if(over)wait()});
     document.documentElement.addEventListener('pointerleave',()=>over=false);
     mk.addEventListener('close',()=>{over=false;wait()});
     wait();

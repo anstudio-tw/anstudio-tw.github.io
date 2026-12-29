@@ -41,7 +41,7 @@
     body.append(far);
     const still=calm||coarse;
     let sy=scrollY,mx=0,my=0,tx=0,ty=0,last=0;
-    addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
+    site.onPointer(e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
     const draw=t=>{
       const k=still?1:1-Math.exp(-Math.min(64,t-last)/420);last=t;
       sy+=(scrollY-sy)*k;mx+=(tx-mx)*k;my+=(ty-my)*k;

@@ -7,7 +7,7 @@
     const el=document.createElement('div');el.className='wring';
     const cards=[];
     for(let c=0;c<Math.ceil(24/list.length);c++)list.forEach(o=>{
-      const k=o.cloneNode(true);k.classList.remove('pj');k.querySelector('img').loading='eager';
+      const k=o.cloneNode(true);k.classList.remove('pj');
       if(c||r){k.tabIndex=-1;k.setAttribute('aria-hidden','true')}
       k.onclick=()=>{if(!row.moved)o.click()};el.append(k);cards.push(k);
     });
@@ -22,6 +22,7 @@
     return row;
   });
   const sec=document.getElementById('works');let on=false,last=0,v=1;
+  site.later(sec,()=>sec.querySelectorAll('.wring img').forEach(i=>i.loading='eager'));
   new IntersectionObserver(es=>{const s=es[0].isIntersecting;if(s&&!on){last=0;requestAnimationFrame(tick)}on=s},{threshold:.05}).observe(sec);
   // 站在圓柱中心往外看：相鄰作品共用邊線
   const draw=row=>{

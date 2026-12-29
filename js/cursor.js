@@ -8,7 +8,7 @@
   const fit=()=>{const r=devicePixelRatio||1;c.width=innerWidth*r;c.height=innerHeight*r;g.setTransform(r,0,0,r,0,0)};
   fit();site.onResize(fit);
   let m=null,sm=null,trail=[],bursts=[],dirty=false;
-  addEventListener('pointermove',e=>{m={x:e.clientX,y:e.clientY,t:performance.now()}});
+  site.onPointer(e=>{m={x:e.clientX,y:e.clientY,t:performance.now()}});
   addEventListener('pointerdown',e=>{bursts.push({x:e.clientX,y:e.clientY,t:performance.now()});bursts=bursts.slice(-3)});
   document.documentElement.addEventListener('pointerleave',()=>m=null);
   // 星芒：四道漸細的光

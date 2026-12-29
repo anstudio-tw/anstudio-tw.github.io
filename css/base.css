@@ -18,6 +18,8 @@ a{color:inherit}
 header,section,footer{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
 section{padding-block:48px}
 section h2,footer h2{text-align:center}
+/* 畫面外暫停：封面圓環與指示線、概念與聯絡的星環、公司標誌 */
+header.off .ring,header.off .cue::after,#concept.off::after,#contact.off::after,#story.off .co>div{animation-play-state:paused}
 section h2::before,footer h2::before{display:block;font:500 .85rem/2 "Noto Sans TC",sans-serif;color:var(--ac)}
 section::before,footer::before{content:"";position:absolute;inset:0 calc(50% - 50vw);z-index:-1;pointer-events:none}
 section::before{-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}

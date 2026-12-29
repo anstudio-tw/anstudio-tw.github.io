@@ -41,6 +41,9 @@
       const goal=secs[o.s].getBoundingClientRect().top*o.speed+h*o.rest;
       if(o.y===null)o.y=goal;
       o.v=(o.v+(goal-o.y)*.012)*.88;o.y+=o.v;
+      const out=o.y<-h||o.y>h*2;
+      if(out&&o.out)continue;
+      o.out=out;
       const bob=Math.sin((now||0)/1600+o.x)*8;
       o.el.style.transform=`translate(${o.x/100*innerWidth}px,${o.y-o.size/2+bob}px) scale(${Math.max(.5,k)}) rotate(${o.type==='arc'?o.y*.08:Math.sin(o.y/500)*8}deg)`;
     }
@@ -48,7 +51,7 @@
   float();site.onFrame(float);
 
   const hd=$('header');
-  addEventListener('pointermove',e=>{
+  site.onPointer(e=>{
     if(e.pointerType==='touch')return;
     hd.style.setProperty('--mx',.5-e.clientX/innerWidth);
     hd.style.setProperty('--my',.5-e.clientY/innerHeight);
