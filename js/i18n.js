@@ -2,7 +2,7 @@
 {
 const D=site.dict;
 const key=t=>t.replace(/\s/g,''),root=document.documentElement;
-const fonts=document.createElement('link');fonts.rel='stylesheet';fonts.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&family=Noto+Serif+JP:wght@700&display=swap';
+const fonts=document.createElement('link');fonts.rel='stylesheet';fonts.href='https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500&display=swap';
 const bar=document.createElement('nav');bar.className='lang';bar.setAttribute('aria-label','Language');
 bar.innerHTML=[['zh-Hant','中文'],['en','ENGLISH'],['ja','日本語']].map(([l,n])=>`<button type="button" lang="${l}" data-l="${l}">${n}</button>`).join('');
 document.body.append(bar);

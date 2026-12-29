@@ -1,6 +1,6 @@
 /* 語言版本的字體與斷行 */
-html[lang="ja"] body,html[lang="ja"] dialog{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif}
-html[lang="ja"] h2,html[lang="ja"] h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif}
+html[lang="ja"] body,html[lang="ja"] dialog{font-family:"Times New Roman","Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif}
+html[lang="ja"] h2,html[lang="ja"] h3{font-family:"Times New Roman","Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
 html[lang="en"] .verse,html[lang="en"] .verse span{letter-spacing:.04em}
 html[lang="en"] .nb,html[lang="en"] .tl p,html[lang="en"] .concept p{text-wrap:balance}
 html[lang="en"] #story .tl h3,html[lang="en"] .concept p{line-height:1.5}
