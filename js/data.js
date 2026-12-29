@@ -16,8 +16,11 @@ site.works={
     ["invite", "活動邀請卡", "邀請卡設計", ["w/invite0.webp"]],
     ["poster", "廣告海報精選", "海報與主視覺", ["w/poster0.webp", "w/poster1.webp", "w/poster2.webp"]],
     ["infuse", "PUMA INFUSE 主視覺", "海報與主視覺", ["w/mobile2.webp"]],
-    ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp"]],
-    ["camping", "露營手冊 Banner", "Banner 設計", ["w/camping0.webp"]],
+    ["avivid", "禾多移動 廣告系列", "社群廣告", ["w/avivid0.webp", "w/avivid1.webp", "w/avivid2.webp", "w/avivid3.webp", "w/avivid4.webp", "w/avivid5.webp", "w/avivid6.webp"]],
+    ["camping", "露營手冊 Banner", "Banner 設計", ["w/camping0.webp"]],,
+    ["champ", "冠軍生醫 廣告系列", "社群廣告", ["w/champ0.webp", "w/champ1.webp", "w/champ2.webp"]],
+    ["promessa", "點睛品 PROMESSA", "Banner 設計", ["w/promessa0.webp", "w/promessa1.webp", "w/promessa2.webp", "w/promessa3.webp"]],
+    ["forum", "未來行銷分享會", "活動主視覺", ["w/forum0.webp"]]
   ],
   brand:[
     ["muses", "MUSES MARKETING 名片", "名片設計", ["w/muses0.webp"]],
@@ -35,7 +38,8 @@ site.works={
     ["disney", "Disney baby", "官網設計", ["w/disney0.webp"]],
     ["campaign", "活動與電商頁面", "網頁設計", ["w/campaign0.webp", "w/campaign1.webp", "w/campaign2.webp", "w/campaign3.webp", "w/campaign4.webp"]],
     ["cla", "Mercedes-Benz CLA", "行動廣告設計", ["w/mobile0.webp"]],
-    ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]],
+    ["climachill", "adidas CLIMACHILL", "行動廣告設計", ["w/mobile1.webp"]],,
+    ["olay", "OLAY CC 霜活動頁", "活動網頁", ["w/olay0.webp"]]
   ],
   ill:[
     ["hanfu", "旗袍少女", "人物插畫", ["w/hanfu0.webp"]],

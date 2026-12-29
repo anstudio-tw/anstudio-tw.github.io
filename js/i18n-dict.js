@@ -121,4 +121,9 @@ site.dict={
   "SKECHERS舒適革命": ["SKECHERS Comfort Revolution", "SKECHERS コンフォート革命"],
   "關閉": ["Close", "閉じる"],
   "再看一次": ["Replay", "もう一度"],
+  "冠軍生醫廣告系列": ["冠軍生醫 Ad Series", "冠軍生醫 広告シリーズ"],
+  "點睛品PROMESSA": ["點睛品 PROMESSA", "點睛品 PROMESSA"],
+  "未來行銷分享會": ["Future Marketing Forum", "未来のマーケティング勉強会"],
+  "活動主視覺": ["Event Key Visual", "イベントキービジュアル"],
+  "OLAYCC霜活動頁": ["OLAY CC Cream Campaign", "OLAY CC クリーム特設ページ"],
 };

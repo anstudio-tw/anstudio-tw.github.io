@@ -4,7 +4,7 @@
   gal.addEventListener('load',e=>{
     const im=e.target;
     // 超長的網頁截圖保留原寬度，在自己的框內上下捲
-    if(im.naturalHeight>im.naturalWidth*2.6&&!im.closest('.long')){
+    if((im.hasAttribute('data-long')||im.naturalHeight>im.naturalWidth*2.6)&&!im.closest('.long')){
       const box=document.createElement('div');box.className='long';
       im.replaceWith(box);box.append(im);
     }
