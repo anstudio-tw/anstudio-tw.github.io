@@ -85,7 +85,7 @@
   const fit=()=>{
     const k=rows[0]&&rows[0].cards[0];if(!k)return;
     const box=k.closest('.works'),sec=box.parentElement,h=sec.querySelector('h2'),t=10*Math.PI/180;
-    box.style.removeProperty('--w');
+    box.style.removeProperty('--w');sec.style.height='';
     let w=k.offsetWidth,pivot;if(!w)return;
     const H=sec.clientHeight,head=h.offsetTop+h.offsetHeight;
     for(;;){
@@ -94,6 +94,13 @@
       pivot=Math.max(H/2+8,head+14+w*.72);
       if(pivot+innerWidth/2*Math.tan(t)+w*.72*sc/Math.cos(t)<=H-4||w<=150)break;
       w-=4;
+    }
+    // 橫式手機太矮放不下：把單元加高，讓兩端完整露出
+    if(innerHeight<500){
+      let a=0,sc=1;const R=w*3,D=w*3.4;
+      while(a<1.3){a+=.01;sc=D/(D-R*(1-Math.cos(a)));if(R*Math.sin(a)*sc>=innerWidth/2)break}
+      pivot=head+14+w*.72;
+      sec.style.height=Math.max(H,Math.ceil(pivot+innerWidth/2*Math.tan(t)+w*.72*sc/Math.cos(t)+12))+'px';
     }
     box.style.setProperty('--w',w+'px');
     box.style.top=pivot-box.offsetHeight/2+'px';

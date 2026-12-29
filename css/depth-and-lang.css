@@ -22,12 +22,17 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) #about .me .lin
   #concept .verse,#about .me,#about .concept,#brand>.works,#web>.works,#illust>.works,#motion>.works,#motion>.arrows,footer .in>:not(h2){rotate:var(--ax,0) var(--ay,1) 0 var(--ang,0deg)}
 }
 
-/* 手機字級：整體縮小一級（放在最後一支樣式，蓋過各單元的設定） */
-@media(max-width:700px){
+/* 手機字級（直式與橫式）：整體縮小一級，放在最後一支樣式蓋過各單元的設定 */
+@media(max-width:700px),(pointer:coarse) and (max-height:500px){
   html{font-size:14px}
   body{font-size:15px}
   html[lang="zh-Hant"] .verse{font-size:15px}
   #about h2{font-size:2.5rem}
   #about .me .line{font-size:15px}
-  #contact .copy{font-size:.72rem}
+  #contact .copy{font-size:9px;line-height:1.7;letter-spacing:.04em}
+}
+/* 橫式手機：版權文字改排在聯絡方式下面，不再固定貼底，避免重疊 */
+@media(pointer:coarse) and (max-height:500px){
+  footer#contact{padding-block:56px 14px}
+  #contact .copy{position:static;margin-top:22px}
 }
