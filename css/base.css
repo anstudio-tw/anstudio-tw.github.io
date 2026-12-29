@@ -17,6 +17,8 @@ a{color:inherit}
 /* 每一屏 */
 header,section,footer{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start}
 section{padding-block:48px}
+/* 單元之間的留白 */
+main>section+section,main+footer{margin-top:24vh;margin-top:24svh}
 section h2,footer h2{text-align:center}
 /* 畫面外暫停：封面圓環與指示線、概念與聯絡的星環、公司標誌 */
 header.off .ring,header.off .cue::after,#concept.off .pin::after,#contact.off::after,#story.off .co>div{animation-play-state:paused}

@@ -31,8 +31,12 @@ html:not([lang="zh-Hant"]) .concept p,html:not([lang="zh-Hant"]) #about .me .lin
   #about .me .line{font-size:15px}
   #contact .copy{font-size:9px;line-height:1.7;letter-spacing:.04em}
 }
-/* 橫式手機：版權文字改排在聯絡方式下面，不再固定貼底，避免重疊 */
-@media(pointer:coarse) and (max-height:500px){
-  footer#contact{padding-block:56px 14px}
-  #contact .copy{position:static;margin-top:22px}
+/* 手機（直橫式）：版權文字固定貼在頁面最下緣，上方留出空間避免重疊 */
+@media(max-width:700px),(pointer:coarse) and (max-height:500px){
+  footer#contact{padding-block:56px calc(60px + env(safe-area-inset-bottom,0px))}
+  #contact .copy{padding:0 68px;bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+/* 聯絡方式整組略高於正中央，下方留給星球與版權文字 */
+@media(min-height:501px){
+  footer#contact{padding-block:24px calc(20svh + env(safe-area-inset-bottom,0px))}
 }
