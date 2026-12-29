@@ -48,6 +48,8 @@
         c:['255,255,255','196,214,255','219,190,255','255,226,196'][(rnd()*4)|0],
         n:3+(rnd()*3|0),k:[rnd(),rnd(),rnd(),rnd(),rnd()]});
     }
+    // 轉速分三層，不與前面的作品同步：大顆靠前走得快，細塵在後面慢慢飄
+    for(const p of bits){const u=(p.ph*7.31)%1;p.v=p.rock?1.55+u*.9:p.s>1.5?1.2+u*.5:p.s>1?.7+u*.3:.28+u*.32}
     return {cv,g:cv.getContext('2d'),bits,row,r};
   });
   const sprinkle=(d,t)=>{
@@ -57,7 +59,7 @@
     g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,CH);g.lineWidth=.7;
     const oy=d.r?-w*.045:H+w*.045,turn=d.row.pos*step;
     for(const p of d.bits){
-      const a=(((p.a+turn)%4.4)+4.4)%4.4-2.2;if(Math.abs(a)>1.6)continue;
+      const a=(((p.a+turn*p.v)%4.4)+4.4)%4.4-2.2;if(Math.abs(a)>1.6)continue;
       const z=R*(1-Math.cos(a));if(z>D*.8)continue;
       const s=D/(D-z),x=W/2+R*Math.sin(a)*s;if(x<-20||x>W+20)continue;
       const y=top+oy+(H/2+p.y*w+Math.sin(t*.6+p.ph)*w*.006-oy)*s,size=p.s*Math.min(s,3.2)*Math.max(.95,w/220);
