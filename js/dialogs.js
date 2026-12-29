@@ -6,6 +6,7 @@
     // 超長的網頁截圖保留原寬度，在自己的框內上下捲
     if((im.hasAttribute('data-long')||im.naturalHeight>im.naturalWidth*2.6)&&!im.closest('.long')){
       const box=document.createElement('div');box.className='long';
+      box.style.setProperty('--nw',im.naturalWidth+'px');
       im.replaceWith(box);box.append(im);
     }
     // 橫幅長圖給較寬的顯示空間

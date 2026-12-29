@@ -12,12 +12,13 @@ dialog.pv{width:min(1100px,94vw);max-height:88vh}
 dialog.pv[open]{display:flex;flex-direction:column;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:20px 0 16px;border:0;overflow:hidden;background:rgba(7,9,22,.97)}
 .pv h3,.pv #dm{margin:0;padding:0 96px;text-align:center}
 .pv .gal{flex:1;min-height:0;display:flex;align-items:center;justify-content:safe center;gap:24px;overflow:auto hidden;padding:16px 32px;scrollbar-width:thin;scrollbar-color:#4a5080 transparent;overscroll-behavior:contain}
-.pv .gal img{display:block;flex:none;margin:0;height:100%;width:auto;max-width:min(88vw,100%);object-fit:contain}
-.pv .gal .long{flex:none;height:100%;width:min(720px,88vw);overflow-y:auto;overscroll-behavior:contain}
+/* 放到可視範圍內最大，但不超過原始像素，避免放大後模糊 */
+.pv .gal img{display:block;flex:none;margin:0;height:auto;width:auto;max-height:100%;max-width:min(88vw,100%);object-fit:contain}
+.pv .gal .long{flex:none;height:100%;width:min(720px,88vw,var(--nw,720px));overflow-y:auto;overscroll-behavior:contain}
 .pv .gal .long img{width:100%;height:auto;max-width:none}
 /* 網頁設計：圖片縮小、四周留白 */
-.pv.web .gal img{height:auto;width:auto;max-height:64vh;max-width:min(720px,64vw)}
-.pv.web .gal .long{height:72%;width:min(560px,64vw)}
+.pv.web .gal img{max-height:min(70vh,100%);max-width:min(960px,70vw)}
+.pv.web .gal .long{height:82%;width:min(760px,64vw,var(--nw,760px))}
 .pv.web .gal .long img{width:100%;height:auto;max-height:none;max-width:none}
 .pv.web .gal img.pano{max-width:min(1100px,100vw - 340px)}
 /* 摺頁：上下排列 */
@@ -35,6 +36,11 @@ dialog.pv[open]{display:flex;flex-direction:column;width:100vw;height:100vh;heig
   .pv.web .gal .long{width:74vw}
   .pv.quad .gal{padding-inline:30px;gap:6px;align-content:center;grid-template-rows:repeat(2,auto)}
   .pv.quad .gal img{height:auto}
+}
+
+/* 直式手機：四張橫幅改成單欄，才看得清楚 */
+@media(max-width:700px) and (orientation:portrait){
+  .pv.quad .gal{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,auto));align-content:safe center;overflow:hidden auto;padding-inline:44px}
 }
 
 /* ── 影片彈窗：手機框 ── */
