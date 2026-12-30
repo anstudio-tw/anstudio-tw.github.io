@@ -74,3 +74,8 @@ canvas.cur{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-i
   html.has-cursor,html.has-cursor *{cursor:none!important}
   html.has-cursor dialog,html.has-cursor dialog *{cursor:auto!important}
 }
+
+/* 底片感：很淡的靜態顆粒＋四周暗角；不閃不動，內頁（modal 視窗）在更上層，不受影響 */
+body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3.2' intercept='-1.25'/%3E%3CfeFuncG type='linear' slope='3.2' intercept='-1.25'/%3E%3CfeFuncB type='linear' slope='3.2' intercept='-1.25'/%3E%3CfeFuncA type='linear' slope='0' intercept='.085'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse 75% 75% at 50% 50%,transparent 55%,rgba(0,0,0,.16) 78%,rgba(0,0,0,.42) 100%)}
