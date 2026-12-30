@@ -26,10 +26,28 @@
     return ctx.resume().then(()=>source().then(()=>{show(true);ramp(VOL,1.4)},()=>{plain=true;return playPlain()}));
   };
   const pause=()=>{
-    show(false);
+    show(false);try{voice&&voice.stop()}catch{}
     if(plain)return fade(0,()=>bgm.pause());
     ramp(0,1);stop=setTimeout(()=>{if(!on)ctx.suspend()},1100);
   };
+  // 偶爾傳來很微弱的宇航員通訊：跟著背景音樂的開關，看作品內頁時不出聲
+  const COMM=.055,clips=[];let at=0,voice=null;
+  const later=s=>setTimeout(talk,s*1000);
+  const talk=()=>{
+    if(!on||!ctx||plain||document.hidden||document.querySelector('dialog[open]'))return later(8);
+    const n=at++%4+1;
+    (clips[n]||(clips[n]=fetch('audio/comm'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>new Promise((ok,no)=>ctx.decodeAudioData(b,ok,no)))))
+      .then(buf=>{
+        if(!on)return;
+        voice=ctx.createBufferSource();voice.buffer=buf;
+        const g=ctx.createGain();g.gain.value=COMM;voice.connect(g);
+        // 左右耳輪流，像從遠處飄過
+        if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=n%2?-.55:.55;g.connect(p);p.connect(ctx.destination)}else g.connect(ctx.destination);
+        voice.start();
+      }).catch(()=>{clips[n]=null});
+    later(28+Math.random()*24);
+  };
+  later(14);
   snd.onclick=()=>on?pause():play().catch(()=>show(false));
   const start=()=>{if(!on)play().then(unhook).catch(()=>{})};
   const first=e=>{if(snd.contains(e.target))return unhook();start()};
