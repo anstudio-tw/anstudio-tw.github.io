@@ -13,74 +13,123 @@
     el.style.setProperty('--dim',(.55+.45*clamp((d-.55)/.6)).toFixed(2));
     el.style.setProperty('--blur',d<.62?'1.2px':'0px');
     el.addEventListener('focus',()=>{if(el.matches(':focus-visible'))scrollTo(0,sec.offsetTop+t*(sec.offsetHeight-innerHeight))});
-    return{el,t,y,d};
+    return{el,t,y,d,calm:1,rate:.75+(i*.618%1)*.6,ph:i*2.4};
   });
-  const ease=x=>x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k;
-  let p=0,mx=0,my=0,gx=0,gy=0,busy=false,then=0,w=0,h=0,cw=0,L=0,head=0;
+  const ease=x=>{x=clamp(x);return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+  let p=0,mx=0,my=0,gx=0,gy=0,busy=false,then=0,w=0,h=0,cw=0,head=0,y0=0;
+  // 航道（畫面停住時的座標，x 以畫面中線為 0）：由上直下 → 向左繞弧 → 橫向長飛 → 轉回直下
+  let way=[],len=[],total=0,turned=0,END=0;
+  // 橫飛時忽遠忽近：-1 遠、1 近（兩端歸零，接得上前後的弧線）
+  let from=0,across=1;
+  const depth=u=>u<=0||u>=1?0:Math.sin(u*Math.PI*6)*Math.sin(u*Math.PI)**.6;
+  const build=()=>{
+    way=[[0,-h]];
+    const to=(x,y)=>way.push([x,y]);
+    const curve=(a,b,c,d,n=60)=>{for(let i=1;i<=n;i++){const t=i/n,u=1-t,f=k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k];to(f(0),f(1))}};
+    const A=w*(w<h?.3:.3),top=y0-h*.5,mid=y0-h*.16;
+    for(let i=1;i<=40;i++)to(0,-h+(top+h)*i/40);
+    // 三段曲線在接點的切線一致，看起來是一筆畫成
+    curve([0,top],[0,top+h*.2],[-A,mid-h*.2],[-A,mid]);
+    const x1=-A+w*.3;
+    curve([-A,mid],[-A,mid+(y0-mid)*.6],[x1-w*.17,y0],[x1,y0]);
+    const joint=way.length-1;
+    const run=w*(w<h?6:3.6);
+    for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.018)}
+    from=x1;across=run;
+    const x2=x1+run,R=w*(w<h?.34:.24);
+    END=x2+R;
+    curve([x2,y0],[x2+R*.6,y0],[END,y0+h*.06],[END,y0+h*.24]);
+    const tail=way.length-1;
+    for(let i=1;i<=60;i++)to(END,y0+h*.24+h*1.5*i/60);
+    len=[0];for(let i=1;i<way.length;i++)len[i]=len[i-1]+Math.hypot(way[i][0]-way[i-1][0],way[i][1]-way[i-1][1]);
+    turned=len[joint];total=len[tail];
+  };
+  // 航道上距離起點 d 的點
+  const at=d=>{
+    let lo=1,hi=way.length-1;
+    while(lo<hi){const m=(lo+hi)>>1;len[m]<d?lo=m+1:hi=m}
+    const a=way[lo-1],b=way[lo],k=clamp((d-len[lo-1])/(len[lo]-len[lo-1]||1));
+    return{i:lo,x:mix(a[0],b[0],k),y:mix(a[1],b[1],k),ang:Math.atan2(b[1]-a[1],b[0]-a[0])};
+  };
   const size=()=>{
     w=document.documentElement.clientWidth;h=innerHeight;
-    const tall=w<h;
-    cw=tall?w*.46:Math.min(w*.19,h*.34,330);
-    L=w*(tall?7:4);
+    cw=w<h?w*.46:Math.min(w*.19,h*.34,330);
+    y0=h*.64;
     const t=$('h2',pin);head=t.offsetTop+t.offsetHeight+16;
     for(const o of list){o.el.style.width=cw*o.d+'px';o.cw=cw*o.d;o.ch=o.cw*2/3}
+    build();
   };
-  const waveY=q=>h*(.6+.09*Math.sin(q*Math.PI*3.2));
-  const half=()=>w*(w<h?.34:.38);
-  // 目前的航行狀態：in 進場、q 離場（依實際捲動位置）
-  const state=()=>{
+  // 航程 p：0 是離單元還有半個畫面（星芒開始轉彎），1 是畫面放開
+  const span=()=>sec.offsetHeight-h+h*.5;
+  const goal=()=>Math.max(-1,Math.min(1,(scrollY-sec.offsetTop+h*.5)/span()));
+  // 目前的星芒位置與鏡頭位置
+  const now_=()=>{
     const r=sec.getBoundingClientRect();
     if(r.top>=h||r.bottom<=0)return null;
-    return{top:r.top,in:ease(clamp(1-r.top/h)),q:ease(clamp((h-r.bottom)/h)),off:Math.min(0,r.bottom-h)};
+    const s0=y0+h*.5; // 直下段到開始轉彎的距離
+    let d=p<=0?s0+p*span():mix(s0,total,p);
+    const off=Math.min(0,r.bottom-h);
+    if(off<0&&p>.999)d=total-off*clamp((-off-h*.24)/(h*.2)); // 離開時星芒沿直線繼續往下
+    const star=at(d);
+    // 鏡頭：繞弧時不動讓弧線完整入鏡，之後跟著星芒橫移，最後停在出口正中
+    const ua=(turned-s0)/(total-s0);
+    let cam=ease((p-ua*.7)/.2)*(star.x-w*(w<h?.12:.15));
+    cam=mix(cam,star.x,ease((p-.84)/.16));
+    return{r,star,cam,off,top:r.bottom<h?off:Math.max(0,r.top)};
   };
   // 星芒位置與尾跡（timeline.js 取用）；base 是原本在中線上的高度
   site.flight=base=>{
-    const s=state();if(!s)return null;
-    const X=half(),m=s.in*(1-s.q),x=(s.q>0?X*(1-s.q):s.in<1?-X*s.in:mix(-X,X,p));
-    const y=mix(base,waveY(s.in<1?0:p),m);
-    return{x,y,turn:clamp(p*14)*(1-s.q)*(s.in>=1?1:0),
+    const s=now_();if(!s)return null;
+    const px=gx*46,lift=(base-y0)*clamp(s.r.top/h); // 進場前與原本的高度銜接
+    const x=s.star.x-s.cam+px*clamp(p*6)*(1-ease((p-.9)/.1)),y=s.star.y+s.top+lift;
+    return{x,y,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),
       trail:dy=>{ // dy：畫面座標換算成直線座標的位移
-        const f=(a,b)=>a.toFixed(1)+' '+(b+dy).toFixed(1),from=Math.max(s.top,-h*.1);
-        let d=` L${f(0,from)}`;
-        if(s.in<1)return d+` C${f(0,mix(from,y,.7))} ${f(x,mix(from,y,.4))} ${f(x,y)}`;
-        const y0=waveY(0)+s.off;
-        d+=` C${f(0,mix(from,y0,.75))} ${f(-X,mix(from,y0,.35))} ${f(-X,y0)}`;
-        for(let k=1;k<=48;k++){const u=p*k/48;d+=` L${f(mix(-X,X,u),waveY(u)+s.off)}`}
-        if(s.q>0){const a=waveY(p)+s.off;d+=` C${f(X*mix(1,1.15,s.q),mix(a,y,.45))} ${f(x,mix(a,y,.6))} ${f(x,y)}`}
-        return d;
+        let d='';
+        for(let i=0;i<s.star.i;i++){
+          const q=way[i],k=clamp(p*6)*(1-ease((p-.9)/.1));
+          d+=` L${(q[0]-s.cam+px*k).toFixed(1)} ${(q[1]+s.top+lift+dy).toFixed(1)}`;
+        }
+        return d+` L${x.toFixed(1)} ${(y+dy).toFixed(1)}`;
       }};
   };
+  let clock=0;
   const draw=()=>{
-    const s=state();if(!s)return;
-    const star=w/2+(s.q>0?half()*(1-s.q):mix(-half(),half(),p)),top=head,bottom=h-18;
+    clock=performance.now()/1000;
+    const s=now_();if(!s)return;
+    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?4.6:2.5)/END;
     for(const o of list){
-      const x=w/2+(o.t-p)*L*o.d+gx*46*o.d;
+      const x=w/2+(o.t*END-s.cam)*pace*o.d+gx*46*o.d;
       const out=x<-o.cw||x>w+o.cw;
       o.el.style.visibility=out?'hidden':'';
       if(out)continue;
-      const y=top+o.ch/2+o.y*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
-      o.el.style.transform=`translate3d(${(x-o.cw/2).toFixed(1)}px,${(y-o.ch/2).toFixed(1)}px,0)`;
-      o.el.classList.toggle('near',s.in>=1&&Math.abs(x-star)<Math.max(o.cw*.6,w*.07));
+      const y=top+o.ch/2+(.07+o.y*.86)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
+      // 各自緩慢漂浮：左右、上下、前後（大小），週期都不同；指到的那件慢慢停下
+      o.calm+=((o.el.matches(':hover,:focus-visible')?0:1)-o.calm)*.06;
+      const t=clock*o.rate+o.ph,a=o.calm*o.d;
+      const fx=x+Math.sin(t*.53)*16*a,fy=y+Math.sin(t*.71+2)*13*a,fz=1+Math.sin(t*.39+4)*.085*o.calm;
+      o.el.style.transform=`translate3d(${(fx-o.cw/2).toFixed(1)}px,${(fy-o.ch/2).toFixed(1)}px,0) scale(${fz.toFixed(3)})`;
+      o.el.classList.toggle('near',s.r.top<=0&&Math.abs(x-starX)<Math.max(o.cw*.6,w*.07));
     }
   };
-  const goal=()=>clamp((scrollY-sec.offsetTop)/(sec.offsetHeight-innerHeight));
   const step=now=>{
     const k=1-Math.exp(-Math.min(50,Math.max(0,now-then))/170);then=now;
     const to=goal();p+=(to-p)*k;gx+=(mx-gx)*k;gy+=(my-gy)*k;
     const rest=Math.abs(to-p)<.0004&&Math.abs(mx-gx)+Math.abs(my-gy)<.002;
     if(rest){p=to;gx=mx;gy=my}
     draw();site.redraw?.();
-    if(rest||!state())busy=false;else requestAnimationFrame(step);
+    if(rest||!now_())busy=false;else requestAnimationFrame(step);
   };
   const wake=()=>{
-    if(!state()){p=goal();return}
+    if(!now_()){p=goal();return}
     draw();
     if(!busy){busy=true;then=performance.now();requestAnimationFrame(step)}
   };
   size();
+  // 停住不捲時作品仍持續漂浮
+  site.onFrame(()=>{if(!busy){const r=sec.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)draw()}});
   site.onScroll(wake);
   site.onResize(()=>{size();wake()});
   addEventListener('load',()=>{size();wake()});
-  if(!coarse)site.onPointer(e=>{if(e.pointerType==='touch'||!state())return;mx=.5-e.clientX/innerWidth;my=.5-e.clientY/innerHeight;wake()});
+  if(!coarse)site.onPointer(e=>{if(e.pointerType==='touch'||!now_())return;mx=.5-e.clientX/innerWidth;my=.5-e.clientY/innerHeight;wake()});
   wake();
 })();

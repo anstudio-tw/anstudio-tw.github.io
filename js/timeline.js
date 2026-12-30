@@ -61,7 +61,8 @@
     if(fl)d+=fl.trail(scrollY-top);
     path.setAttribute('d',d+` L${tip.toFixed(1)} ${len}`);
     // 橫飛時火花改向後方拖曳
-    spine.style.setProperty('--turn',(fl?-90*fl.turn:0).toFixed(1)+'deg');
+    spine.style.setProperty('--z',(fl?fl.z:1).toFixed(3));
+    spine.style.setProperty('--turn',(fl?fl.turn:0).toFixed(1)+'deg');
     grad.setAttribute('y1',scrollY-top);grad.setAttribute('y2',scrollY-top+innerHeight*.4);
     spine.style.setProperty('--sx',tip+'px');
     const r=concept.getBoundingClientRect(),h=innerHeight;

@@ -28,3 +28,6 @@
 @keyframes heroGlint{0%,100%{scale:.85;filter:brightness(1.2)}12%{scale:.68;filter:brightness(1)}22%{scale:1.1;filter:brightness(1.7)}48%{scale:.78;filter:brightness(1.1)}61%{scale:1;filter:brightness(1.5)}80%{scale:.72;filter:brightness(1.1)}}
 /* 星芒的仙女棒火花：原點對齊星芒中心 */
 .sparks{position:absolute;left:calc(var(--sx,0px) - 130px);bottom:-50px;width:260px;height:240px;max-width:none;pointer-events:none;transform-origin:130px 190px;rotate:var(--turn,0deg)}
+
+/* 橫飛時星芒離鏡頭忽遠忽近 */
+.spine::before,.spine::after,.sparks{transform:scale(var(--z,1))}
