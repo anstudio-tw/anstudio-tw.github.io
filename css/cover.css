@@ -9,7 +9,8 @@ header::after{content:"";position:absolute;inset:0;z-index:-2}
 .ring{transform-origin:49.3% 49.8%}
 .stage p.owner{inset:58.5% 0 auto;height:auto;max-width:none;padding:0;text-align:center;font:400 clamp(.95rem,1.45vw,1.55rem)/1.4 "Century Gothic",Questrial,sans-serif;letter-spacing:.2em;text-shadow:0 0 16px rgba(255,255,255,.8)}
 .cue{position:absolute;bottom:0;left:50%;translate:-50% 0;text-align:center;text-decoration:none;font-size:.9rem}
-.keys{position:absolute;bottom:84px;left:50%;translate:-50% 0;display:flex;gap:18px;align-items:center;pointer-events:none;opacity:.95}
+.keys{position:absolute;bottom:84px;left:50%;translate:-50% 0;display:flex;gap:18px;align-items:center;pointer-events:none;opacity:.95;transition:opacity .5s ease}
+.keys.gone{opacity:0}
 .keys svg{height:28px;overflow:visible;width:auto;fill:none;stroke:#fff;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
 .keys svg.mouse{height:34px}
 .keys .wheel{fill:rgba(255,255,255,.55)}

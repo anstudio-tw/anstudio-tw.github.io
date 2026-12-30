@@ -43,3 +43,9 @@
     site.onScroll(ask);site.onResize(ask);addEventListener('load',ask);draw();
   }
 })();
+/* 封面的滾輪與方向鍵圖示：一開始往下滑就淡出，回到頂端再出現 */
+(()=>{
+  const k=site.$('.keys');
+  const draw=()=>k.classList.toggle('gone',scrollY>8);
+  site.onScroll(draw);addEventListener('load',draw);draw();
+})();
