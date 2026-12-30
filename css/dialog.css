@@ -44,6 +44,19 @@ dialog.pv[open]{display:flex;flex-direction:column;width:100vw;height:100vh;heig
   .pv.quad .gal{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(4,minmax(0,auto));align-content:safe center;overflow:hidden auto;padding-inline:44px}
 }
 
+/* 多張作品：一次一張，下方縮圖 */
+.pv.slides .gal{flex-direction:row;justify-content:center;overflow:hidden;gap:0;padding-block:16px 10px}
+.pv.slides .gal>:not(.on){display:none}
+.pv.slides .gal>.on{animation:slide .8s cubic-bezier(.4,0,.2,1)}
+@keyframes slide{from{opacity:0}}
+.pv .thumbs{display:none}
+.pv.slides .thumbs{display:flex;flex:none;gap:8px;justify-content:safe center;max-width:min(880px,100vw - 120px);margin-inline:auto;padding:4px;overflow:auto hidden;scrollbar-width:none;outline:none}
+.pv .thumbs button{flex:none;width:80px;height:54px;margin:0;padding:3px;border:0;border-bottom:1px solid transparent;border-radius:0;background:none;opacity:.5;cursor:pointer;transition:opacity .4s,border-color .4s}
+.pv .thumbs button:hover,.pv .thumbs button:focus-visible{opacity:.75}
+.pv .thumbs button[aria-current="true"]{opacity:1;border-bottom-color:#8fdcff}
+.pv .thumbs img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:700px){.pv .thumbs button{width:56px;height:42px}}
+
 /* ── 影片彈窗：手機框 ── */
 dialog.mock{inset:0;margin:auto;width:fit-content;height:fit-content;max-width:none;max-height:none;padding:0;overflow:visible;border:0;border-radius:0;background:transparent}
 dialog.mock::backdrop{background:rgba(0,0,0,.74)}
