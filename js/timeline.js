@@ -52,11 +52,14 @@
     const len=Math.max(0,Math.min(end,scrollY+(fl?fl.y:base))-top),n=nodes();
     // 橫飛時直線與星芒固定在畫面上，捲動不會把它上下帶動
     const pin=!!fl?.pinned;
-    spine.style.position=pin?'fixed':'';
+    // 橫飛時把直線移進畫面裡，跟作品同一層空間，星芒才能穿梭其間
+    const host=pin?$('.pin',web):document.body;
+    if(spine.parentNode!==host)host.append(spine);
+    spine.style.zIndex=pin?fl.layer:'';
     spine.style.top=(pin?0:top)+'px';
     spine.style.height=(pin?fl.y:len)+'px';
     let d='M0 0';
-    if(n.length){
+    if(n.length&&!fl?.pinned){ // 橫飛時座標改以畫面為準，不畫時間軸的彎道
       const a=n[0].y-top-200,b=n[n.length-1].y-top+200;
       for(let y=a;y<Math.min(b,len,fl?web.offsetTop-top:len);y+=6)d+=` L${xAt(y+top,n).toFixed(1)} ${y.toFixed(1)}`;
     }

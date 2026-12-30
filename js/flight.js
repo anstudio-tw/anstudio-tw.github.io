@@ -33,7 +33,7 @@
     const x1=-A+w*.3;
     curve([-A,mid],[-A,mid+(y0-mid)*.6],[x1-w*.17,y0],[x1,y0]);
     const joint=way.length-1;
-    const run=w*(w<h?6:3.6);
+    const run=w*(w<h?3.6:2.2);
     for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.007)}
     from=x1;across=run;
     const x2=x1+run,R=w*(w<h?.34:.24);
@@ -87,7 +87,7 @@
     const s=now_();if(!s)return null;
     const px=gx*46,lift=(base-y0)*clamp(s.r.top/h); // 進場前與原本的高度銜接
     const x=s.star.x-s.cam+px*clamp(p*6)*(1-ease((p-.9)/.1)),y=s.star.y+s.top+lift;
-    return{x,y,pinned:s.r.top<=0&&s.r.bottom>=h,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),
+    return{x,y,pinned:s.r.top<=0&&s.r.bottom>=h,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),layer:Math.round(96+38*depth((s.star.x-from)/across)),
       trail:dy=>{ // dy：畫面座標換算成直線座標的位移
         let d='';
         for(let i=0;i<s.star.i;i++){
@@ -101,12 +101,15 @@
   const draw=()=>{
     clock=performance.now()/1000;
     const s=now_();if(!s)return;
-    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?4.6:2.5)/END;
+    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?3.1:1.7)/END;
+    // 單元抵達時整批淡入；之後從右側進場的作品也一件件淡入
+    const arrive=ease(1-s.r.top/(h*.6));
     for(const o of list){
       const x=w/2+(o.t*END-s.cam)*pace*o.d+gx*46*o.d;
       const out=x<-o.cw||x>w+o.cw;
       o.el.style.visibility=out?'hidden':'';
       if(out)continue;
+      o.el.style.opacity=(arrive*ease((w+o.cw*.3-x)/(w*.22))).toFixed(3);
       const y=top+o.ch/2+(.07+o.y*.86)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
       // 各自緩慢漂浮：左右、上下、前後（大小），週期都不同；指到的那件慢慢停下
       o.calm+=((o.el.matches(':hover,:focus-visible')?0:1)-o.calm)*.06;
