@@ -119,6 +119,8 @@ html[lang="ja"] #contact h2::before{content:"出会い｜次はあなたの番"}
 /* ── 聯絡：旅程終點，封面的星球從下方升起 ── */
 footer{padding:64px 0;overflow:clip}
 footer#contact{z-index:4;padding-bottom:env(safe-area-inset-bottom,0px)}
+/* 手機工具列收起或底部手勢區讓可視範圍變高時，最後一屏仍鋪到底 */
+@supports(height:100dvh){footer#contact{min-height:max(100dvh,calc(100svh + env(safe-area-inset-bottom,0px)))}}
 footer>.in{width:100%;text-align:center}
 footer a{display:inline-block;margin:0 12px;font-size:1.15rem}
 #contact p{text-wrap:balance;line-break:strict}
