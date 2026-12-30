@@ -5,8 +5,7 @@
   const pin=document.createElement('div');pin.className='pin';
   pin.append($('h2',sec),box);sec.append(pin);sec.classList.add('flight');
   // 每件作品：[航程中經過正中央的時間, 高度(0 上 1 下), 遠近]；刻意不整齊，件數增加時循環使用
-  const seat=[[.04,.22,1.08],[.1,.86,.72],[.15,.42,.58],[.21,.7,1.3],[.27,.06,.8],[.34,.52,1.18],[.39,.96,.6],[.44,.2,.94],
-    [.51,.78,.66],[.57,.1,1.22],[.63,.92,.86],[.68,.46,.55],[.74,.16,1.32],[.81,.8,.76],[.88,.36,1.02],[.95,.68,.9]];
+  const seat=[[0.04,0.0,0.76],[0.1,0.95,0.72],[0.15,0.43,0.86],[0.21,1.0,1.22],[0.27,0.01,1.3],[0.34,0.64,1.02],[0.39,0.99,0.8],[0.44,0.0,0.9],[0.51,0.65,0.66],[0.57,0.02,0.55],[0.63,0.97,0.6],[0.68,0.31,0.58],[0.74,0.48,0.94],[0.81,1.0,1.18],[0.88,0.01,1.08],[0.95,0.63,1.32]];
   const list=cards.map((el,i)=>{
     const [t,y,d]=seat[i%seat.length];
     el.style.zIndex=Math.round(d*100);
@@ -33,7 +32,7 @@
     const x1=-A+w*.3;
     curve([-A,mid],[-A,mid+(y0-mid)*.6],[x1-w*.17,y0],[x1,y0]);
     const joint=way.length-1;
-    const run=w*(w<h?3.6:2.2);
+    const run=w*(w<h?3:1.8);
     for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.007)}
     from=x1;across=run;
     const x2=x1+run,R=w*(w<h?.34:.24);
@@ -87,7 +86,7 @@
     const s=now_();if(!s)return null;
     const px=gx*46,lift=(base-y0)*clamp(s.r.top/h); // 進場前與原本的高度銜接
     const x=s.star.x-s.cam+px*clamp(p*6)*(1-ease((p-.9)/.1)),y=s.star.y+s.top+lift;
-    return{x,y,pinned:s.r.top<=0&&s.r.bottom>=h,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),layer:Math.round(96+38*depth((s.star.x-from)/across)),
+    return{x,y,pinned:s.r.top<=0&&s.r.bottom>=h,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),layer:p<.22?1:Math.round(96+38*depth((s.star.x-from)/across)),
       trail:dy=>{ // dy：畫面座標換算成直線座標的位移
         let d='';
         for(let i=0;i<s.star.i;i++){
@@ -101,16 +100,18 @@
   const draw=()=>{
     clock=performance.now()/1000;
     const s=now_();if(!s)return;
-    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?3.1:1.7)/END;
+    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?2.2:1.15)/END;
     // 單元抵達時整批淡入；之後從右側進場的作品也一件件淡入
     const arrive=ease(1-s.r.top/(h*.6));
     for(const o of list){
-      const x=w/2+(o.t*END-s.cam)*pace*o.d+gx*46*o.d;
+      const x=w/2+(o.t*END*.86-s.cam)*pace*o.d+gx*46*o.d;
       const out=x<-o.cw||x>w+o.cw;
       o.el.style.visibility=out?'hidden':'';
       if(out)continue;
-      o.el.style.opacity=(arrive*ease((w+o.cw*.3-x)/(w*.22))).toFixed(3);
-      const y=top+o.ch/2+(.07+o.y*.86)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
+      const seen=arrive*ease((w+o.cw*.3-x)/(w*.22))*(1-ease((p-.9)/.085));
+      o.el.style.opacity=seen.toFixed(3);
+      if(seen<.02){o.el.style.visibility='hidden';continue}
+      const y=top+o.ch/2+(.13+o.y*.74)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
       // 各自緩慢漂浮：左右、上下、前後（大小），週期都不同；指到的那件慢慢停下
       o.calm+=((o.el.matches(':hover,:focus-visible')?0:1)-o.calm)*.06;
       const t=clock*o.rate+o.ph,a=o.calm*o.d;
