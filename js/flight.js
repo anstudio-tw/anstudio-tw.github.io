@@ -96,10 +96,13 @@
         return d+` L${x.toFixed(1)} ${(y+dy).toFixed(1)}`;
       }};
   };
-  let clock=0;
+  let clock=0,swayed='';
+  // 鏡頭走了多少（0~1），背景與衛星環依遠近跟著移一點
+  const sway=k=>{const t=clamp(k).toFixed(4);if(t!==swayed)document.body.style.setProperty('--sway',swayed=t)};
   const draw=()=>{
     clock=performance.now()/1000;
     const s=now_();if(!s)return;
+    sway(s.cam/END);
     const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?2.2:1.15)/END;
     // 單元抵達時整批淡入；之後從右側進場的作品也一件件淡入
     const arrive=ease(1-s.r.top/(h*.6));
@@ -132,7 +135,7 @@
     if(rest||!now_())busy=false;else requestAnimationFrame(step);
   };
   const wake=()=>{
-    if(!now_()){p=goal();v=0;return}
+    if(!now_()){p=goal();v=0;sway(p>.5?1:0);return}
     draw();
     if(!busy){busy=true;then=performance.now();requestAnimationFrame(step)}
   };

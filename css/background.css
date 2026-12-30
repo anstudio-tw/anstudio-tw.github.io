@@ -1,11 +1,11 @@
 /* 全站背景層：星雲、遠景星球、星座、閃爍星點、漂浮幾何、流星 */
 body::before{content:"";position:fixed;inset:-14% -9%;z-index:-2;background:url(../img/nebula-wide.webp) center/cover;opacity:var(--neb,1);
-  translate:var(--fx,0) var(--fy,0);scale:var(--bs,1);rotate:var(--br,0deg);will-change:translate,scale,rotate}
+  translate:calc(var(--fx,0px) - var(--sway,0) * 5vw) var(--fy,0);scale:var(--bs,1);rotate:var(--br,0deg);will-change:translate,scale,rotate}
 @media(pointer:coarse){body::before{transition:translate .9s cubic-bezier(.2,.7,.2,1),scale .9s cubic-bezier(.2,.7,.2,1),rotate .9s cubic-bezier(.2,.7,.2,1)}}
 
 /* 遠景星球：若有似無 */
 .far{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.far i{position:absolute;width:var(--s);aspect-ratio:1;left:calc(var(--x) * 1vw - var(--s) / 2);top:0;opacity:calc(var(--o) * .34);filter:blur(calc(var(--b) * 1.6)) saturate(.45) brightness(.85);will-change:transform}
+.far i{position:absolute;width:var(--s);aspect-ratio:1;left:calc(var(--x) * 1vw - var(--s) / 2);top:0;translate:calc(var(--sway,0) * var(--d) * -120vw);opacity:calc(var(--o) * .34);filter:blur(calc(var(--b) * 1.6)) saturate(.45) brightness(.85);will-change:transform}
 .far i::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,var(--a),var(--c) 34%,#090b1e 72%);box-shadow:0 0 calc(var(--s) * .18) color-mix(in srgb,var(--c) 55%,transparent),inset calc(var(--s) * -.08) calc(var(--s) * -.1) calc(var(--s) * .2) rgba(0,0,0,.7)}
 .far .rg::after{content:"";position:absolute;left:-38%;right:-38%;top:38%;bottom:38%;border-radius:50%;border:calc(var(--s) * .035) solid color-mix(in srgb,var(--a) 70%,transparent);border-top-color:transparent;rotate:-18deg}
 @media(pointer:coarse){.far i{filter:blur(var(--b)) saturate(.45) brightness(.85)}}

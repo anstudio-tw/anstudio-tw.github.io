@@ -35,7 +35,7 @@
     ];
     const el=list.map(q=>{
       const i=document.createElement('i');if(q.rg)i.className='rg';
-      for(const k of ['s','b','o','a','c','x'])i.style.setProperty('--'+k,q[k]);
+      for(const k of ['s','b','o','a','c','x','d'])i.style.setProperty('--'+k,q[k]);
       far.append(i);return i;
     });
     body.append(far);
