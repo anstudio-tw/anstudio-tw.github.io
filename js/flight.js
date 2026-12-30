@@ -5,7 +5,7 @@
   const pin=document.createElement('div');pin.className='pin';
   pin.append($('h2',sec),box);sec.append(pin);sec.classList.add('flight');
   // 每件作品：[航程中經過正中央的時間, 高度(0 上 1 下), 遠近]；刻意不整齊，件數增加時循環使用
-  const seat=[[0.04,0.0,0.76],[0.1,0.95,0.72],[0.15,0.43,0.86],[0.21,1.0,1.22],[0.27,0.01,1.3],[0.34,0.64,1.02],[0.39,0.99,0.8],[0.44,0.0,0.9],[0.51,0.65,0.66],[0.57,0.02,0.55],[0.63,0.97,0.6],[0.68,0.31,0.58],[0.74,0.48,0.94],[0.81,1.0,1.18],[0.88,0.01,1.08],[0.95,0.63,1.32]];
+  const seat=[[0.04,0.08,0.86],[0.125,0.91,0.76],[0.188,0.45,0.9],[0.255,0.92,1.3],[0.314,0.09,1.18],[0.376,0.66,1.02],[0.416,0.91,0.72],[0.454,0.08,0.8],[0.506,0.66,0.66],[0.551,0.09,0.55],[0.598,0.9,0.6],[0.64,0.4,0.58],[0.695,0.45,0.94],[0.767,0.92,1.22],[0.852,0.09,1.08],[0.95,0.46,1.32]];
   const list=cards.map((el,i)=>{
     const [t,y,d]=seat[i%seat.length];
     el.style.zIndex=Math.round(d*100);
@@ -108,7 +108,7 @@
       const out=x<-o.cw||x>w+o.cw;
       o.el.style.visibility=out?'hidden':'';
       if(out)continue;
-      const seen=arrive*ease((w+o.cw*.3-x)/(w*.22))*(1-ease((p-.9)/.085));
+      const seen=arrive*ease((w+o.cw*.3-x)/(w*.22))*(1-ease((p-.875)/.085));
       o.el.style.opacity=seen.toFixed(3);
       if(seen<.02){o.el.style.visibility='hidden';continue}
       const y=top+o.ch/2+(.13+o.y*.74)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
