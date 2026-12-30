@@ -34,7 +34,7 @@
     curve([-A,mid],[-A,mid+(y0-mid)*.6],[x1-w*.17,y0],[x1,y0]);
     const joint=way.length-1;
     const run=w*(w<h?6:3.6);
-    for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.018)}
+    for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.007)}
     from=x1;across=run;
     const x2=x1+run,R=w*(w<h?.34:.24);
     END=x2+R;
@@ -77,12 +77,17 @@
     cam=mix(cam,star.x,ease((p-.84)/.16));
     return{r,star,cam,off,top:r.bottom<h?off:Math.max(0,r.top)};
   };
+  let at0=0,run0=0;
+  const measure=()=>{at0=sec.offsetTop;run0=sec.offsetHeight-innerHeight};
+  site.onResize(measure);addEventListener('load',measure);new ResizeObserver(measure).observe(document.body);measure();
+  site.pan=()=>Math.max(0,Math.min(run0,scrollY-at0));
+  site.panMax=()=>run0;
   // 星芒位置與尾跡（timeline.js 取用）；base 是原本在中線上的高度
   site.flight=base=>{
     const s=now_();if(!s)return null;
     const px=gx*46,lift=(base-y0)*clamp(s.r.top/h); // 進場前與原本的高度銜接
     const x=s.star.x-s.cam+px*clamp(p*6)*(1-ease((p-.9)/.1)),y=s.star.y+s.top+lift;
-    return{x,y,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),
+    return{x,y,pinned:s.r.top<=0&&s.r.bottom>=h,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),
       trail:dy=>{ // dy：畫面座標換算成直線座標的位移
         let d='';
         for(let i=0;i<s.star.i;i++){
@@ -111,16 +116,19 @@
       o.el.classList.toggle('near',s.r.top<=0&&Math.abs(x-starX)<Math.max(o.cw*.6,w*.07));
     }
   };
-  const step=now=>{
-    const k=1-Math.exp(-Math.min(50,Math.max(0,now-then))/170);then=now;
-    const to=goal();p+=(to-p)*k;gx+=(mx-gx)*k;gy+=(my-gy)*k;
-    const rest=Math.abs(to-p)<.0004&&Math.abs(mx-gx)+Math.abs(my-gy)<.002;
-    if(rest){p=to;gx=mx;gy=my}
+  let v=0;
+  const step=t=>{
+    const dt=Math.min(.05,Math.max(0,t-then)/1000);then=t;
+    const to=goal(),W=6.5;
+    for(let n=0;n<4;n++){const q=dt/4;v+=(W*W*(to-p)-2*W*v)*q;p+=v*q}
+    const k=1-Math.exp(-dt*6);gx+=(mx-gx)*k;gy+=(my-gy)*k;
+    const rest=Math.abs(to-p)<.0002&&Math.abs(v)<.002&&Math.abs(mx-gx)+Math.abs(my-gy)<.002;
+    if(rest){p=to;v=0;gx=mx;gy=my}
     draw();site.redraw?.();
     if(rest||!now_())busy=false;else requestAnimationFrame(step);
   };
   const wake=()=>{
-    if(!now_()){p=goal();return}
+    if(!now_()){p=goal();v=0;return}
     draw();
     if(!busy){busy=true;then=performance.now();requestAnimationFrame(step)}
   };

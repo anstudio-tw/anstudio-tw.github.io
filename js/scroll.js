@@ -1,7 +1,7 @@
 /* 滾輪、鍵盤、錨點的翻頁；封面到關於、時間軸兩段改為平順連續捲動 */
 (()=>{
   if(site.calm)return;
-  const {$,$$}=site,root=document.documentElement,pages=$$('header,section,footer'),story=$('#story'),about=$('#about');
+  const {$,$$}=site,root=document.documentElement,pages=$$('header,section,footer'),story=$('#story'),about=$('#about'),web=$('#web');
   let flying=false,quiet=0,glide=null;
   const ease=x=>x<.5?16*x**5:1-(-2*x+2)**5/2;
   const free=()=>{root.style.scrollSnapType='none';root.style.scrollBehavior='auto'};
@@ -34,7 +34,8 @@
     if(flying){e.preventDefault();quiet=now+180;return}
     const dy=e.deltaY*(e.deltaMode===1?32:1),from=glide===null?scrollY:glide;
     // 連續捲動的兩段：封面→概念→關於、時間軸
-    const inFirst=from<=about.offsetTop+2,a=inFirst?0:story.offsetTop,z=inFirst?about.offsetTop:a+story.offsetHeight-innerHeight;
+    const inFirst=from<=about.offsetTop+2,inWeb=web.classList.contains('flight')&&from>=web.offsetTop-2&&from<=web.offsetTop+web.offsetHeight-innerHeight+2;
+    const a=inFirst?0:inWeb?web.offsetTop:story.offsetTop,z=inFirst?about.offsetTop:a+(inWeb?web:story).offsetHeight-innerHeight;
     if(tail){e.preventDefault();quiet=now+180;return}
     if(from>=a-2&&from<=z+2&&(dy>0?from<z-2:from>a+2)){
       e.preventDefault();

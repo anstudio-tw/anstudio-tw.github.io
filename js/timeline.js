@@ -48,22 +48,26 @@
     if(Math.abs(extra-cur)>1){ways.dataset.extra=extra;ways.style.marginTop=28+extra+'px';return grow()}
     footer.style.setProperty('--cy',mid.toFixed(1)+'px');
     const top=header.offsetHeight,end=footer.offsetTop+mid;
-    spine.style.top=top+'px';
     const base=dotY(),fl=site.flight?.(base);
     const len=Math.max(0,Math.min(end,scrollY+(fl?fl.y:base))-top),n=nodes();
-    spine.style.height=len+'px';
+    // 橫飛時直線與星芒固定在畫面上，捲動不會把它上下帶動
+    const pin=!!fl?.pinned;
+    spine.style.position=pin?'fixed':'';
+    spine.style.top=(pin?0:top)+'px';
+    spine.style.height=(pin?fl.y:len)+'px';
     let d='M0 0';
     if(n.length){
       const a=n[0].y-top-200,b=n[n.length-1].y-top+200;
       for(let y=a;y<Math.min(b,len,fl?web.offsetTop-top:len);y+=6)d+=` L${xAt(y+top,n).toFixed(1)} ${y.toFixed(1)}`;
     }
     const tip=fl?fl.x:xAt(top+len,n);
-    if(fl)d+=fl.trail(scrollY-top);
-    path.setAttribute('d',d+` L${tip.toFixed(1)} ${len}`);
+    if(fl)d+=fl.trail(pin?0:scrollY-top);
+    path.setAttribute('d',d+` L${tip.toFixed(1)} ${pin?fl.y.toFixed(1):len}`);
     // 橫飛時火花改向後方拖曳
     spine.style.setProperty('--z',(fl?fl.z:1).toFixed(3));
     spine.style.setProperty('--turn',(fl?fl.turn:0).toFixed(1)+'deg');
-    grad.setAttribute('y1',scrollY-top);grad.setAttribute('y2',scrollY-top+innerHeight*.4);
+    const g0=pin?0:scrollY-top;
+    grad.setAttribute('y1',g0);grad.setAttribute('y2',g0+innerHeight*.4);
     spine.style.setProperty('--sx',tip+'px');
     const r=concept.getBoundingClientRect(),h=innerHeight;
     spine.classList.toggle('hero',r.top<h*.4&&r.bottom>h*.6);

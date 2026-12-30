@@ -38,14 +38,20 @@
   const float=now=>{
     const h=innerHeight,k=Math.min(1,innerWidth/1100);
     for(const o of items){
-      const goal=secs[o.s].getBoundingClientRect().top*o.speed+h*o.rest;
+      // 橫飛期間上下停住（用扣掉橫飛距離後的捲動位置），本單元的物件改往左後方退
+      const flat=o.s===4,pan=site.pan(),top=secs[o.s].getBoundingClientRect().top+pan-(o.s>4?site.panMax():0);
+      const goal=top*o.speed+h*o.rest;
       if(o.y===null)o.y=goal;
-      o.v=(o.v+(goal-o.y)*.012)*.88;o.y+=o.v;
+      // 橫飛中很快貼到定位，不讓彈簧的餘震上下晃
+      if(pan>0&&pan<site.panMax()){o.v=0;o.y+=(goal-o.y)*.18}
+      else{o.v=(o.v+(goal-o.y)*.012)*.88;o.y+=o.v}
       const out=o.y<-h||o.y>h*2;
       if(out&&o.out)continue;
       o.out=out;
       const bob=Math.sin((now||0)/1600+o.x)*8;
-      o.el.style.transform=`translate(${o.x/100*innerWidth}px,${o.y-o.size/2+bob}px) scale(${Math.max(.5,k)}) rotate(${o.type==='arc'?o.y*.08:Math.sin(o.y/500)*8}deg)`;
+      const span=innerWidth+o.size;let x=o.x/100*innerWidth-(flat?site.pan()*o.speed*.3:0);
+      if(flat&&site.pan())x=((x+o.size)%span+span)%span-o.size;
+      o.el.style.transform=`translate(${x}px,${o.y-o.size/2+bob}px) scale(${Math.max(.5,k)}) rotate(${o.type==='arc'?o.y*.08:Math.sin(o.y/500)*8}deg)`;
     }
   };
   float();site.onFrame(float);

@@ -11,6 +11,9 @@ window.site=(()=>{
   let looping=false;
   const loop=now=>{requestAnimationFrame(loop);run(frames,now)};
   return{
+    pan:()=>0, // 橫向飛行吃掉的捲動距離（flight.js 提供）
+    panMax:()=>0,
+    view:function(){return scrollY-this.pan()},
     $:(q,c=document)=>c.querySelector(q),
     $$:(q,c=document)=>[...c.querySelectorAll(q)],
     clamp:x=>Math.max(0,Math.min(1,x)),

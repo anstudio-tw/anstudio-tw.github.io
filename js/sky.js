@@ -1,7 +1,7 @@
 /* 天空：星雲緩移、遠景星球、閃爍星點、星座、流星 */
 (()=>{
   const {$,calm,coarse}=site,body=document.body,root=document.documentElement;
-  const progress=()=>scrollY/Math.max(1,root.scrollHeight-innerHeight);
+  const progress=()=>site.view()/Math.max(1,root.scrollHeight-innerHeight);
   const set=(k,v)=>body.style.setProperty(k,v);
 
   // 星雲隨捲動緩緩漂移（觸控裝置只在捲動時更新）
@@ -40,11 +40,11 @@
     });
     body.append(far);
     const still=calm||coarse;
-    let sy=scrollY,mx=0,my=0,tx=0,ty=0,last=0;
+    let sy=site.view(),mx=0,my=0,tx=0,ty=0,last=0;
     site.onPointer(e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5});
     const draw=t=>{
       const k=still?1:1-Math.exp(-Math.min(64,t-last)/420);last=t;
-      sy+=(scrollY-sy)*k;mx+=(tx-mx)*k;my+=(ty-my)*k;
+      sy+=(site.view()-sy)*k;mx+=(tx-mx)*k;my+=(ty-my)*k;
       el.forEach((e,n)=>{
         const q=list[n],w=still?0:t/1000;
         const x=-mx*q.d*380+Math.sin(w*.09+n*2)*10;
@@ -99,9 +99,11 @@
     let busy=false;
     const move=()=>{
       busy=false;
-      const h=innerHeight,max=root.scrollHeight-h;
+      const h=innerHeight,max=root.scrollHeight-h,pan=site.pan(),wide=innerWidth;
       items.forEach(o=>{
-        const y=h*.5-o.w/2+(o.at*max-scrollY)*(.18+o.d*.6),x=Math.min(o.x/100*innerWidth,innerWidth-o.w-24);
+        const y=h*.5-o.w/2+(o.at*max-site.view())*(.18+o.d*.6),span=wide+o.w;
+        let x=Math.min(o.x/100*wide,wide-o.w-24)-pan*(.05+o.d*.16);
+        x=((x+o.w)%span+span)%span-o.w;
         o.v.style.transform=`translate(${x}px,${y}px)`;
         o.v.classList.toggle('on',y+o.w>h*.12&&y<h*.82);
       });
