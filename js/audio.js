@@ -31,7 +31,7 @@
     ramp(0,1);stop=setTimeout(()=>{if(!on)ctx.suspend()},1100);
   };
   // 偶爾傳來很微弱的宇航員通訊：跟著背景音樂的開關，看作品內頁時不出聲
-  const COMM=.03,clips=[];let at=0,voice=null;
+  const COMM=.018,clips=[];let at=0,voice=null;
   const later=s=>setTimeout(talk,s*1000);
   const talk=()=>{
     if(!on||!ctx||plain||document.hidden||document.querySelector('dialog[open]'))return later(8);
@@ -46,9 +46,9 @@
         if(ctx.createStereoPanner){const p=ctx.createStereoPanner();p.pan.value=n%2?-.4:.4;g.connect(p);p.connect(ctx.destination)}else g.connect(ctx.destination);
         voice.start();
       }).catch(()=>{clips[n]=null});
-    later(45+Math.random()*35);
+    later(20+Math.random()*10);
   };
-  later(25);
+  later(10);
   snd.onclick=()=>on?pause():play().catch(()=>show(false));
   const start=()=>{if(!on)play().then(unhook).catch(()=>{})};
   const first=e=>{if(snd.contains(e.target))return unhook();start()};
