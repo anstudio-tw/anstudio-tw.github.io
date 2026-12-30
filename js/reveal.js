@@ -2,9 +2,9 @@
 (()=>{
   const {$,$$}=site;
   const io=new IntersectionObserver(es=>es.forEach(e=>{
-    if(e.intersectionRatio>=.2)e.target.classList.add('seen');
+    if(e.intersectionRatio>=.2||e.intersectionRect.height>=innerHeight*.5)e.target.classList.add('seen');
     else if(!e.isIntersecting&&e.target.tagName!=='HEADER')e.target.classList.remove('seen');
-  }),{threshold:[0,.2]});
+  }),{threshold:[0,.05,.1,.15,.2]});
   $$('header,section,footer').forEach(x=>io.observe(x));
   // 畫面外的循環動畫先暫停，回來時從原處接著走
   const rest=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('off',!e.isIntersecting)),{rootMargin:'10% 0px'});

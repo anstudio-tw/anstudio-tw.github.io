@@ -3,7 +3,7 @@
   const {$,$$,clamp,calm}=site;
   const NS='http://www.w3.org/2000/svg';
   const make=(tag,attr,to)=>{const e=document.createElementNS(NS,tag);for(const k in attr)e.setAttribute(k,attr[k]);if(to)to.append(e);return e};
-  const header=$('header'),footer=$('footer'),concept=$('#concept'),about=$('#about'),story=$('#story');
+  const header=$('header'),footer=$('footer'),concept=$('#concept'),about=$('#about'),story=$('#story'),web=$('#web');
   const en=$('.en',about),line=$('.line',about),li=$$('.tl li',story); // 增加經歷只要在 .tl 裡多放一個 li
   const topOf=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
 
@@ -49,15 +49,19 @@
     footer.style.setProperty('--cy',mid.toFixed(1)+'px');
     const top=header.offsetHeight,end=footer.offsetTop+mid;
     spine.style.top=top+'px';
-    const len=Math.max(0,Math.min(end,scrollY+dotY())-top),n=nodes();
+    const base=dotY(),fl=site.flight?.(base);
+    const len=Math.max(0,Math.min(end,scrollY+(fl?fl.y:base))-top),n=nodes();
     spine.style.height=len+'px';
     let d='M0 0';
     if(n.length){
       const a=n[0].y-top-200,b=n[n.length-1].y-top+200;
-      for(let y=a;y<Math.min(b,len);y+=6)d+=` L${xAt(y+top,n).toFixed(1)} ${y.toFixed(1)}`;
+      for(let y=a;y<Math.min(b,len,fl?web.offsetTop-top:len);y+=6)d+=` L${xAt(y+top,n).toFixed(1)} ${y.toFixed(1)}`;
     }
-    const tip=xAt(top+len,n);
+    const tip=fl?fl.x:xAt(top+len,n);
+    if(fl)d+=fl.trail(scrollY-top);
     path.setAttribute('d',d+` L${tip.toFixed(1)} ${len}`);
+    // 橫飛時火花改向後方拖曳
+    spine.style.setProperty('--turn',(fl?-90*fl.turn:0).toFixed(1)+'deg');
     grad.setAttribute('y1',scrollY-top);grad.setAttribute('y2',scrollY-top+innerHeight*.4);
     spine.style.setProperty('--sx',tip+'px');
     const r=concept.getBoundingClientRect(),h=innerHeight;
@@ -123,6 +127,7 @@
   };
 
   const update=()=>{grow();show()};
+  site.redraw=grow;
   site.onScroll(update);site.onResize(update);addEventListener('load',update);update();
 
   // 菱形：比星芒早一點浮現，星芒穿過時擊碎，碎片留在原處漂浮
