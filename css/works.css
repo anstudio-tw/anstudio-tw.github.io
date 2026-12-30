@@ -14,8 +14,10 @@
 #brand .work,#web .work{flex:none;width:182px}
 #illust .work{flex:none;width:300px}
 .pj .art{aspect-ratio:3/2;background:#14162b;overflow:hidden}
-.pj img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.8,0,.15,1)}
-.pj:hover img{scale:1.08}
+.pj img{width:100%;height:100%;object-fit:cover}
+/* 滑鼠移上去：黑框從邊緣往內收 */
+.pj .art::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #000;transition:box-shadow .6s cubic-bezier(.7,0,.2,1)}
+.pj:hover .art::after,.pj:focus-visible .art::after{box-shadow:inset 0 0 0 clamp(6px,.65vw,11px) #000}
 .pj strong,.pj small{display:block;text-wrap:balance}
 @media(min-width:701px){
   .pj strong{white-space:nowrap;font-size:.92rem}
@@ -56,6 +58,7 @@
 @media(hover:hover){
   #works .works:has(.wring .work:hover) .wring .work:not(:hover) .art{filter:brightness(.42) saturate(.7)}
   #works .wring .work:hover{border:0;box-shadow:none;outline:none}
+  #works .wring .work:hover::after,#works .wring .work:focus-visible::after{box-shadow:inset 0 0 0 clamp(6px,.65vw,11px) #000}
 }
 @media(max-width:700px){
   #works .works{--w:min(56vw,24svh)}
