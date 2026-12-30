@@ -9,6 +9,11 @@ header::after{content:"";position:absolute;inset:0;z-index:-2}
 .ring{transform-origin:49.3% 49.8%}
 .stage p.owner{inset:58.5% 0 auto;height:auto;max-width:none;padding:0;text-align:center;font:400 clamp(.95rem,1.45vw,1.55rem)/1.4 "Century Gothic",Questrial,sans-serif;letter-spacing:.2em;text-shadow:0 0 16px rgba(255,255,255,.8)}
 .cue{position:absolute;bottom:0;left:50%;translate:-50% 0;text-align:center;text-decoration:none;font-size:.9rem}
+.keys{position:absolute;bottom:84px;left:50%;translate:-50% 0;display:flex;gap:18px;align-items:center;pointer-events:none;opacity:.95}
+.keys svg{height:28px;width:auto;fill:none;stroke:#fff;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round}
+@media (pointer:coarse){.keys{display:none}}
+@media (prefers-reduced-motion:no-preference){header:not(.off) .keys .wheel{animation:wheel 1.8s ease-in-out infinite}}
+@keyframes wheel{0%{transform:translateY(-1px);opacity:0}30%{opacity:1}100%{transform:translateY(7px);opacity:0}}
 .cue::after{content:"";display:block;width:1px;height:40px;margin:8px auto 0;background:currentColor;transform-origin:top}
 
 /* 標題字：原圖光暈 + 上下兩段筆畫 + 兩側延伸淡出的長線 + 四個字 */
