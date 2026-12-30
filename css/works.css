@@ -15,9 +15,9 @@
 #illust .work{flex:none;width:300px}
 .pj .art{aspect-ratio:3/2;background:#14162b;overflow:hidden}
 .pj img{width:100%;height:100%;object-fit:cover}
-/* 滑鼠移上去：黑框從圖片最外緣往內縮 */
-.pj .art::after{content:"";position:absolute;inset:0;pointer-events:none;border:6px solid #000;box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.14);opacity:0;transition:inset .7s cubic-bezier(.7,0,.2,1),opacity .2s .35s}
-.pj:hover .art::after,.pj:focus-visible .art::after{inset:clamp(8px,1vw,16px);opacity:1;transition:inset .7s cubic-bezier(.7,0,.2,1),opacity .15s}
+/* 滑鼠移上去：黑色從四邊往中間吃進來 */
+.pj .art::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 0 #000;transition:box-shadow .7s cubic-bezier(.7,0,.2,1)}
+.pj:hover .art::after,.pj:focus-visible .art::after{box-shadow:inset 0 0 0 clamp(10px,1.3vw,20px) #000}
 .pj strong,.pj small{display:block;text-wrap:balance}
 @media(min-width:701px){
   .pj strong{white-space:nowrap;font-size:.92rem}
@@ -54,11 +54,11 @@
 #works .wring .work strong::before{content:"";display:block;width:32px;height:1px;background:rgba(255,255,255,.75)}
 #works .wring .work:hover strong,#works .wring .work:focus-visible strong{opacity:1}
 #works .wring .work small{display:none}
-#works .wring .work::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);pointer-events:none;border:0 solid #000;transition:inset .7s cubic-bezier(.7,0,.2,1),border-width .2s .35s}
+#works .wring .work::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);pointer-events:none;transition:box-shadow .7s cubic-bezier(.7,0,.2,1)}
 @media(hover:hover){
   #works .works:has(.wring .work:hover) .wring .work:not(:hover) .art{filter:brightness(.42) saturate(.7)}
   #works .wring .work:hover{border:0;box-shadow:none;outline:none}
-  #works .wring .work:hover::after,#works .wring .work:focus-visible::after{inset:clamp(8px,1vw,16px);border-width:6px;box-shadow:0 0 0 1px rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.14);transition:inset .7s cubic-bezier(.7,0,.2,1),border-width 0s}
+  #works .wring .work:hover::after,#works .wring .work:focus-visible::after{box-shadow:inset 0 0 0 clamp(10px,1.3vw,20px) #000}
 }
 @media(max-width:700px){
   #works .works{--w:min(56vw,24svh)}
