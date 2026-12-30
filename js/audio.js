@@ -23,7 +23,7 @@
     if(plain)return playPlain();
     if(!ctx){ctx=new AC();gain=ctx.createGain();gain.gain.value=0;gain.connect(ctx.destination)}
     // 瀏覽器未允許前 resume() 不會完成，等第一次點擊
-    return ctx.resume().then(()=>source().then(()=>{show(true);ramp(VOL,1.4)},()=>{plain=true;return playPlain()}));
+    return ctx.resume().then(()=>source().then(()=>{show(true);hail();ramp(VOL,1.4)},()=>{plain=true;return playPlain()}));
   };
   const pause=()=>{
     show(false);try{voice&&voice.stop()}catch{}
@@ -48,7 +48,8 @@
       }).catch(()=>{clips[n]=null});
     later(20+Math.random()*10);
   };
-  later(10);
+  // 進站（音樂開始）後 10 秒第一次
+  let heard=false;const hail=()=>{if(!heard){heard=true;later(10)}};
   snd.onclick=()=>on?pause():play().catch(()=>show(false));
   const start=()=>{if(!on)play().then(unhook).catch(()=>{})};
   const first=e=>{if(snd.contains(e.target))return unhook();start()};
