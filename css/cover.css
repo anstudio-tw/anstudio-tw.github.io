@@ -41,3 +41,5 @@ header::after{content:"";position:absolute;inset:0;z-index:-2}
 @keyframes outdn{from{clip-path:inset(55.67% 0 44.33% 0)}}
 @keyframes glyphclean{from{opacity:0;translate:var(--x) var(--y)}60%{opacity:1}to{translate:0 0}}
 @keyframes tailOut{from{opacity:1;clip-path:inset(75% -50% 25% -50%)}to{opacity:1;clip-path:inset(75% -50% -100% -50%)}}
+/* 錯位的那一條：帶一點青紫色的殘影 */
+.word .slice{filter:drop-shadow(2px 0 0 rgba(95,220,255,.55)) drop-shadow(-2px 0 0 rgba(255,90,200,.5))}
