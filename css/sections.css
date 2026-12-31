@@ -182,25 +182,25 @@ html[lang="ja"] #contact .in>a::after{content:"アドレスをコピー"}html[la
 }
 /* 地平線恆星一脈動，光由下往上漫開，生命之樹從底部一層層浮現；地表的牙籤一起被照亮
    一個 21 秒循環裡有兩次脈動（一強一弱），三者共用同一時間軸 */
-@property --r{syntax:"<percentage>";inherits:false;initial-value:0%}
-@property --d{syntax:"<percentage>";inherits:false;initial-value:-40%}
+@property --seph-r{syntax:"<percentage>";inherits:false;initial-value:0%}
+@property --seph-d{syntax:"<percentage>";inherits:false;initial-value:-40%}
 #contact .seph{filter:drop-shadow(1px 0 0 rgba(255,196,120,.8)) drop-shadow(-1px 0 0 rgba(175,170,255,.55))}
 @media(prefers-reduced-motion:no-preference){
-  #contact.seen .seph{opacity:.3;-webkit-mask-image:radial-gradient(farthest-corner at 50% 104%,rgba(0,0,0,.1) var(--d),#000 calc(var(--d) + 34%),#000 calc(var(--r) - 16%),rgba(0,0,0,.1) var(--r));mask-image:radial-gradient(farthest-corner at 50% 104%,rgba(0,0,0,.1) var(--d),#000 calc(var(--d) + 34%),#000 calc(var(--r) - 16%),rgba(0,0,0,.1) var(--r));animation:seph-rise 21s 4.2s cubic-bezier(.35,0,.35,1) infinite both}
-  #contact.seen .sun{animation:sun-pulse 21s 4.2s ease-in-out infinite}
-  #contact.seen .pick svg{animation:pick-lit 21s 4.2s ease-in-out infinite}
-  #contact.seen .pick i{animation:pick-shade 21s 4.2s ease-in-out infinite}
+  #contact.seen .seph{opacity:.3;-webkit-mask-image:radial-gradient(farthest-corner at 50% 104%,rgba(0,0,0,.1) var(--seph-d),#000 calc(var(--seph-d) + 34%),#000 calc(var(--seph-r) - 16%),rgba(0,0,0,.1) var(--seph-r));mask-image:radial-gradient(farthest-corner at 50% 104%,rgba(0,0,0,.1) var(--seph-d),#000 calc(var(--seph-d) + 34%),#000 calc(var(--seph-r) - 16%),rgba(0,0,0,.1) var(--seph-r));animation:seph-rise 21s .5s cubic-bezier(.35,0,.35,1) infinite both}
+  #contact.seen .sun{animation:sun-pulse 21s .5s ease-in-out infinite}
+  #contact.seen .pick svg{animation:pick-lit 21s .5s ease-in-out infinite}
+  #contact.seen .pick i{animation:pick-shade 21s .5s ease-in-out infinite}
 }
 @keyframes seph-rise{
-  0%{--r:0%;--d:-40%;opacity:.3}
-  2%{--r:6%;--d:-40%}
-  18%{--r:140%;--d:30%}
-  34%{--r:170%;--d:170%;opacity:.3}
-  34.1%,48%{--r:0%;--d:-40%;opacity:.2}
-  50%{--r:6%;--d:-40%}
-  67%{--r:140%;--d:30%}
-  83%{--r:170%;--d:170%;opacity:.2}
-  83.1%,100%{--r:0%;--d:-40%;opacity:.3}
+  0%{--seph-r:0%;--seph-d:-40%;opacity:.3}
+  2%{--seph-r:6%;--seph-d:-40%}
+  18%{--seph-r:140%;--seph-d:30%}
+  34%{--seph-r:170%;--seph-d:170%;opacity:.3}
+  34.1%,48%{--seph-r:0%;--seph-d:-40%;opacity:.2}
+  50%{--seph-r:6%;--seph-d:-40%}
+  67%{--seph-r:140%;--seph-d:30%}
+  83%{--seph-r:170%;--seph-d:170%;opacity:.2}
+  83.1%,100%{--seph-r:0%;--seph-d:-40%;opacity:.3}
 }
 @keyframes sun-pulse{
   0%,100%{scale:1;filter:brightness(1)}
@@ -222,3 +222,57 @@ html[lang="ja"] #contact .in>a::after{content:"アドレスをコピー"}html[la
   4%{scale:1.34 1;opacity:1}
   52%{scale:1.18 1;opacity:.9}
 }
+/* 合作意向 */
+#contact .avail{margin-top:26px;font-size:.95rem;line-height:2;letter-spacing:.18em;color:rgba(255,236,200,.9)}
+#contact .avail span{display:block}
+@media(max-height:500px){#contact .avail{margin-top:8px;font-size:.85rem;line-height:1.7}}
+/* 重點資訊加大提亮（裝飾性小字維持原樣） */
+body .concept p,body .tl p,body .work small{color:#d3d7f2}
+body .concept p{font-size:1.08rem}
+body .tl p{font-size:1.02rem}
+body .tl li small{font-size:1rem;color:#cfe9ff;opacity:1}
+body .tl h3{font-size:1.3rem}
+body .tl li{text-shadow:0 0 4px rgba(4,4,18,.95),0 0 14px rgba(4,4,18,.9)}
+body .work strong{font-size:1rem}
+body .work small{font-size:.94rem}
+body .me .meta{font-size:.95rem}
+body footer#contact .in>a{font-size:1.25rem}
+body #contact .ways{font-size:1.15rem}
+body #contact .ways small{font-size:.82rem;opacity:.85}
+body #contact .avail{font-size:1.05rem;color:#ffeccb;text-shadow:0 0 8px rgba(10,6,20,.9)}
+@media(max-height:500px){body .tl p{font-size:.98rem}body .tl h3{font-size:1.18rem}body #contact .avail{font-size:.95rem}}
+@media(min-width:1000px) and (min-height:600px){
+  body .concept p{font-size:1.14rem}
+  body #about .concept{max-width:1160px}
+  body #about .concept{width:min(1160px,86vw);margin-inline:0;align-self:center;gap:28px}
+  body .concept h3{font-size:1.4rem}
+  body .tl p{font-size:1.18rem}
+  body .tl h3{font-size:1.5rem}
+  body .tl li small{font-size:1.1rem}
+  body .work strong{font-size:1.1rem}
+  body .work small{font-size:1rem}
+  body footer#contact .in>a{font-size:1.45rem}
+  body #contact .ways{font-size:1.35rem}
+  body #contact .ways small{font-size:.95rem}
+  body #contact .avail{font-size:1.2rem}
+}
+/* 中等寬度的桌機：三欄字級收一點，避免拆詞 */
+@media(min-width:1000px) and (max-width:1199px) and (min-height:600px){body .concept p{font-size:1.02rem}body #about .concept{width:92vw;margin-inline:0;align-self:center;gap:18px}}
+/* 軌跡 LOGO 往外側與上方錯開一點，和文字只留局部重疊 */
+@media(min-width:701px){#story .co{right:52%;translate:0 -82%}#story .tl li:nth-child(even) .co{right:auto;left:52%}}
+#contact .sun{transition:opacity .4s,scale .5s cubic-bezier(.16,1,.3,1)}
+/* 合作意向：思源宋體細體（OFL，只取用到的字）加右傾 */
+@font-face{font-family:AvailZh;src:url(../fonts/serif-zh.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:AvailJa;src:url(../fonts/serif-ja.woff2) format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:AvailEn;src:url(../fonts/serif-en.woff2) format("woff2");font-weight:300;font-display:swap}
+body #contact .avail{font-family:AvailZh,"Noto Serif TC",PMingLiU,serif;font-weight:300;font-synthesis:none;font-size:1.35rem;letter-spacing:.32em;text-indent:.32em}
+html[lang="ja"] body #contact .avail{font-family:AvailJa,serif;letter-spacing:.16em;text-indent:.16em}
+html[lang="en"] body #contact .avail{font-family:AvailEn,serif;letter-spacing:.14em;text-indent:.14em}
+body #contact .avail span{transform:skewX(-11deg)}
+@media(max-height:500px){body #contact .avail{font-size:1.05rem}}
+/* 合作意向兩側的細金線：向外淡出，內端一顆小星芒 */
+body #contact .avail{position:relative;width:max-content;max-width:100%;margin-inline:auto}
+#contact.seen .avail{animation-fill-mode:backwards}
+#contact .avail::before,#contact .avail::after{--star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23ffe3ae' d='M10 0L11.6 8.4L20 10L11.6 11.6L10 20L8.4 11.6L0 10L8.4 8.4Z'/%3E%3C/svg%3E");content:"";position:absolute;top:50%;translate:0 -50%;width:clamp(36px,7vw,110px);height:11px}
+#contact .avail::before{right:calc(100% + 16px);background:var(--star) right center/11px 11px no-repeat,linear-gradient(90deg,transparent,rgba(255,217,138,.75)) left center/calc(100% - 5px) 1px no-repeat}
+#contact .avail::after{left:calc(100% + 16px);background:var(--star) left center/11px 11px no-repeat,linear-gradient(90deg,rgba(255,217,138,.75),transparent) right center/calc(100% - 5px) 1px no-repeat}

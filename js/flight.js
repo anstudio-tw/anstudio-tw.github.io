@@ -56,7 +56,7 @@
   const size=()=>{
     w=document.documentElement.clientWidth;h=innerHeight;
     cw=w<h?w*.46:Math.min(w*.19,h*.34,330);
-    y0=h*.64;
+    y0=h*.53;
     const t=$('h2',pin);head=t.offsetTop+t.offsetHeight+16;
     for(const o of list){o.el.style.width=cw*o.d+'px';o.cw=cw*o.d;o.ch=o.cw*2/3}
     build();
@@ -128,7 +128,7 @@
       const seen=arrive*ease((w+o.cw*.3-x)/(w*.22));
       o.el.style.opacity=seen.toFixed(3);
       if(seen<.02){o.el.style.visibility='hidden';continue}
-      const y=top+o.ch/2+(.13+o.y*.74)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
+      const y=y0+(o.y-.5)*.74*Math.max(0,Math.min(y0-top,bottom-y0)*2-o.ch)+gy*30*o.d;
       // 各自緩慢漂浮：左右、上下、前後（大小），週期都不同；指到的那件慢慢停下
       o.calm+=((o.el.matches(':hover,:focus-visible')?0:1)-o.calm)*.06;
       const t=clock*o.rate+o.ph,a=o.calm*o.d;

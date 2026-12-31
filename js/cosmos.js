@@ -13,7 +13,7 @@
     return svg('rings',s+'</g>');
   };
   // 黑洞的大小與位置（flight.js 用同一組數字安排星芒繞行）
-  site.holeBase=(w,h)=>({R:Math.round(site.clamp((Math.min(w,h)-380)/520)*40+44),x:w*(w<h?.2:.14),y:h*(w<h?.3:.37)});
+  site.holeBase=(w,h)=>({R:Math.round(site.clamp((Math.min(w,h)-380)/520)*40+44),x:w*(w<h?.2:.14),y:h*(w<h?.28:.33)});
   // 黑洞：三層絲狀吸積盤（內快外慢）、重力彎到上方的光弧、光子環；吞下作品時亮一下
   // 固定在畫面上：網頁設計時在近景，往 Rich Media 緩緩退到左上遠景，離開 Rich Media 才跟著捲動離場
   const hole=()=>{

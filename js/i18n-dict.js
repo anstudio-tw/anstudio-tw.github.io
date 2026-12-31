@@ -1,5 +1,6 @@
 /* 翻譯字典：鍵是去掉空白的中文原文，值是 [英文, 日文] */
 site.dict={
+  "現正承接專案合作": ["Open for freelance projects|", "プロジェクトのご依頼を受付中|"],
   "品牌識別": ["Brand Identity", "ブランドデザイン"],
   "名片設計": ["Business Card", "名刺デザイン"],
   "建案品牌視覺": ["Property Brand Visual", "不動産ブランドビジュアル"],

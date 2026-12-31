@@ -21,7 +21,6 @@
     b.innerHTML=`<span class="art"><img src="w/${key}.webp" alt="" loading="lazy"></span><strong>${title}</strong><small>${kind}</small>`;
     b.onclick=()=>{
       dlg.classList.toggle('web',box.dataset.g==='web');
-      dlg.classList.toggle('stack',key==='lighting'||key==='sticker'||key==='timetraveler');
       dlg.classList.toggle('quad',key==='double11'||key==='promessa'||key==='tdf');
       $('#dt',dlg).textContent=title;
       $('#dm',dlg).textContent=kind;
