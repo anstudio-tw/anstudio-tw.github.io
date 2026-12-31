@@ -70,7 +70,6 @@ site.dict={
   "RichMedia動態": ["Rich Media Motion", "リッチメディア"],
   "插畫": ["Illustration", "イラスト"],
   "聯絡方式": ["Contact", "お問い合わせ"],
-  "歡迎合作、邀稿或聊聊作品": ["Open to collaborations, commissions, or a chat about the work", "お仕事のご依頼や/作品のお話など|お気軽にどうぞ"],
   "封面": ["Cover", "表紙"],
   "概念": ["Concept", "コンセプト"],
   "關於": ["About", "プロフィール"],

@@ -185,3 +185,28 @@
     });
   });
 })();
+
+// 聯絡信箱：點擊即複製；手機沒有滑鼠停留，複製後照常開信箱 APP
+{
+  const a=document.querySelector('#contact .in>a[href^="mailto:"]'),say=document.createElement('span');
+  say.className='sr';say.setAttribute('role','status');a.after(say);
+  const old=t=>{const x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch{}x.remove();return ok};
+  // 滑鼠裝置：提示跟著游標走，移開就消失（掛在 body 上，不受視差位移影響）
+  const tip=document.createElement('div');tip.className='mailtip';tip.setAttribute('aria-hidden','true');document.body.append(tip);
+  const word=()=>(a.classList.contains('copied')?{en:'Email copied',ja:'コピーしました'}:{en:'Copy email',ja:'アドレスをコピー'})[document.documentElement.lang]||(a.classList.contains('copied')?'已複製信箱':'複製信箱');
+  const label=()=>{tip.textContent=word();tip.classList.toggle('done',a.classList.contains('copied'))};
+  const move=e=>{tip.style.transform=`translate(${Math.min(e.clientX+18,innerWidth-tip.offsetWidth-8)}px,${e.clientY-42}px)`};
+  a.addEventListener('pointerenter',e=>{if(e.pointerType==='touch')return;label();move(e);tip.classList.add('on')});
+  a.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')move(e)});
+  const hide=()=>tip.classList.remove('on');
+  a.addEventListener('pointerleave',hide);addEventListener('scroll',hide,{passive:true});
+  let timer;
+  a.addEventListener('click',async e=>{
+    const mouse=matchMedia('(hover:hover) and (pointer:fine)').matches,mail=a.getAttribute('href').slice(7);
+    if(mouse)e.preventDefault();
+    let ok;try{await navigator.clipboard.writeText(mail);ok=true}catch{ok=old(mail)}
+    if(!ok){if(mouse)location.href=a.href;return}
+    a.classList.add('copied');label();say.textContent={en:'Email copied',ja:'コピーしました'}[document.documentElement.lang]||'已複製信箱';
+    clearTimeout(timer);timer=setTimeout(()=>{a.classList.remove('copied');say.textContent='';label()},2000);
+  });
+}

@@ -35,7 +35,7 @@
     const x1=w*.04;
     curve([hx,hy+qy],[hx+w*.14,hy+qy],[x1-w*.15,y0],[x1,y0]);
     const joint=way.length-1;
-    const run=w*(w<h?3:1.8);
+    const run=w*(w<h?4.6:3.1);
     for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.007)}
     from=x1;across=run;
     const x2=x1+run,R=w*(w<h?.34:.24);
@@ -110,7 +110,7 @@
     clock=performance.now()/1000;
     const s=now_();if(!s)return;
     sway(s.cam/END);
-    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?2.2:1.15)/END;
+    const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?3.6:2.15)/END;
     // 單元抵達時整批淡入；之後從右側進場的作品也一件件淡入
     const arrive=ease(1-s.r.top/(h*.6));
     let fed=0;

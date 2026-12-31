@@ -1,5 +1,5 @@
 /* 網頁設計：橫向飛行（flight.js） */
-#web.flight{perspective:none!important;display:block;height:380vh;height:380svh;padding:0}
+#web.flight{perspective:none!important;display:block;height:580vh;height:580svh;padding:0}
 #web.flight .pin{position:sticky;top:0;height:100vh;height:100svh;width:100vw;margin-inline:calc(50% - 50vw);overflow:clip}
 #web.flight .pin h2{margin:0 auto;padding-top:max(62px,11vh);position:relative;z-index:200;pointer-events:none;text-shadow:0 0 18px rgba(5,6,20,.95)}
 #web.flight .works{position:absolute;inset:0;display:block;width:100%;max-width:none;margin:0;pointer-events:none}
