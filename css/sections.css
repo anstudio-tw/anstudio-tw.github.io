@@ -4,20 +4,20 @@
 
 /* 單元小標（三種語言） */
 #story h2::before{content:"航道｜一路走到這裡"}#works h2::before{content:"行星｜靜態的引力"}
-#brand h2::before{content:"星環｜辨識彼此的記號"}#web h2::before{content:"衛星｜連接每個入口"}
+#brand h2::before{content:"星環｜辨識彼此的記號"}#web h2::before{content:"引力｜吸引目光的入口"}
 #motion h2::before{content:"流星｜動起來的訊號"}#illust h2::before{content:"星雲｜想像的顏色"}
 #contact h2::before{content:"相遇｜換你發出訊號"}
 html[lang="en"] #story h2::before{content:"Flight path｜How I got here"}
 html[lang="en"] #works h2::before{content:"Planets｜The pull of stillness"}
 html[lang="en"] #brand h2::before{content:"Rings｜Marks we know each other by"}
-html[lang="en"] #web h2::before{content:"Satellites｜Linking every entrance"}
+html[lang="en"] #web h2::before{content:"Gravity｜An entrance that draws the eye"}
 html[lang="en"] #motion h2::before{content:"Meteors｜Signals in motion"}
 html[lang="en"] #illust h2::before{content:"Nebula｜The colours of imagination"}
 html[lang="en"] #contact h2::before{content:"Encounter｜Your turn to signal"}
 html[lang="ja"] #story h2::before{content:"航路｜ここまでの道のり"}
 html[lang="ja"] #works h2::before{content:"惑星｜静のひきつける力"}
 html[lang="ja"] #brand h2::before{content:"リング｜互いを見分けるしるし"}
-html[lang="ja"] #web h2::before{content:"衛星｜すべての入口をつなぐ"}
+html[lang="ja"] #web h2::before{content:"引力｜視線を引き寄せる入口"}
 html[lang="ja"] #motion h2::before{content:"流星｜動き出す信号"}
 html[lang="ja"] #illust h2::before{content:"星雲｜想像の色"}
 html[lang="ja"] #contact h2::before{content:"出会い｜次はあなたの番"}
@@ -119,6 +119,8 @@ html[lang="ja"] #contact h2::before{content:"出会い｜次はあなたの番"}
 /* ── 聯絡：旅程終點，封面的星球從下方升起 ── */
 footer{padding:64px 0;overflow:clip}
 footer#contact{z-index:4;padding-bottom:env(safe-area-inset-bottom,0px)}
+/* 手機工具列收起或底部手勢區讓可視範圍變高時，最後一屏仍鋪到底 */
+@supports(height:100dvh){footer#contact{min-height:max(100dvh,calc(100svh + env(safe-area-inset-bottom,0px)))}}
 footer>.in{width:100%;text-align:center}
 footer a{display:inline-block;margin:0 12px;font-size:1.15rem}
 #contact p{text-wrap:balance;line-break:strict}

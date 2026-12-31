@@ -25,12 +25,15 @@
     way=[[0,-h]];
     const to=(x,y)=>way.push([x,y]);
     const curve=(a,b,c,d,n=60)=>{for(let i=1;i<=n;i++){const t=i/n,u=1-t,f=k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k];to(f(0),f(1))}};
-    const A=w*(w<h?.3:.3),top=y0-h*.5,mid=y0-h*.16;
+    const top=y0-h*.5;
     for(let i=1;i<=40;i++)to(0,-h+(top+h)*i/40);
-    // 三段曲線在接點的切線一致，看起來是一筆畫成
-    curve([0,top],[0,top+h*.2],[-A,mid-h*.2],[-A,mid]);
-    const x1=-A+w*.3;
-    curve([-A,mid],[-A,mid+(y0-mid)*.6],[x1-w*.17,y0],[x1,y0]);
+    // 重力彈弓：朝黑洞落下，繞過半圈被甩出去；接點切線一致，看起來是一筆畫成
+    const b=site.holeBase(w,h),hx=b.x+w*.035-w/2,hy=b.y,qx=Math.min(b.R*2.5,b.x+w*.02),qy=Math.min(b.R*2,y0-hy-h*.03),K=.5523;
+    curve([0,top],[0,top+h*.14],[hx+w*.17,hy-qy],[hx,hy-qy]);
+    curve([hx,hy-qy],[hx-qx*K,hy-qy],[hx-qx,hy-qy*K],[hx-qx,hy]);
+    curve([hx-qx,hy],[hx-qx,hy+qy*K],[hx-qx*K,hy+qy],[hx,hy+qy]);
+    const x1=w*.04;
+    curve([hx,hy+qy],[hx+w*.14,hy+qy],[x1-w*.15,y0],[x1,y0]);
     const joint=way.length-1;
     const run=w*(w<h?3:1.8);
     for(let i=1;i<=240;i++){const u=i/240;to(x1+run*u,y0+depth(u)*h*.007)}
@@ -84,6 +87,9 @@
   // 星芒位置與尾跡（timeline.js 取用）；base 是原本在中線上的高度
   site.flight=base=>{
     const s=now_();if(!s)return null;
+    // 橫飛經過黑洞下方時，軌跡被引力微微拉彎
+    const hp=site.hole?.(clamp(s.cam/END)),grip=hp?clamp((p-.3)/.15)*(1-clamp((p-.9)/.1)):0;
+    const bend=(sx,sy)=>{const u=(sx+w/2-(hp?.x||0))/(w*.13);return grip?(hp.y-sy)*.16*grip*Math.exp(-u*u):0};
     const px=gx*46,lift=(base-y0)*clamp(s.r.top/h); // 進場前與原本的高度銜接
     const x=s.star.x-s.cam+px*clamp(p*6)*(1-ease((p-.9)/.1)),y=s.star.y+s.top+lift;
     return{x,y,pinned:s.r.top<=0&&s.r.bottom>=h,turn:s.star.ang*180/Math.PI-90,z:1+.5*depth((s.star.x-from)/across),layer:p<.22?1:Math.round(96+38*depth((s.star.x-from)/across)),
@@ -91,7 +97,8 @@
         let d='';
         for(let i=0;i<s.star.i;i++){
           const q=way[i],k=clamp(p*6)*(1-ease((p-.9)/.1));
-          d+=` L${(q[0]-s.cam+px*k).toFixed(1)} ${(q[1]+s.top+lift+dy).toFixed(1)}`;
+          const sx=q[0]-s.cam+px*k,sy=q[1]+s.top+lift;
+          d+=` L${sx.toFixed(1)} ${(sy+bend(sx,sy)+dy).toFixed(1)}`;
         }
         return d+` L${x.toFixed(1)} ${(y+dy).toFixed(1)}`;
       }};
@@ -106,12 +113,19 @@
     const starX=w/2+s.star.x-s.cam,top=head,bottom=h-18,pace=w*(w<h?2.2:1.15)/END;
     // 單元抵達時整批淡入；之後從右側進場的作品也一件件淡入
     const arrive=ease(1-s.r.top/(h*.6));
+    let fed=0;
+    // 黑洞固定在畫面上，作品那層往下走時會上移，座標要補回來；退場進度由 cosmos.js 計時
+    site.lag=Math.min(h,-s.off);
+    const gone=site.gone||0;
+    // 星芒繞到黑洞旁時，黑洞亮起來
+    const b=site.hole?.(clamp(s.cam/END));
+    if(b){const d=Math.hypot(w/2+s.star.x-s.cam-b.x,(s.star.y+s.top-(b.y-site.lag))*1.2);site.near=s.r.top<h*.3?clamp(1-(d-b.R*2.2)/(b.R*2.5)):0}
     for(const o of list){
       const x=w/2+(o.t*END*.86-s.cam)*pace*o.d+gx*46*o.d;
       const out=x<-o.cw||x>w+o.cw;
       o.el.style.visibility=out?'hidden':'';
       if(out)continue;
-      const seen=arrive*ease((w+o.cw*.3-x)/(w*.22))*(1-ease((p-.875)/.085));
+      const seen=arrive*ease((w+o.cw*.3-x)/(w*.22));
       o.el.style.opacity=seen.toFixed(3);
       if(seen<.02){o.el.style.visibility='hidden';continue}
       const y=top+o.ch/2+(.13+o.y*.74)*Math.max(0,bottom-top-o.ch)+gy*30*o.d;
@@ -119,9 +133,23 @@
       o.calm+=((o.el.matches(':hover,:focus-visible')?0:1)-o.calm)*.06;
       const t=clock*o.rate+o.ph,a=o.calm*o.d;
       const fx=x+Math.sin(t*.53)*16*a,fy=y+Math.sin(t*.71+2)*13*a,fz=1+Math.sin(t*.39+4)*.085*o.calm;
-      o.el.style.transform=`translate3d(${(fx-o.cw/2).toFixed(1)}px,${(fy-o.ch/2).toFixed(1)}px,0) scale(${fz.toFixed(3)})`;
+      // 往左離場：被黑洞吸進去——繞著彎靠近、朝中心拉長、縮小後消失
+      const hp=site.hole?.(clamp(s.cam/END)),pull=hp?Math.max(ease((hp.x+w*.27-fx)/(w*.3)),ease((gone-(1-o.t)*.22)/.5)):0;
+      let tx=fx,ty=fy,warp='';
+      if(pull>0){
+        const dx=fx-hp.x,dy=fy-hp.y,far=1-pull*pull,turn=-pull*pull*1.5,c=Math.cos(turn),n=Math.sin(turn);
+        tx=hp.x+(dx*c-dy*n)*far;ty=hp.y+(dx*n+dy*c)*far;
+        const to=Math.atan2(hp.y-ty,hp.x-tx),small=1-.95*pull;
+        warp=` rotate(${to.toFixed(3)}rad) scale(${(small*(1+.7*pull)).toFixed(3)},${(small*(1-.3*pull)).toFixed(3)}) rotate(${(-to-pull*pull*1.2).toFixed(3)}rad)`;
+        const left=seen*(1-ease((pull-.68)/.3));
+        fed=Math.max(fed,Math.sin(Math.PI*clamp((pull-.35)/.65))*seen);
+        o.el.style.opacity=left.toFixed(3);
+        if(left<.02){o.el.style.visibility='hidden';continue}
+      }
+      o.el.style.transform=`translate3d(${(tx-o.cw/2).toFixed(1)}px,${(ty-o.ch/2).toFixed(1)}px,0) scale(${fz.toFixed(3)})`+warp;
       o.el.classList.toggle('near',s.r.top<=0&&Math.abs(x-starX)<Math.max(o.cw*.6,w*.07));
     }
+    site.fed=fed;
   };
   let v=0;
   const step=t=>{

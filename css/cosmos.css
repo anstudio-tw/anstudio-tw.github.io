@@ -12,11 +12,11 @@
   background:radial-gradient(circle at 74% 24%,rgba(255,170,110,.3),rgba(120,60,90,.2) 26%,rgba(12,12,32,.55) 52%,rgba(8,9,24,.25) 72%);
   box-shadow:inset -3px 3px 2px -1px rgba(255,206,165,.8),inset -30px 28px 66px -20px rgba(255,150,90,.55),4px -4px 90px -8px rgba(255,150,90,.38)}
 
-/* 星環、衛星軌道 */
+/* 星環 */
 .orb svg{left:50%;top:50%;overflow:visible;margin:0}
 .orb .rings{width:max(150vw,900px);margin-left:calc(max(150vw,900px) / -2);margin-top:calc(max(150vw,900px) / -4)}
-.orb .orbits{width:max(112vw,620px);margin-left:calc(max(112vw,620px) / -2);margin-top:calc(max(112vw,620px) / -4)}
-.orb svg ellipse,.orb svg path.o{fill:none;vector-effect:non-scaling-stroke}
+.hole{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0}
+.orb svg ellipse{fill:none;vector-effect:non-scaling-stroke}
 
 /* 流星群 */
 .orb .shoot{width:var(--l);height:1px;left:var(--x);top:var(--y);rotate:152deg;opacity:0;
