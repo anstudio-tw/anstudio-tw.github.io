@@ -197,3 +197,7 @@ html[lang="ja"] :is(.pv,.mock) .pn button:last-child::after{content:"次の事�
   .mock .ph video{width:min(calc((100vh - 220px)*9/19),72vw,330px)}
   @supports(height:100dvh){.mock .ph video{width:min(calc((100dvh - 220px)*9/19),72vw,330px)}}
 }
+
+/* 手機：四宮格作品改成置中直排；直式手機畫面撐滿 */
+@media(max-width:700px) and (orientation:portrait){.pv.quad .gal img:nth-child(n){object-position:center;align-self:center}}
+@media(max-width:700px){.pv.web.slides .gal>img.tall.on{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}}

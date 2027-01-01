@@ -122,12 +122,11 @@
     if(b){const d=Math.hypot(w/2+s.star.x-s.cam-b.x,(s.star.y+s.top-(b.y-site.lag))*1.2);site.near=s.r.top<h*.3?clamp(1-(d-b.R*2.2)/(b.R*2.5)):0}
     for(const o of list){
       const x=w/2+(o.t*END*.86-s.cam)*pace*o.d+gx*46*o.d;
-      const out=x<-o.cw||x>w+o.cw;
-      o.el.style.visibility=out?'hidden':'';
-      if(out)continue;
-      const seen=arrive*ease((w+o.cw*.3-x)/(w*.22));
-      o.el.style.opacity=seen.toFixed(3);
+      const seen=x<-o.cw||x>w+o.cw?0:arrive*ease((w+o.cw*.3-x)/(w*.22));
+      // 隱藏與否一次決定，避免每一格在顯示／隱藏間來回切換
       if(seen<.02){o.el.style.visibility='hidden';continue}
+      o.el.style.visibility='';
+      o.el.style.opacity=seen.toFixed(3);
       const y=y0+(o.y-.5)*.74*Math.max(0,Math.min(y0-top,bottom-y0)*2-o.ch)+gy*30*o.d;
       // 各自緩慢漂浮：左右、上下、前後（大小），週期都不同；指到的那件慢慢停下
       o.calm+=((o.el.matches(':hover,:focus-visible')?0:1)-o.calm)*.06;
@@ -167,6 +166,21 @@
     draw();
     if(!busy){busy=true;then=performance.now();requestAnimationFrame(step)}
   };
+  // 手機點按：自己判斷點到哪張卡片並開啟，不依賴瀏覽器合成的 click（iPhone 上飛行中的卡片會收不到）
+  let tap=null;
+  sec.addEventListener('touchstart',e=>{const f=e.touches[0];tap=e.touches.length===1?{x:f.clientX,y:f.clientY,s:scrollY,t:performance.now()}:null},{passive:true});
+  sec.addEventListener('touchcancel',()=>tap=null,{passive:true});
+  sec.addEventListener('touchend',e=>{
+    const a=tap,f=e.changedTouches[0];tap=null;
+    if(!a||performance.now()-a.t>700||Math.hypot(f.clientX-a.x,f.clientY-a.y)>12||Math.abs(scrollY-a.s)>4)return;
+    let hit=null;
+    for(const o of list){
+      if(o.el.style.visibility==='hidden'||+o.el.style.opacity<.25)continue;
+      const r=o.el.getBoundingClientRect();
+      if(f.clientX>=r.left&&f.clientX<=r.right&&f.clientY>=r.top&&f.clientY<=r.bottom&&(!hit||o.d>hit.d))hit=o;
+    }
+    if(hit){e.preventDefault();hit.el.click()}
+  },{passive:false});
   size();
   // 停住不捲時作品仍持續漂浮
   site.onFrame(()=>{if(!busy){const r=sec.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)draw()}});

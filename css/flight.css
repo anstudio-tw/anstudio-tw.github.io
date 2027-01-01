@@ -5,16 +5,23 @@
 #web.flight .works{position:absolute;inset:0;display:block;width:100%;max-width:none;margin:0;pointer-events:none}
 #web.flight .work{position:absolute;left:0;top:0;max-width:none;pointer-events:auto;will-change:transform;animation:none!important}
 #web.flight .work .art{margin:0;width:100%;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.2);filter:brightness(var(--dim)) blur(var(--blur));transition:filter .6s,scale .7s cubic-bezier(.65,0,.35,1),box-shadow .6s}
-#web.flight .work.near .art,#web.flight .work:hover .art,#web.flight .work:focus-visible .art{filter:none;scale:1.07;box-shadow:0 0 34px rgba(143,220,255,.32)}
+#web.flight .work.near .art,#web.flight .work:focus-visible .art{filter:none;scale:1.07;box-shadow:0 0 34px rgba(143,220,255,.32)}
 /* 說明文字：星芒經過時淡淡浮出名稱，滑鼠移上去才完整顯示 */
 #web.flight .work strong,#web.flight .work small{position:absolute;left:0;right:0;z-index:1;margin:0;padding:0 8%;white-space:normal;text-align:center;color:#fff;text-decoration:none;opacity:0;pointer-events:none;transition:opacity .5s cubic-bezier(.65,0,.35,1)}
 #web.flight .work strong{bottom:8px;font-size:.82rem;letter-spacing:.14em;text-shadow:0 0 8px #05060f,0 0 3px #05060f}
 #web.flight .work small{top:56%;font-size:.76rem;letter-spacing:.14em;color:#b9c2ee}
 #web.flight .work::after{content:"";position:absolute;inset:0;background:rgba(6,7,22,.68);opacity:0;scale:1.07;transition:opacity .5s;pointer-events:none}
 #web.flight .work.near strong{opacity:.8}
-#web.flight .work:hover::after,#web.flight .work:focus-visible::after{opacity:1}
-#web.flight .work:hover strong,#web.flight .work:focus-visible strong{opacity:1;bottom:48%}
-#web.flight .work:hover small,#web.flight .work:focus-visible small{opacity:1}
-#web.flight .work:hover{z-index:190!important}
+#web.flight .work:focus-visible::after{opacity:1}
+#web.flight .work:focus-visible strong{opacity:1;bottom:48%}
+#web.flight .work:focus-visible small{opacity:1}
+/* 觸控裝置不套 hover：iPhone Safari 會把第一下點擊吃掉，內頁打不開 */
+@media (hover:hover) and (pointer:fine){
+  #web.flight .work:hover .art{filter:none;scale:1.07;box-shadow:0 0 34px rgba(143,220,255,.32)}
+  #web.flight .work:hover::after,#web.flight .work:hover small{opacity:1}
+  #web.flight .work:hover strong{opacity:1;bottom:48%}
+  #web.flight .work:hover{z-index:190!important}
+}
+#web.flight .work{touch-action:manipulation}
 /* 星雲軌道跟著畫面停住 */
 #web.flight>.orb{position:sticky;top:0;bottom:auto;left:0;height:100vh;height:100svh;margin:0 calc(50% - 50vw) -100vh;margin-bottom:-100svh}

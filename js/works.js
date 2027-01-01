@@ -24,7 +24,9 @@
       dlg.classList.toggle('quad',key==='double11'||key==='promessa'||key==='tdf');
       $('#dt',dlg).textContent=title;
       $('#dm',dlg).textContent=kind;
-      $('.gal',dlg).innerHTML=imgs.map((u,n)=>`<img src="${u}" alt="${title} ${n+1}"${key==='olay'||key==='taishin'?' data-long':''}>`).join('');
+      // 手機另有版本的圖：安吉星兩頁改上下排、Innodisk 手機畫面收掉白邊放大
+      const small=matchMedia('(max-width:700px)').matches;
+      $('.gal',dlg).innerHTML=imgs.map(u=>small?u.replace(/(onstar3|innodisk[789])\.webp$/,'$1m.webp'):u).map((u,n)=>`<img src="${u}" alt="${title} ${n+1}"${key==='olay'||key==='taishin'?' data-long':''}>`).join('');
       dlg.showModal();$('.gal',dlg).scrollLeft=0;
     };
     box.append(b);

@@ -12,6 +12,8 @@
     }
     // 方形圖占的面積大，縮一級
     if(Math.abs(im.naturalWidth/im.naturalHeight-1)<.12)im.classList.add('sq');
+    // 直式手機畫面：小螢幕上直接撐滿可用空間
+    if(im.naturalHeight>im.naturalWidth*1.7)im.classList.add('tall');
     // 橫幅長圖給較寬的顯示空間
     if(im.naturalWidth>im.naturalHeight*2)im.classList.add('pano');
   },true);
