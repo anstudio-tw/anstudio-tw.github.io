@@ -45,14 +45,25 @@
     side.forEach((b,k)=>{const t=name(cards[(pick+(k?1:n-1))%n]);b.textContent=t;b.setAttribute('aria-label',(k?'下一個案例：':'上一個案例：')+t)});
   };
   const step=d=>{go(pick+d);show()};
+  // 播完停兩秒自動跳下一個案例；倒數中點一下畫面就留在結尾，這時才出現「再看一次」
+  let next=0;
+  const stay=()=>{clearTimeout(next);next=0;mk.classList.remove('cd')};
   side.forEach((b,k)=>b.onclick=()=>step(k?1:-1));
   mk.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();step(d)}});
-  mk.addEventListener('close',()=>{big.pause();go(pick)});
-  big.addEventListener('ended',()=>{again.hidden=false});
-  ['play','emptied','seeking'].forEach(t=>big.addEventListener(t,()=>{again.hidden=true}));
+  mk.addEventListener('close',()=>{stay();big.pause();go(pick)});
+  big.addEventListener('ended',()=>{
+    if(calm){again.hidden=false;return}
+    stay();void mk.offsetWidth;mk.classList.add('cd');
+    next=setTimeout(()=>{stay();if(mk.open&&!document.hidden)step(1);else again.hidden=false},2000);
+  });
+  ['play','emptied','seeking'].forEach(t=>big.addEventListener(t,()=>{stay();again.hidden=true}));
   again.addEventListener('click',()=>{big.currentTime=0;big.play()});
   // 觸控裝置不顯示系統播放列，點畫面即可暫停／繼續
-  if(coarse){big.controls=false;big.addEventListener('click',()=>{if(big.paused)big.play().catch(()=>{});else big.pause()})}
+  if(coarse)big.controls=false;
+  big.addEventListener('click',e=>{
+    if(next){e.preventDefault();stay();again.hidden=false;return}
+    if(coarse){if(big.paused)big.play().catch(()=>{});else big.pause()}
+  });
   document.body.append(mk);
 
   row.addEventListener('pointerdown',e=>{down=e.clientX;dragged=false});

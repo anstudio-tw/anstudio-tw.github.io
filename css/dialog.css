@@ -201,3 +201,8 @@ html[lang="ja"] :is(.pv,.mock) .pn button:last-child::after{content:"次の事�
 /* 手機：四宮格作品改成置中直排；直式手機畫面撐滿 */
 @media(max-width:700px) and (orientation:portrait){.pv.quad .gal img:nth-child(n){object-position:center;align-self:center}}
 @media(max-width:700px){.pv.web.slides .gal>img.tall.on{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}}
+
+/* 影片播畢：下個案例字樣下方的兩秒倒數金線 */
+.mock.cd .pn button:last-child::before{content:"";position:absolute;left:66%;top:66%;width:5.6em;height:1px;font-size:.92rem;background:rgb(var(--gold));box-shadow:0 0 6px rgb(var(--gold));transform:translate(-50%,-50%) rotate(-45deg) translateY(1.05em);animation:cd 2s linear forwards;pointer-events:none}
+@keyframes cd{from{clip-path:inset(-8px 100% -8px 0)}to{clip-path:inset(-8px 0 -8px 0)}}
+@media(max-width:700px),(max-height:500px){.mock.cd .pn button:last-child::before{left:68%;top:68%;font-size:.68rem}}
